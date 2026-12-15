@@ -141,7 +141,7 @@ Change prices in one place.
 - Consider an **outcome guarantee** for the pilot ("if you don't see X reorders in 60 days, you
   don't pay for month three"). Only offer it once the portal can measure reorders reliably.
 - M-Pesa payment requests to a distributor's own customers are on Pro's card but not built yet. They
-  need each distributor's own PayHero payment channel; build them before taking a Pro payment.
+  need each distributor's own Paybill or Till on Daraja; build them before taking a Pro payment.
 
 ## Honest risks
 
@@ -156,7 +156,7 @@ Change prices in one place.
 - **BF Suma's position.** We're independent and must look it: no BF Suma logos or product photos,
   clear disclaimer, no impersonation. Check BF Suma's distributor policy on online tools and
   price communication before scaling. A good relationship with the company would help; a bad one could hurt.
-- **M-Pesa reality.** STK Push only works for Till/Paybill holders (directly or through PayHero). Many
+- **M-Pesa reality.** STK Push only works for Till/Paybill holders (we use Safaricom Daraja directly). Many
   distributors are probably paid on personal lines (confirm in the pilot). Manual payment recording must be first-class.
   Collecting money on behalf of distributors would raise licensing questions; avoid it.
 - **WhatsApp dependency.** The handoff is a `wa.me` link, which is free and robust. The WhatsApp
@@ -169,7 +169,7 @@ Change prices in one place.
 **Phase 1: done in this repo.** Marketing site, working health check engine, distributor links
 (`/d/<slug>`), QR card, WhatsApp handoff, demo portal views, link previews.
 
-**Phase 2: built.** Public pricing, checkout (account, then an M-Pesa prompt through PayHero or card through
+**Phase 2: built.** Public pricing, checkout (account, then an M-Pesa prompt through Safaricom Daraja or card through
 Paystack, with retry on failure), five-screen onboarding, and the distributor portal:
 - Today: the daily list (new prospects, unpaid orders, reorders due, check-ins, customers gone quiet),
   ordered by the goals the distributor chose in onboarding, each with a WhatsApp message ready to send.

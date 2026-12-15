@@ -10,18 +10,24 @@ export const env = {
   siteUrl: (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, ""),
 
   /**
-   * PayHero sends the M-Pesa STK Push. From the PayHero dashboard:
-   * API Keys (username and password, or the ready-made "Basic …" token) and
-   * Payment Channels → My Payment Channels (the channel id).
+   * Safaricom Daraja (developer.safaricom.co.ke) sends the M-Pesa STK Push, straight from
+   * Safaricom. From the Daraja portal: an app's Consumer Key and Secret; the Paybill or Till's
+   * shortcode and its M-Pesa Express passkey (emailed by Safaricom when the app goes live).
+   * Sandbox for testing: shortcode 174379 with Safaricom's published test passkey.
    */
-  payhero: {
-    username: process.env.PAYHERO_API_USERNAME ?? "",
-    password: process.env.PAYHERO_API_PASSWORD ?? "",
-    authToken: process.env.PAYHERO_AUTH_TOKEN ?? "",
-    channelId: process.env.PAYHERO_CHANNEL_ID ?? "",
+  daraja: {
+    environment: (process.env.MPESA_ENV === "production" ? "production" : "sandbox") as "sandbox" | "production",
+    consumerKey: process.env.MPESA_CONSUMER_KEY ?? "",
+    consumerSecret: process.env.MPESA_CONSUMER_SECRET ?? "",
+    /** The Paybill number, or for a Till the store (head office) number. */
+    shortcode: process.env.MPESA_SHORTCODE ?? "",
+    passkey: process.env.MPESA_PASSKEY ?? "",
+    /** "paybill" (default) or "till". */
+    transactionType: (process.env.MPESA_TRANSACTION_TYPE === "till" ? "till" : "paybill") as "paybill" | "till",
+    /** For a Till: the till number that receives the money, if different from the shortcode. */
+    tillNumber: process.env.MPESA_TILL_NUMBER ?? "",
     /** Optional: the secret in the callback URL. Derived from the credentials if unset. */
-    callbackToken: process.env.PAYHERO_CALLBACK_TOKEN ?? "",
-    baseUrl: (process.env.PAYHERO_BASE_URL || "https://backend.payhero.co.ke/api/v2").replace(/\/$/, ""),
+    callbackToken: process.env.MPESA_CALLBACK_TOKEN ?? "",
   },
 
   /** Web push for the morning reminder. Generate with: npx web-push generate-vapid-keys */
@@ -30,6 +36,11 @@ export const env = {
     privateKey: process.env.VAPID_PRIVATE_KEY ?? "",
     subject: process.env.VAPID_SUBJECT || "mailto:hello@suppliafya.co.ke",
   },
+  /** Who can open the company dashboard (/admin): comma-separated emails. Empty: nobody. */
+  adminEmails: (process.env.ADMIN_EMAILS ?? "")
+    .split(",")
+    .map((e) => e.trim().toLowerCase())
+    .filter(Boolean),
   /** Shared with the distributor storefronts (suppli_afya-distributor_template) so they can file orders. */
   storefrontSecret: process.env.STOREFRONT_SECRET ?? "",
   /** Shared secret the scheduler sends to /api/cron/* (Vercel Cron sends it as a Bearer token). */
@@ -71,8 +82,11 @@ export const env = {
 };
 
 export function mpesaConfigured() {
-  const p = env.payhero;
-  return Boolean((p.authToken || (p.username && p.password)) && /^\d+$/.test(p.channelId));
+  const d = env.daraja;
+  // Sandbox prompts move no money, so the live site never runs on them: a sandbox "payment" there
+  // would switch on a real subscription. Previews and local runs may use the sandbox.
+  if (d.environment === "sandbox" && process.env.VERCEL_ENV === "production") return false;
+  return Boolean(d.consumerKey && d.consumerSecret && /^\d{5,7}$/.test(d.shortcode) && d.passkey);
 }
 
 export function paystackConfigured() {

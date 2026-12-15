@@ -10,7 +10,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "payhero:check": "node --env-file-if-exists=.env.local scripts/payhero-check.mjs"
+    "daraja:check": "node --env-file-if-exists=.env.local scripts/daraja-check.mjs"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.5.8",
