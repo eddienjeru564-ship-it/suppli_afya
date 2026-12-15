@@ -52,7 +52,7 @@ export default async function SettingsPage() {
       <PageHeader title="Settings" sub={a.user.email} />
 
       <section id="card" className="scroll-mt-20">
-        <h2 className="mb-3 font-display text-[1.5rem] text-ink">Your link and QR card</h2>
+        <h2 className="mb-3 font-display text-[1.15rem] text-ink">Your link and QR card</h2>
         <div className="grid items-center gap-8 lg:grid-cols-2">
           <Card className="p-5">
             <ShareLink url={url} displayUrl={displayUrl} channels={w.channels} compact />
@@ -78,17 +78,17 @@ export default async function SettingsPage() {
       </section>
 
       <section id="app" className="scroll-mt-20">
-        <h2 className="mb-3 font-display text-[1.5rem] text-ink">Suppli Afya on your phone</h2>
+        <h2 className="mb-3 font-display text-[1.15rem] text-ink">Suppli Afya on your phone</h2>
         <AppSettings phoneQrSvg={phoneSvg} pushEnabled={pushConfigured()} />
       </section>
 
       <section id="texts" className="scroll-mt-20">
-        <h2 className="mb-3 font-display text-[1.5rem] text-ink">Reminder texts to customers</h2>
+        <h2 className="mb-3 font-display text-[1.15rem] text-ink">Reminder texts to customers</h2>
         <SmsSettings initial={{ reorder: w.sms_reorder, payment: w.sms_payment }} previews={smsPreviews} sentThisMonth={sentThisMonth} />
       </section>
 
       <section>
-        <h2 className="mb-3 font-display text-[1.5rem] text-ink">Your business</h2>
+        <h2 className="mb-3 font-display text-[1.15rem] text-ink">Your business</h2>
         <Card className="p-5 sm:p-6">
           <ProfileForm
             initial={{
@@ -105,7 +105,7 @@ export default async function SettingsPage() {
       </section>
 
       <section>
-        <h2 className="mb-3 font-display text-[1.5rem] text-ink">Subscription and billing</h2>
+        <h2 className="mb-3 font-display text-[1.15rem] text-ink">Subscription and billing</h2>
         <Card className="p-5 sm:p-6">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>

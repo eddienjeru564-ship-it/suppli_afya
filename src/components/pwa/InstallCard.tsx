@@ -26,7 +26,7 @@ export function InstallCard() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, height: 0, marginTop: 0 }}
             transition={{ duration: 0.35, ease }}
-            className="overflow-hidden rounded-[1.25rem] border border-ink/10 bg-paper p-4"
+            className="overflow-hidden rounded-2xl border border-ink/[0.08] bg-paper p-4"
           >
             <div className="flex items-start gap-3.5">
               <AppIcon className="h-11 w-11" />

@@ -97,7 +97,7 @@ export function MorningReminder() {
   const on = status === "on";
 
   return (
-    <div className="rounded-[1.25rem] border border-ink/10 bg-paper p-5 sm:p-6">
+    <div className="rounded-2xl border border-ink/[0.08] bg-paper p-5 sm:p-6">
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
           <h3 id="reminder-label" className="font-semibold text-ink">
@@ -171,7 +171,7 @@ export function ReminderCard() {
     setHidden(true);
   };
   return (
-    <section aria-label="Morning reminder" className="rounded-[1.25rem] border border-ink/10 bg-paper p-4">
+    <section aria-label="Morning reminder" className="rounded-2xl border border-ink/[0.08] bg-paper p-4">
       <h2 className="font-semibold text-ink">Want a nudge at 8 each morning?</h2>
       <p className="mt-0.5 text-[0.88rem] leading-snug text-ink-soft">
         We&apos;ll tell you who needs you that day. Nothing on quiet days.

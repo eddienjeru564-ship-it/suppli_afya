@@ -176,7 +176,7 @@ export function Demo() {
           <Rail reached={reached} started={started} />
         </Reveal>
 
-        <div className="mt-8 grid grid-cols-1 lg:mt-10 lg:grid-cols-[24.5rem_minmax(7rem,1fr)_21rem] lg:items-center">
+        <div className="mt-8 grid grid-cols-1 lg:mt-10 lg:grid-cols-[24rem_minmax(7rem,1fr)_24rem] lg:items-start">
           {/* The customer: Kate's real page, running the real assessment. */}
           <div ref={phoneRef} className="relative min-w-0">
             <AnimatePresence>
@@ -228,8 +228,9 @@ export function Demo() {
           <Connector sendKey={sendKey} sending={phase === "sending"} />
 
           {/* Kate: her own WhatsApp, where the enquiry lands and the conversation starts. */}
-          <div ref={kateRef} id="kate-whatsapp" className="min-w-0 scroll-mt-24">
-            <div className="mb-3 text-center text-[0.85rem] font-semibold text-cream/70">{KATE_FIRST}&apos;s WhatsApp</div>
+          {/* Both phones start level; the label sits above Kate's without pushing it down. */}
+          <div ref={kateRef} id="kate-whatsapp" className="relative min-w-0 scroll-mt-24">
+            <div className="mb-3 text-center text-[0.85rem] font-semibold text-cream/70 lg:absolute lg:inset-x-0 lg:-top-8 lg:mb-0">{KATE_FIRST}&apos;s WhatsApp</div>
             <KateWhatsApp
               customer={arrived ? sent!.name : null}
               message={arrived ? sent!.message : null}
@@ -286,7 +287,7 @@ export function Demo() {
 /** The four steps, lined up over the part of the demo where each happens (on large screens). */
 function Rail({ reached, started }: { reached: number; started: boolean }) {
   return (
-    <ol className="grid grid-cols-4 lg:grid-cols-[12.25rem_12.25rem_minmax(7rem,1fr)_21rem]">
+    <ol className="grid grid-cols-4 lg:grid-cols-[12rem_12rem_minmax(7rem,1fr)_24rem]">
       {STEPS.map((s, i) => {
         const done = reached > i;
         const current = reached === i;
@@ -344,7 +345,7 @@ function Connector({ sendKey, sending }: { sendKey: number; sending: boolean }) 
     );
 
   return (
-    <div aria-hidden className="flex items-center justify-center">
+    <div aria-hidden className="flex items-center justify-center lg:h-[46rem]">
       {/* phones and tablets: down, from the customer to Kate */}
       <div className="flex items-center justify-center gap-3 py-5 lg:hidden">
         <SwirlArrow direction="down" strokeWidth={5} className="h-24 w-8 text-ochre">

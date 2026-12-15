@@ -45,7 +45,7 @@ export function HeroPhone() {
     <div ref={ref} aria-hidden className="relative mx-auto w-fit">
       <div className="absolute -inset-10 -z-10 rounded-full bg-[radial-gradient(closest-side,rgb(185_200_174/0.55),transparent)] blur-2xl" />
 
-      <MockPhone>
+      <MockPhone light={shown === 3}>
         <AnimatePresence mode="wait" initial={false}>
           <Scene key={`${shown}-${tick}`}>
             {shown === 0 && <PageScreen />}

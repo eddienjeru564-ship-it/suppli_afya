@@ -77,7 +77,7 @@ export function OrderForm({
 
   return (
     <div className="grid grid-cols-1 gap-6">
-      <section className="rounded-[1.25rem] border border-ink/10 bg-paper p-5">
+      <section className="rounded-2xl border border-ink/[0.08] bg-paper p-5">
         <h2 className="text-[0.95rem] font-semibold text-ink">Customer</h2>
         {prospect ? (
           <p className="mt-2 text-[0.95rem] text-ink">
@@ -118,7 +118,7 @@ export function OrderForm({
         )}
       </section>
 
-      <section className="rounded-[1.25rem] border border-ink/10 bg-paper p-5">
+      <section className="rounded-2xl border border-ink/[0.08] bg-paper p-5">
         <h2 className="text-[0.95rem] font-semibold text-ink">Products</h2>
         <div className="mt-3 grid gap-3">
           {lines.map((l, i) => (
@@ -182,7 +182,7 @@ export function OrderForm({
         </div>
       </section>
 
-      <section className="rounded-[1.25rem] border border-ink/10 bg-paper p-5">
+      <section className="rounded-2xl border border-ink/[0.08] bg-paper p-5">
         <div className="text-[0.95rem] font-semibold text-ink" id="paid-label">
           Has it been paid?
         </div>

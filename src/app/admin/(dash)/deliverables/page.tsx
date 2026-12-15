@@ -35,7 +35,7 @@ export default async function SetupWork() {
             return (
               <Card key={first.workspace_id} className="overflow-hidden">
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink/10 px-4 py-3.5 sm:px-5">
-                  <Link href={`/admin/distributors/${first.workspace_id}#setup`} className="min-w-0 font-display text-[1.2rem] text-ink hover:underline">
+                  <Link href={`/admin/distributors/${first.workspace_id}#setup`} className="min-w-0 font-display text-[1.05rem] text-ink hover:underline">
                     {displayName(first)}
                   </Link>
                   <div className="flex items-center gap-3 text-[0.82rem] text-ink-mute">

@@ -4,46 +4,56 @@ import type { ReactNode } from "react";
 import type { Stage } from "@/server/admin/data";
 import { STAGE_LABEL } from "@/server/admin/data";
 
-const STAGE_TONE: Record<Stage, string> = {
-  signed_up: "bg-ink/[0.06] text-ink-soft",
-  setting_up: "bg-[#f3e3c3] text-[#7a5412]",
-  live: "bg-sage-soft text-forest",
-  renewing: "bg-clay-soft text-clay",
-  lapsed: "bg-ink text-cream",
+const STAGE_DOT: Record<Stage, string> = {
+  signed_up: "bg-[#b5b8b2]",
+  setting_up: "bg-[#c48b2c]",
+  live: "bg-[#2f7d4f]",
+  renewing: "bg-[#c2542d]",
+  lapsed: "bg-ink",
 };
 
+/** One quiet shape for every status: a coloured dot and a word. */
+function Dot({ tone, children }: { tone: string; children: ReactNode }) {
+  return (
+    <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-ink/10 bg-paper px-2 py-[0.15rem] text-[0.72rem] font-medium text-ink-soft">
+      <span aria-hidden className={clsx("h-1.5 w-1.5 rounded-full", tone)} />
+      {children}
+    </span>
+  );
+}
+
 export function StagePill({ stage }: { stage: Stage }) {
-  return <span className={clsx("whitespace-nowrap rounded-full px-2 py-0.5 text-[0.72rem] font-semibold", STAGE_TONE[stage])}>{STAGE_LABEL[stage]}</span>;
+  return <Dot tone={STAGE_DOT[stage]}>{STAGE_LABEL[stage]}</Dot>;
 }
 
 export function StatusPill({ status }: { status: string }) {
   const tone =
     status === "succeeded" || status === "done" || status === "won"
-      ? "bg-sage-soft text-forest"
+      ? "bg-[#2f7d4f]"
       : status === "failed" || status === "lost"
-        ? "bg-clay-soft text-clay"
-        : status === "in_progress" || status === "demo"
-          ? "bg-[#f3e3c3] text-[#7a5412]"
-          : status === "skipped"
-            ? "bg-ink/[0.06] text-ink-mute"
-            : "bg-ink/[0.06] text-ink-soft";
+        ? "bg-[#c2542d]"
+        : status === "in_progress" || status === "demo" || status === "pending"
+          ? "bg-[#c48b2c]"
+          : status === "new"
+            ? "bg-[#5b7fa6]"
+            : "bg-[#b5b8b2]";
   const label =
     ({ succeeded: "Paid", failed: "Failed", pending: "Pending", todo: "To do", in_progress: "In progress", done: "Done", skipped: "Skipped", new: "New", contacted: "Contacted", demo: "Demo given", won: "Signed up", lost: "Not now" } as Record<string, string>)[status] ?? status;
-  return <span className={clsx("whitespace-nowrap rounded-full px-2 py-0.5 text-[0.72rem] font-semibold", tone)}>{label}</span>;
+  return <Dot tone={tone}>{label}</Dot>;
 }
 
 export function Stat({ label, value, sub, href, alert }: { label: string; value: string; sub?: ReactNode; href?: string; alert?: boolean }) {
   const body = (
     <>
-      <div className={clsx("text-[0.78rem] font-semibold", alert ? "text-clay" : "text-ink-mute")}>{label}</div>
-      <div className="mt-1 font-display text-[1.7rem] leading-tight text-ink">{value}</div>
+      <div className="flex items-center gap-1.5 text-[0.78rem] font-medium text-ink-mute">
+        {alert && <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-[#c2542d]" />}
+        {label}
+      </div>
+      <div className="mt-1.5 text-[1.5rem] font-semibold leading-tight tracking-[-0.015em] text-ink tabular-nums">{value}</div>
       {sub && <div className="mt-0.5 text-[0.8rem] text-ink-mute">{sub}</div>}
     </>
   );
-  const cls = clsx(
-    "block min-w-0 rounded-[1.1rem] border p-4 transition-colors",
-    alert ? "border-clay/25 bg-[#f6e9df] hover:border-clay/50" : "border-ink/10 bg-paper hover:border-ink/25",
-  );
+  const cls = "block min-w-0 rounded-2xl border border-ink/[0.08] bg-paper p-4 shadow-[0_1px_2px_rgb(22_36_28/0.04)] transition-colors hover:border-ink/20";
   return href ? (
     <Link href={href} className={cls}>
       {body}
@@ -57,7 +67,7 @@ export function Section({ title, action, children, id }: { title: string; action
   return (
     <section id={id} className="scroll-mt-6">
       <div className="mb-3 flex flex-wrap items-baseline justify-between gap-3">
-        <h2 className="font-display text-[1.45rem] text-ink">{title}</h2>
+        <h2 className="font-display text-[1.15rem] text-ink">{title}</h2>
         {action}
       </div>
       {children}
@@ -69,7 +79,7 @@ export function Section({ title, action, children, id }: { title: string; action
 export function Detail({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="min-w-0">
-      <dt className="text-[0.75rem] font-semibold uppercase tracking-[0.1em] text-ink-mute">{label}</dt>
+      <dt className="text-[0.78rem] font-medium text-ink-mute">{label}</dt>
       <dd className="mt-0.5 break-words text-[0.95rem] text-ink">{children || <span className="text-ink-mute">Not given</span>}</dd>
     </div>
   );

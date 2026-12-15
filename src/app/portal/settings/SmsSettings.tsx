@@ -43,7 +43,7 @@ export function SmsSettings({
   };
 
   return (
-    <div className="rounded-[1.25rem] border border-ink/10 bg-paper">
+    <div className="rounded-2xl border border-ink/[0.08] bg-paper">
       <div className="p-5 sm:p-6">
         <p className="text-[0.93rem] leading-relaxed text-ink-soft">
           At 8 each morning we text the customers who need a nudge, signed with your name. Each customer gets at most one text a

@@ -15,10 +15,10 @@ export const prettyPhone = (p: string | null) => {
 
 export function PageHeader({ title, sub, action }: { title: string; sub?: ReactNode; action?: ReactNode }) {
   return (
-    <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+    <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
       <div className="min-w-0">
-        <h1 className="font-display text-[2rem] leading-[1.08] tracking-[-0.02em] text-ink sm:text-[2.4rem]">{title}</h1>
-        {sub && <div className="mt-1.5 text-[0.98rem] text-ink-soft">{sub}</div>}
+        <h1 className="font-display text-[1.75rem] leading-tight text-ink sm:text-[2rem]">{title}</h1>
+        {sub && <div className="mt-1 text-[0.95rem] text-ink-soft">{sub}</div>}
       </div>
       {action}
     </div>
@@ -26,7 +26,7 @@ export function PageHeader({ title, sub, action }: { title: string; sub?: ReactN
 }
 
 export function Card({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={clsx("rounded-[1.25rem] border border-ink/10 bg-paper", className)}>{children}</div>;
+  return <div className={clsx("rounded-2xl border border-ink/[0.08] bg-paper shadow-[0_1px_2px_rgb(22_36_28/0.04)]", className)}>{children}</div>;
 }
 
 export function Empty({ title, children, action }: { title: string; children?: ReactNode; action?: ReactNode }) {
@@ -39,19 +39,20 @@ export function Empty({ title, children, action }: { title: string; children?: R
   );
 }
 
+/** Each status is a coloured dot and a word, never a block of colour: calm in a long list. */
 const TONES = {
-  new: "bg-sage-soft text-forest",
-  contacted: "bg-sand text-ink-soft",
-  converted: "bg-forest text-cream",
-  closed: "bg-ink/[0.06] text-ink-mute",
-  unpaid: "bg-clay-soft text-clay",
-  paid: "bg-sage-soft text-forest",
-  delivered: "bg-forest text-cream",
-  cancelled: "bg-ink/[0.06] text-ink-mute",
-  reorder: "bg-[#f3e3c3] text-[#7a5412]",
-  payment: "bg-clay-soft text-clay",
-  checkin: "bg-sand text-ink-soft",
-  quiet: "bg-ink/[0.06] text-ink-soft",
+  new: "bg-[#2f7d4f]",
+  contacted: "bg-[#8a8f87]",
+  converted: "bg-forest",
+  closed: "bg-[#b5b8b2]",
+  unpaid: "bg-[#c2542d]",
+  paid: "bg-[#2f7d4f]",
+  delivered: "bg-forest",
+  cancelled: "bg-[#b5b8b2]",
+  reorder: "bg-[#c48b2c]",
+  payment: "bg-[#c2542d]",
+  checkin: "bg-[#5b7fa6]",
+  quiet: "bg-[#8a8f87]",
 } as const;
 
 const LABELS: Record<string, string> = {
@@ -70,7 +71,12 @@ const LABELS: Record<string, string> = {
 };
 
 export function Pill({ tone }: { tone: keyof typeof TONES }) {
-  return <span className={clsx("rounded-full px-2 py-0.5 text-[0.7rem] font-semibold", TONES[tone])}>{LABELS[tone]}</span>;
+  return (
+    <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-ink/10 bg-paper px-2 py-[0.15rem] text-[0.72rem] font-medium text-ink-soft">
+      <span aria-hidden className={clsx("h-1.5 w-1.5 rounded-full", TONES[tone])} />
+      {LABELS[tone]}
+    </span>
+  );
 }
 
 export function Tabs({ items, current }: { items: { href: string; label: string; count?: number }[]; current: string }) {
@@ -81,13 +87,14 @@ export function Tabs({ items, current }: { items: { href: string; label: string;
         <Link
           key={t.href}
           href={t.href}
+          aria-current={t.href === current ? "page" : undefined}
           className={clsx(
-            "rounded-full px-3.5 py-1.5 text-[0.85rem] font-semibold transition-colors",
-            t.href === current ? "bg-forest text-cream" : "bg-paper text-ink-soft hover:text-ink",
+            "inline-flex min-h-9 items-center rounded-full border px-3.5 text-[0.85rem] font-medium transition-colors",
+            t.href === current ? "border-ink bg-ink text-paper" : "border-ink/10 bg-paper text-ink-soft hover:border-ink/25 hover:text-ink",
           )}
         >
           {t.label}
-          {t.count !== undefined && <span className="ml-1.5 opacity-60">{t.count}</span>}
+          {t.count !== undefined && <span className={clsx("ml-1.5 tabular-nums", t.href === current ? "text-paper/60" : "text-ink-mute")}>{t.count}</span>}
         </Link>
       ))}
     </div>
@@ -105,10 +112,39 @@ export function Row({ href, children, className }: { href: string; children: Rea
   );
 }
 
-export function Avatar({ name }: { name: string }) {
+/** Calm tints, one per person, always the same for the same name. */
+const AVATAR = [
+  "bg-[#e3ece4] text-[#24543a]",
+  "bg-[#f1e4d8] text-[#7a3f1f]",
+  "bg-[#e2e8f0] text-[#2d4a6b]",
+  "bg-[#efe6cf] text-[#6b4e12]",
+  "bg-[#ebe3ee] text-[#5a3566]",
+  "bg-[#e0ecec] text-[#1f5a5a]",
+];
+
+export function initials(name: string) {
+  const parts = name.replace(/[^\p{L}\s'-]/gu, " ").trim().split(/\s+/).filter(Boolean);
+  if (!parts.length) return "?";
+  return (parts[0][0] + (parts.length > 1 ? parts[parts.length - 1][0] : "")).toUpperCase();
+}
+
+export function avatarTone(name: string) {
+  let h = 0;
+  for (const c of name) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return AVATAR[h % AVATAR.length];
+}
+
+export function Avatar({ name, size = "md" }: { name: string; size?: "sm" | "md" }) {
   return (
-    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-sand font-display text-lg text-ink">
-      {name.charAt(0).toUpperCase()}
+    <span
+      aria-hidden
+      className={clsx(
+        "grid shrink-0 place-items-center rounded-full font-semibold tracking-[0.02em]",
+        size === "sm" ? "h-8 w-8 text-[0.72rem]" : "h-10 w-10 text-[0.82rem]",
+        avatarTone(name),
+      )}
+    >
+      {initials(name)}
     </span>
   );
 }

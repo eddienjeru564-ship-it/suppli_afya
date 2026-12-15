@@ -32,7 +32,7 @@ export default async function DistributorPage(props: PageProps<"/admin/distribut
           ← Distributors
         </Link>
         <div className="mt-1 flex flex-wrap items-center gap-3">
-          <h1 className="font-display text-[2.1rem] leading-[1.05] tracking-[-0.02em] text-ink sm:text-[2.5rem]">{name}</h1>
+          <h1 className="font-display text-[1.7rem] leading-tight text-ink sm:text-[2rem]">{name}</h1>
           <StagePill stage={a.stage} />
         </div>
         <p className="mt-1.5 text-ink-soft">
@@ -58,7 +58,7 @@ export default async function DistributorPage(props: PageProps<"/admin/distribut
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
         <Card className="p-5 sm:p-6">
-          <h2 className="font-display text-[1.3rem] text-ink">Profile</h2>
+          <h2 className="font-display text-[1.05rem] text-ink">Profile</h2>
           <dl className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Detail label="Owner">{a.owner_name}</Detail>
             <Detail label="Business">{a.business_name}</Detail>
@@ -75,7 +75,7 @@ export default async function DistributorPage(props: PageProps<"/admin/distribut
 
         <div className="grid gap-4">
           <Card className="p-5 sm:p-6">
-            <h2 className="font-display text-[1.3rem] text-ink">Subscription</h2>
+            <h2 className="font-display text-[1.05rem] text-ink">Subscription</h2>
             <dl className="mt-4 grid grid-cols-2 gap-4">
               <Detail label="Paid until">{a.period_end ? longDate(a.period_end) : "Not paid"}</Detail>
               <Detail label="Renews">{a.period_end ? relativeDay(new Date(a.period_end)) : "—"}</Detail>
@@ -84,7 +84,7 @@ export default async function DistributorPage(props: PageProps<"/admin/distribut
             </dl>
           </Card>
           <Card className="p-5 sm:p-6">
-            <h2 className="font-display text-[1.3rem] text-ink">How they use it</h2>
+            <h2 className="font-display text-[1.05rem] text-ink">How they use it</h2>
             <dl className="mt-4 grid grid-cols-2 gap-4">
               <Detail label="Enquiries">{String(a.usage.prospects)}</Detail>
               <Detail label="Customers">{String(a.usage.customers)}</Detail>

@@ -16,7 +16,7 @@ export function AppSettings({ phoneQrSvg, pushEnabled }: { phoneQrSvg: string; p
 
   return (
     <div className="grid gap-4">
-      <div className="rounded-[1.25rem] border border-ink/10 bg-paper p-5 sm:p-6">
+      <div className="rounded-2xl border border-ink/[0.08] bg-paper p-5 sm:p-6">
         <div className="flex items-start gap-4">
           <AppIcon className="h-14 w-14" />
           <div className="min-w-0 flex-1">

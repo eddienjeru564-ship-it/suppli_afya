@@ -56,7 +56,7 @@ export default async function Dashboard() {
   const checklist = !setupDone && (
     <Card className="p-5 sm:p-6">
       <div className="flex items-center justify-between gap-3">
-        <h2 className="font-display text-[1.35rem] text-ink">Getting started</h2>
+        <h2 className="font-display text-[1.15rem] text-ink">Getting started</h2>
         <span className="text-[0.8rem] font-semibold text-ink-mute">
           {steps.filter((s) => s.done).length} of {steps.length}
         </span>
@@ -99,8 +99,8 @@ export default async function Dashboard() {
   const todayList = (
     <section>
       <div className="mb-3 flex items-baseline justify-between gap-3">
-        <h2 className="font-display text-[1.6rem] text-ink">Today</h2>
-        {tasks.length > 0 && <span className="text-[0.85rem] font-semibold text-ink-mute">{tasks.length} to do</span>}
+        <h2 className="font-display text-[1.15rem] text-ink">Today</h2>
+        {tasks.length > 0 && <span className="text-[0.85rem] font-medium tabular-nums text-ink-mute">{tasks.length} to do</span>}
       </div>
       <Suspense>
         <TaskList tasks={tasks} />
@@ -109,14 +109,50 @@ export default async function Dashboard() {
     </section>
   );
 
+  const glance = hasActivity && (
+    // The money at a glance: what's owed, who's about to need more, what came in.
+    <div className="grid grid-cols-3 gap-2 lg:grid-cols-1">
+      <Glance label="Owed to you" kes={stats.unpaid} href="/portal/orders?status=unpaid" alert={stats.unpaid > 0} />
+      <Glance label="Reorders due" value={String(stats.reordersDue)} href="/portal/customers?due=1" alert={stats.reordersDue > 0} />
+      <Glance label="Paid this month" kes={stats.paid} href="/portal/orders?status=paid" />
+    </div>
+  );
+
+  const month = hasActivity && (
+    <section>
+      <h2 className="mb-3 font-display text-[1.15rem] text-ink">This month</h2>
+      <Card className="divide-y divide-ink/[0.07]">
+        <Stat label="New enquiries" value={String(stats.prospects)} href="/portal/prospects" />
+        <Stat label="Orders" value={String(stats.orders)} href="/portal/orders" />
+        <Stat label="From returning customers" value={String(stats.repeatOrders)} href="/portal/customers" />
+      </Card>
+      <p className="mt-3 text-[0.88rem] leading-relaxed text-ink-soft">
+        {stats.orders === 0
+          ? "No orders yet this month. Sharing your page on your WhatsApp status is the quickest way to change that."
+          : stats.repeatOrders > 0
+            ? `${stats.repeatOrders} of ${stats.orders} orders this month came from people who had bought before.`
+            : "Every order this month came from someone new. Reorder reminders help them come back."}
+      </p>
+    </section>
+  );
+
+  const page = setupDone && (
+    <section>
+      <h2 className="mb-3 font-display text-[1.15rem] text-ink">Your page</h2>
+      <Card className="p-4">
+        <ShareLink url={url} displayUrl={displayUrl} channels={w.channels} />
+      </Card>
+    </section>
+  );
+
   return (
-    <div className="grid grid-cols-1 gap-10">
+    <div className="grid grid-cols-1 gap-8">
       <div>
-        <div className="text-[0.85rem] font-semibold text-clay">{date}</div>
-        <h1 className="mt-1 font-display text-[2.3rem] leading-[1.05] tracking-[-0.02em] text-ink sm:text-[2.8rem]">
+        <div className="text-[0.82rem] font-medium text-ink-mute">{date}</div>
+        <h1 className="mt-1 font-display text-[1.9rem] leading-tight text-ink sm:text-[2.2rem]">
           {isNew ? `Welcome, ${first}.` : `${greeting()}, ${first}.`}
         </h1>
-        <p className="mt-2 max-w-xl text-[1rem] leading-relaxed text-ink-soft">
+        <p className="mt-1.5 max-w-xl text-[0.98rem] leading-relaxed text-ink-soft">
           {isNew
             ? `We've set up your workspace around ${goalFocus(w.goals)}. Here's the quickest way to get going.`
             : tasks.length
@@ -127,55 +163,29 @@ export default async function Dashboard() {
         </p>
       </div>
 
-      {hasActivity && (
-        // The money at a glance: what's owed, who's about to need more, what came in.
-        <div className="-mt-4 grid grid-cols-3 gap-2">
-          <Glance label="Owed to you" kes={stats.unpaid} href="/portal/orders?status=unpaid" alert={stats.unpaid > 0} />
-          <Glance label="Reorders due" value={String(stats.reordersDue)} href="/portal/customers?due=1" alert={stats.reordersDue > 0} />
-          <Glance label="Paid this month" kes={stats.paid} href="/portal/orders?status=paid" />
+      {/* Phones: one column, money first. Computers: the people on the left, the numbers beside them. */}
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_19rem] lg:grid-rows-[auto_auto_1fr] lg:items-start lg:gap-x-8 lg:gap-y-6">
+        {glance && <div className="min-w-0 lg:col-start-2 lg:row-start-1">{glance}</div>}
+
+        <div className="grid min-w-0 grid-cols-1 gap-8 lg:col-start-1 lg:row-span-3 lg:row-start-1">
+          {/* Phones only, until installed or waved away: the app is how the morning list reaches them. */}
+          <Suspense>
+            <InstallCard />
+          </Suspense>
+
+          {/* Someone waiting on you comes before the checklist; on a quiet day the checklist leads. */}
+          {tasks.length > 0 ? todayList : checklist}
+          {tasks.length > 0 ? checklist : todayList}
         </div>
-      )}
 
-      {/* Phones only, until installed or waved away: the app is how the morning list reaches them. */}
-      <Suspense>
-        <InstallCard />
-      </Suspense>
-
-      {/* Someone waiting on you comes before the checklist; on a quiet day the checklist leads. */}
-      {tasks.length > 0 ? todayList : checklist}
-      {tasks.length > 0 ? checklist : todayList}
+        {month && <div className="min-w-0 lg:col-start-2 lg:row-start-2">{month}</div>}
+        {page && <div className="min-w-0 lg:col-start-2 lg:row-start-3">{page}</div>}
+      </div>
 
       {pushConfigured() && (
         <Suspense>
           <ReminderCard />
         </Suspense>
-      )}
-
-      {hasActivity && (
-        <section>
-          <h2 className="mb-3 font-display text-[1.6rem] text-ink">This month</h2>
-          <div className="grid grid-cols-3 gap-2">
-            <Stat label="New enquiries" value={String(stats.prospects)} href="/portal/prospects" />
-            <Stat label="Orders" value={String(stats.orders)} href="/portal/orders" />
-            <Stat label="From returning customers" value={String(stats.repeatOrders)} href="/portal/customers" />
-          </div>
-          <p className="mt-3 text-[0.93rem] leading-relaxed text-ink-soft">
-            {stats.orders === 0
-              ? "No orders yet this month. Sharing your page on your WhatsApp status is the quickest way to change that."
-              : stats.repeatOrders > 0
-                ? `${stats.repeatOrders} of ${stats.orders} orders this month came from people who had bought before.`
-                : "Every order this month came from someone new. Reorder reminders help them come back."}
-          </p>
-        </section>
-      )}
-
-      {setupDone && (
-        <section>
-          <h2 className="mb-3 font-display text-[1.6rem] text-ink">Your page</h2>
-          <Card className="p-5">
-            <ShareLink url={url} displayUrl={displayUrl} channels={w.channels} />
-          </Card>
-        </section>
       )}
 
       {communityUrl && !w.community_dismissed_at && <CommunityInvite url={communityUrl} />}
@@ -185,9 +195,9 @@ export default async function Dashboard() {
 
 function Stat({ label, value, href }: { label: string; value: string; href: string }) {
   return (
-    <Link href={href} className="min-w-0 rounded-[1.1rem] border border-ink/10 bg-paper px-3 py-3 transition-colors hover:border-ink/25 sm:p-4">
-      <div className="text-[0.74rem] font-semibold leading-snug text-ink-mute sm:text-[0.8rem]">{label}</div>
-      <div className="mt-1 font-display text-[1.45rem] leading-tight text-ink sm:text-[1.6rem]">{value}</div>
+    <Link href={href} className="flex min-h-12 items-center justify-between gap-3 px-4 py-2.5 transition-colors first:rounded-t-2xl last:rounded-b-2xl hover:bg-cream/70">
+      <span className="text-[0.9rem] text-ink-soft">{label}</span>
+      <span className="text-[1rem] font-semibold tabular-nums text-ink">{value}</span>
     </Link>
   );
 }
@@ -196,19 +206,16 @@ function Glance({ label, value, kes, href, alert }: { label: string; value?: str
   return (
     <Link
       href={href}
-      className={
-        alert
-          ? "min-w-0 rounded-[1.1rem] border border-clay/25 bg-[#f6e9df] px-3 py-3 transition-colors hover:border-clay/50 sm:px-4"
-          : "min-w-0 rounded-[1.1rem] border border-ink/10 bg-paper px-3 py-3 transition-colors hover:border-ink/25 sm:px-4"
-      }
+      className="group min-w-0 rounded-2xl border border-ink/[0.08] bg-paper px-3 py-3 shadow-[0_1px_2px_rgb(22_36_28/0.04)] transition-colors hover:border-ink/20 sm:px-4 lg:py-3.5"
     >
-      <div className={alert ? "truncate text-[0.74rem] font-semibold text-clay sm:text-[0.8rem]" : "truncate text-[0.74rem] font-semibold text-ink-mute sm:text-[0.8rem]"}>
+      <div className="flex items-center gap-1.5 truncate text-[0.74rem] font-medium text-ink-mute sm:text-[0.8rem]">
+        {alert && <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#c2542d]" />}
         {label}
       </div>
-      <div className="mt-0.5 truncate font-display text-[1.2rem] leading-tight text-ink sm:text-[1.45rem]">
+      <div className="mt-1 truncate text-[1.15rem] font-semibold leading-tight tracking-[-0.01em] text-ink tabular-nums sm:text-[1.35rem]">
         {kes !== undefined ? (
           <>
-            <span className="mr-1 font-sans text-[0.68rem] font-semibold text-ink-mute sm:text-[0.75rem]">KES</span>
+            <span className="mr-1 text-[0.7rem] font-medium text-ink-mute sm:text-[0.75rem]">KES</span>
             {kes.toLocaleString("en-KE")}
           </>
         ) : (

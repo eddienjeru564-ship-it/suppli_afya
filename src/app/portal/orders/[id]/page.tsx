@@ -25,7 +25,7 @@ export default async function OrderPage(props: PageProps<"/portal/orders/[id]">)
       </Link>
       <div>
         <div className="flex flex-wrap items-center gap-2">
-          <h1 className="font-display text-[2.2rem] leading-tight tracking-[-0.02em] text-ink">{kesAmount(o.total)}</h1>
+          <h1 className="font-display text-[1.75rem] leading-tight text-ink sm:text-[2rem]">{kesAmount(o.total)}</h1>
           <Pill tone={o.status} />
           {o.source === "storefront" && (
             <span className="rounded-full bg-sage-soft px-2.5 py-0.5 text-[0.75rem] font-semibold text-forest">From your page{o.ref ? ` · ${o.ref}` : ""}</span>

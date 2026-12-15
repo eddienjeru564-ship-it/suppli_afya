@@ -7,12 +7,12 @@ import { STAGES, overview, todos, type Todo } from "@/server/admin/data";
 export const metadata = { title: "Overview" };
 
 const KIND: Record<Todo["kind"], { label: string; tone: string }> = {
-  failed_payment: { label: "Payment failed", tone: "bg-clay-soft text-clay" },
-  renewal: { label: "Renewal", tone: "bg-clay-soft text-clay" },
-  deliverable: { label: "Setup", tone: "bg-[#f3e3c3] text-[#7a5412]" },
-  follow_up: { label: "Follow up", tone: "bg-sage-soft text-forest" },
-  unpaid_signup: { label: "Not paid", tone: "bg-ink/[0.06] text-ink-soft" },
-  lead: { label: "Lead", tone: "bg-sage-soft text-forest" },
+  failed_payment: { label: "Payment failed", tone: "bg-[#c2542d]" },
+  renewal: { label: "Renewal", tone: "bg-[#c2542d]" },
+  deliverable: { label: "Setup", tone: "bg-[#c48b2c]" },
+  follow_up: { label: "Follow up", tone: "bg-[#2f7d4f]" },
+  unpaid_signup: { label: "Not paid", tone: "bg-[#b5b8b2]" },
+  lead: { label: "Lead", tone: "bg-[#5b7fa6]" },
 };
 
 export default async function AdminOverview() {
@@ -24,10 +24,10 @@ export default async function AdminOverview() {
   return (
     <div className="grid grid-cols-1 gap-10">
       <div>
-        <div className="text-[0.85rem] font-semibold text-clay">
+        <div className="text-[0.82rem] font-medium text-ink-mute">
           {new Date().toLocaleDateString("en-KE", { weekday: "long", day: "numeric", month: "long", timeZone: "Africa/Nairobi" })}
         </div>
-        <h1 className="mt-1 font-display text-[2.2rem] leading-[1.05] tracking-[-0.02em] text-ink sm:text-[2.6rem]">Suppli Afya today</h1>
+        <h1 className="mt-1 font-display text-[1.9rem] leading-tight text-ink sm:text-[2.2rem]">Suppli Afya today</h1>
         <p className="mt-2 text-ink-soft">
           {list.length ? `${list.length} ${list.length === 1 ? "thing needs" : "things need"} a person today, most urgent first.` : "Nothing needs a person right now."}
         </p>
@@ -58,8 +58,16 @@ export default async function AdminOverview() {
           <Card className="divide-y divide-ink/10 overflow-hidden">
             {list.map((t, i) => (
               <Link key={i} href={t.href} className="flex items-center gap-3 px-4 py-3.5 transition-colors hover:bg-cream/60 sm:px-5">
-                <span className={`shrink-0 rounded-full px-2 py-0.5 text-[0.72rem] font-semibold ${KIND[t.kind].tone}`}>{KIND[t.kind].label}</span>
+                <span className="hidden w-[7.5rem] shrink-0 items-center gap-1.5 text-[0.78rem] font-medium text-ink-soft sm:inline-flex">
+                  <span aria-hidden className={`h-1.5 w-1.5 rounded-full ${KIND[t.kind].tone}`} />
+                  {KIND[t.kind].label}
+                </span>
                 <span className="min-w-0 flex-1">
+                  <span className="mb-0.5 flex items-center gap-1.5 text-[0.74rem] font-medium text-ink-mute sm:hidden">
+                    <span aria-hidden className={`h-1.5 w-1.5 rounded-full ${KIND[t.kind].tone}`} />
+                    {KIND[t.kind].label}
+                    {t.when ? ` · ${relativeDay(t.when)}` : ""}
+                  </span>
                   <span className="block truncate font-semibold text-ink">{t.title}</span>
                   <span className="block text-[0.86rem] leading-snug text-ink-soft">{t.detail}</span>
                 </span>
