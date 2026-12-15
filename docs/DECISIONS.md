@@ -47,13 +47,15 @@ Things only the founder can supply or decide. Ordered by how much they block.
 9. **Payment keys.** Without keys, checkout runs in test mode (approve or decline on screen), which
    is allowed only outside production or with `PAYMENTS_ALLOW_TEST=true`. **Never set that on the
    live site.** For live payments:
-   - M-Pesa (STK Push through **PayHero**): from the PayHero dashboard, `PAYHERO_API_USERNAME` and
-     `PAYHERO_API_PASSWORD` (API Keys; or the ready-made `PAYHERO_AUTH_TOKEN` instead) and
-     `PAYHERO_CHANNEL_ID` (Payment Channels → My Payment Channels: the Till, Paybill or bank account
-     the money goes to). Nothing to configure for the callback: each prompt carries
-     `<site>/api/payments/payhero/callback?token=…`, with a secret derived from the credentials
-     (override with `PAYHERO_CALLBACK_TOKEN`). `NEXT_PUBLIC_SITE_URL` must be the public https URL.
-     Then run `npm run payhero:check -- 07XXXXXXXX` to send yourself a KES 1 prompt end to end.
+   - M-Pesa (STK Push straight from **Safaricom Daraja**, no aggregator fee): from the Daraja portal,
+     `MPESA_CONSUMER_KEY` and `MPESA_CONSUMER_SECRET` (My Apps), `MPESA_SHORTCODE` (the Paybill, or a
+     Till's store number) and `MPESA_PASSKEY` (M-Pesa Express passkey, emailed at go-live). For a Till
+     also `MPESA_TRANSACTION_TYPE=till` and `MPESA_TILL_NUMBER`. `MPESA_ENV=production` once the app
+     is live; sandbox until then. Nothing to register for the callback: each prompt carries
+     `<site>/api/payments/stk/callback?token=…` (the path avoids words Daraja rejects), with a secret
+     derived from the credentials (override with `MPESA_CALLBACK_TOKEN`). A posted success only counts
+     once Safaricom's status query agrees. `NEXT_PUBLIC_SITE_URL` must be the public https URL.
+     Then `npm run daraja:check -- 07XXXXXXXX` sends yourself a KES 1 prompt end to end.
    - Card (Paystack, KES): `PAYSTACK_SECRET_KEY`. In the Paystack dashboard set the webhook URL to
      `<site>/api/payments/paystack/webhook`.
 10. **Community link.** Set `NEXT_PUBLIC_COMMUNITY_URL` to the WhatsApp community invite. Until then
@@ -118,10 +120,12 @@ Things only the founder can supply or decide. Ordered by how much they block.
   answer wouldn't change anything in the portal. Add it only when something uses it.
 - **"Independent distributor" business type, and a WhatsApp number in onboarding.** Most
   distributors don't have a shop, and the health check link needs a number to send plans to.
-- **PayHero for M-Pesa, not Daraja directly.** PayHero handles the Safaricom side and settles to
-  any Till, Paybill or bank channel. Each M-Pesa confirmation is double-checked against PayHero's
-  status API, polling covers a missing callback, a late confirmation still activates the plan, and one
-  account can send at most 5 prompts in 15 minutes (PayHero pauses accounts with many failed prompts).
+- **Daraja for M-Pesa, not an aggregator (was PayHero until December 2026).** Straight from Safaricom,
+  so the only charge is Safaricom's tariff on our Paybill or Till; an aggregator adds its own fee on
+  every payment. The cost: we hold the Daraja app ourselves (go-live needs the business documents).
+  Each posted confirmation is double-checked with Safaricom's STK status query, polling covers a
+  missing callback, a late confirmation still activates the plan, and one account can send at most 5
+  prompts in 15 minutes (Daraja throttles shortcodes that send many failed prompts).
 - **The portal is an installable app (PWA), not an app-store app.** No store approval, instant updates, one
   codebase. iPhones need Share → Add to Home Screen (Apple offers no install button), and the installed app
   keeps its own login on iPhone, so we tell people they'll log in once.

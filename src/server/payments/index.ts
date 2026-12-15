@@ -4,7 +4,7 @@ import { refreshDistributorPage } from "../distributors";
 import { notifyPaymentSucceeded } from "../email";
 import { env, mpesaConfigured, paystackConfigured } from "../env";
 import * as mpesa from "./mpesa";
-import * as payhero from "./payhero";
+import * as daraja from "./daraja";
 import * as paystack from "./paystack";
 
 export type Method = "mpesa" | "card";
@@ -28,7 +28,8 @@ export interface PaymentRow {
   plan: PlanId;
   amount: number;
   method: Method;
-  provider: "payhero" | "paystack" | "test";
+  /** "mpesa" is Safaricom Daraja; "payhero" only on payments from before the switch. */
+  provider: "mpesa" | "payhero" | "paystack" | "test";
   status: "pending" | "succeeded" | "failed";
   phone: string | null;
   provider_ref: string | null;
@@ -60,15 +61,14 @@ export async function startPayment(opts: {
     if (!phone) return { ok: false, error: "Enter the M-Pesa number to pay from, like 0712 345 678." };
   }
 
-  const provider = mode === "test" ? "test" : opts.method === "mpesa" ? "payhero" : "paystack";
+  const provider = mode === "test" ? "test" : opts.method === "mpesa" ? "mpesa" : "paystack";
   const d = await db();
 
-  // PayHero pauses the whole account after too many failed prompts, so one
-  // person can't send prompt after prompt.
-  if (provider === "payhero") {
+  // Daraja throttles a shortcode that sends too many prompts, so one person can't send prompt after prompt.
+  if (provider === "mpesa") {
     const [{ n }] = await d.query<{ n: number }>(
       `select count(*)::int as n from payments
-        where workspace_id = $1 and provider = 'payhero' and created_at > now() - interval '15 minutes'`,
+        where workspace_id = $1 and provider = 'mpesa' and created_at > now() - interval '15 minutes'`,
       [opts.workspaceId],
     );
     if (n >= MAX_PROMPTS)
@@ -88,16 +88,12 @@ export async function startPayment(opts: {
   if (provider === "test") return { ok: true, paymentId: row.id, next: "test" };
 
   try {
-    if (provider === "payhero") {
-      const r = await payhero.stkPush({
-        phone: phone!,
-        amount,
-        externalReference: row.id,
-        customerName: opts.customerName || opts.email,
-      });
+    if (provider === "mpesa") {
+      const r = await daraja.stkPush({ phone: phone!, amount, accountReference: "SuppliAfya", description: "Suppli Afya" });
+      // CheckoutRequestID is how Safaricom's callback and status query find this payment.
       await d.query(`update payments set provider_ref = $2, raw = $3::jsonb, updated_at = now() where id = $1`, [
         row.id,
-        r.reference,
+        r.checkoutRequestId,
         json(r.raw),
       ]);
       return { ok: true, paymentId: row.id, next: "poll" };
@@ -149,6 +145,8 @@ export async function markSucceeded(paymentId: string, receipt: string | null, o
   await d.query(`update workspaces set plan = $2 where id = $1`, [p.workspace_id, p.plan]);
   // A renewal after a lapse puts their page back up.
   await refreshDistributorPage(p.workspace_id);
+  // The first payment starts the team's setup checklist, due from today. Never fails the payment.
+  await import("../admin/data").then((m) => m.ensureDeliverables(p.workspace_id)).catch((e) => console.error("Setup checklist not created:", e));
   // A welcome on the first payment, a receipt after that. Never fails the payment.
   await notifyPaymentSucceeded(p.id);
   return true;
@@ -168,8 +166,8 @@ export async function getPayment(paymentId: string) {
   return p ?? null;
 }
 
-/** Applies what PayHero says happened to an M-Pesa payment. */
-export async function applyMpesaOutcome(p: PaymentRow, o: payhero.StkOutcome) {
+/** Applies what Safaricom says happened to an M-Pesa payment. */
+export async function applyMpesaOutcome(p: PaymentRow, o: daraja.StkOutcome) {
   if (o.state === "success") {
     if (o.amount !== null && o.amount < p.amount) {
       await markFailed(p.id, "The amount paid didn't match the price. Contact us with your M-Pesa message and we'll sort it out.");
@@ -181,13 +179,13 @@ export async function applyMpesaOutcome(p: PaymentRow, o: payhero.StkOutcome) {
   }
 }
 
-/** For M-Pesa, if the callback hasn't arrived after a few seconds, ask PayHero directly. */
+/** For M-Pesa, if the callback hasn't arrived after a few seconds, ask Safaricom directly. */
 export async function refreshPending(p: PaymentRow): Promise<PaymentRow> {
-  if (p.status !== "pending" || p.provider !== "payhero" || !p.provider_ref) return p;
+  if (p.status !== "pending" || p.provider !== "mpesa" || !p.provider_ref) return p;
   const age = Date.now() - new Date(p.created_at).getTime();
   if (age < 8_000) return p;
   try {
-    await applyMpesaOutcome(p, await payhero.transactionStatus(p.provider_ref));
+    await applyMpesaOutcome(p, await daraja.query(p.provider_ref));
   } catch {
     /* network hiccup; try again on the next poll */
   }

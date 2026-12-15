@@ -110,6 +110,12 @@ export async function sendPasswordReset(to: string, token: string) {
   return sendEmail({ to, ...email, kind: "password_reset" });
 }
 
+/** A one-time sign-in link to the company dashboard. Not claimed in email_log: every request gets its own. */
+export async function sendAdminLink(to: string, token: string) {
+  const email = t.adminLinkEmail({ signInUrl: url(`/admin/auth?token=${encodeURIComponent(token)}`) });
+  return sendEmail({ to, ...email, kind: "admin_link" });
+}
+
 export const notifyPasswordChanged = safely("password_changed", async (to: string) => {
   await sendEmail({ to, ...t.passwordChangedEmail({ when: new Date(), forgotUrl: url("/login/forgot") }), kind: "password_changed" });
 });

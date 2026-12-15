@@ -28,7 +28,7 @@ npm run dev          # http://localhost:3000
 npm test             # engine, billing and daily-list tests
 npm run build
 npx playwright test  # end-to-end tests against a production build
-npm run payhero:check -- 07XXXXXXXX  # once PayHero keys are in .env.local: a real KES 1 prompt
+npm run daraja:check -- 07XXXXXXXX   # once Daraja keys are in .env.local: a real KES 1 prompt
 ```
 
 ## Configuration
@@ -41,7 +41,7 @@ Every variable is listed in `.env.example`.
 | `NEXT_PUBLIC_SUPPLI_WHATSAPP` | Team WhatsApp number (`2547XXXXXXXX`) |
 | `NEXT_PUBLIC_COMMUNITY_URL` | WhatsApp community invite shown in the portal (hidden if unset) |
 | `DATABASE_URL` | Postgres connection string. Unset: embedded Postgres in `PGLITE_DIR` (default `.data/pglite`) |
-| `PAYHERO_*` | M-Pesa prompts through PayHero, see `.env.example` and `docs/DECISIONS.md` |
+| `MPESA_*` | M-Pesa prompts straight from Safaricom Daraja, see `.env.example` and `docs/DECISIONS.md` |
 | `PAYSTACK_SECRET_KEY` | Card payments through Paystack |
 | `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` | Morning reminder notifications (optional; hidden until set) |
 | `STOREFRONT_SECRET` | Shared with the distributor storefronts. Signs orders they file through `/api/storefront/orders` |

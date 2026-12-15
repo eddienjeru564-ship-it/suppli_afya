@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/config/site";
 
-const PRIVATE = ["/portal", "/api/", "/start/pay", "/start/setup", "/start/welcome", "/card", "/login/reset", "/s/"];
+const PRIVATE = ["/portal", "/admin", "/api/", "/start/pay", "/start/setup", "/start/welcome", "/card", "/login/reset", "/s/"];
 
 /**
  * Search engines and AI assistants see the public site, so people asking Google, ChatGPT, Claude,

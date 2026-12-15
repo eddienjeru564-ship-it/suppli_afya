@@ -285,4 +285,90 @@ alter table site_events enable row level security;
 create index if not exists interactions_customer_idx on interactions(customer_id, created_at desc);
 `,
   },
+  {
+    version: 9,
+    sql: `
+-- The company dashboard (/admin). Staff sign in with a one-time link to an email on ADMIN_EMAILS;
+-- their sessions are kept apart from distributors'.
+create table admin_links (
+  token_hash text primary key,
+  email text not null,
+  expires_at timestamptz not null,
+  used_at timestamptz,
+  created_at timestamptz not null default now()
+);
+create table admin_sessions (
+  token_hash text primary key,
+  email text not null,
+  expires_at timestamptz not null,
+  created_at timestamptz not null default now()
+);
+
+-- The company's own sales pipeline: people who might become distributors.
+create table crm_leads (
+  id uuid primary key default gen_random_uuid(),
+  name text not null,
+  phone text,
+  email text,
+  business text,
+  location text,
+  source text,
+  stage text not null default 'new',
+  follow_up_on date,
+  workspace_id uuid references workspaces(id) on delete set null,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+create index crm_leads_stage_idx on crm_leads(stage, follow_up_on);
+
+-- What the company knows about each distributor account, beyond what they entered themselves.
+create table crm_accounts (
+  workspace_id uuid primary key references workspaces(id) on delete cascade,
+  follow_up_on date,
+  tags jsonb not null default '[]',
+  owner text,
+  updated_at timestamptz not null default now()
+);
+
+-- Calls, WhatsApps, meetings and notes, on a distributor or a lead.
+create table crm_notes (
+  id uuid primary key default gen_random_uuid(),
+  workspace_id uuid references workspaces(id) on delete cascade,
+  lead_id uuid references crm_leads(id) on delete cascade,
+  kind text not null default 'note',
+  body text not null,
+  author text not null,
+  created_at timestamptz not null default now()
+);
+create index crm_notes_workspace_idx on crm_notes(workspace_id, created_at desc);
+create index crm_notes_lead_idx on crm_notes(lead_id, created_at desc);
+
+-- What the setup fee pays for, per distributor: each item with a due date and who did it.
+create table deliverables (
+  id uuid primary key default gen_random_uuid(),
+  workspace_id uuid not null references workspaces(id) on delete cascade,
+  key text not null,
+  title text not null,
+  status text not null default 'todo',
+  due_on date,
+  done_at timestamptz,
+  done_by text,
+  note text,
+  sort int not null default 0,
+  created_at timestamptz not null default now(),
+  unique (workspace_id, key)
+);
+create index deliverables_open_idx on deliverables(status, due_on);
+
+-- Payments recorded by hand (cash, or M-Pesa sent straight to the till) say who recorded them.
+alter table payments add column if not exists recorded_by text;
+
+alter table admin_links enable row level security;
+alter table admin_sessions enable row level security;
+alter table crm_leads enable row level security;
+alter table crm_accounts enable row level security;
+alter table crm_notes enable row level security;
+alter table deliverables enable row level security;
+`,
+  },
 ];

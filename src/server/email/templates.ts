@@ -214,3 +214,18 @@ export function subscriptionEndedEmail(p: { name: string | null; plan: string; e
     `Your page stays open until ${emailDate(p.pageClosesOn)}.`,
   );
 }
+
+export function adminLinkEmail(p: { signInUrl: string }): Rendered {
+  return render(
+    "Your Suppli Afya dashboard sign-in link",
+    "Sign in to the company dashboard",
+    [
+      { p: "Use the button below to open the Suppli Afya company dashboard." },
+      { button: { label: "Sign in", url: p.signInUrl } },
+      { small: "The link works once, within the next 15 minutes. If the button doesn't open, copy this link into your browser:" },
+      { small: p.signInUrl },
+      { p: "If you didn't ask for this, you can ignore this email. Nobody can sign in without the link." },
+    ],
+    "Sign in to the company dashboard. The link works once, for 15 minutes.",
+  );
+}

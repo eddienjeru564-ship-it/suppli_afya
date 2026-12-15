@@ -6,8 +6,8 @@ import { PLAN } from "@/config/plans";
 process.env.PGLITE_DIR = "memory://";
 process.env.PAYMENTS_ALLOW_TEST = "true";
 delete process.env.DATABASE_URL;
-delete process.env.PAYHERO_API_USERNAME;
-delete process.env.PAYHERO_AUTH_TOKEN;
+delete process.env.MPESA_CONSUMER_KEY;
+delete process.env.MPESA_PASSKEY;
 delete process.env.PAYSTACK_SECRET_KEY;
 
 type Db = Awaited<ReturnType<typeof import("./db").db>>;
