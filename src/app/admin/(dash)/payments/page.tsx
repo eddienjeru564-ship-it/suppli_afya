@@ -3,7 +3,9 @@ import { Stat, StatusPill, displayName } from "@/components/admin/bits";
 import { adminInput } from "@/components/admin/StatefulForm";
 import { buttonClass } from "@/components/ui/Button";
 import { Card, Empty, PageHeader, Tabs, kesAmount } from "@/components/portal/ui";
+import { MpesaCheck } from "@/components/admin/MpesaCheck";
 import { paymentList } from "@/server/admin/data";
+import { env, mpesaConfigured, paystackConfigured } from "@/server/env";
 
 export const metadata = { title: "Payments" };
 const STATUSES = [
@@ -43,6 +45,24 @@ export default async function Payments(props: PageProps<"/admin/payments">) {
         <Stat label="By card" value={kesAmount(paid.filter((p) => p.method === "card").reduce((s, p) => s + p.amount, 0))} />
         <Stat label="Failed in this view" value={String(list.filter((p) => p.status === "failed").length)} alert={list.some((p) => p.status === "failed")} />
       </div>
+      <Card className="mb-6 p-5 sm:p-6">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="font-display text-[1.3rem] text-ink">Payment connections</h2>
+          <span className="text-[0.85rem] text-ink-mute">
+            Card: {paystackConfigured() ? "on (Paystack)" : "not set up"}
+          </span>
+        </div>
+        <p className="mt-1 text-[0.92rem] text-ink-soft">
+          {mpesaConfigured()
+            ? `M-Pesa: on, straight from Safaricom Daraja (${env.daraja.environment}, ${env.daraja.transactionType === "till" ? `Till ${env.daraja.tillNumber || env.daraja.shortcode}` : `Paybill ${env.daraja.shortcode}`}).`
+            : env.daraja.environment === "sandbox" && env.daraja.consumerKey
+              ? "M-Pesa: sandbox keys are set, but the live site only takes production keys. Set MPESA_ENV=production once the Daraja app is live."
+              : `M-Pesa: off. Add the MPESA_ keys from the Daraja portal in Vercel, then redeploy.${paystackConfigured() ? " Card payments work meanwhile." : " Card isn't set up either, so nobody can pay online yet: record payments by hand on each distributor's page."}`}
+        </p>
+        <div className="mt-4">
+          <MpesaCheck ready={mpesaConfigured()} />
+        </div>
+      </Card>
       <form className="mb-4 flex flex-wrap items-end gap-2">
         {status && <input type="hidden" name="status" value={status} />}
         <label className="grid gap-1 text-[0.8rem] font-semibold text-ink-soft">

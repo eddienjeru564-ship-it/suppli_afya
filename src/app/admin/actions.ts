@@ -9,6 +9,8 @@ import { db } from "@/server/db";
 import { sendAdminLink } from "@/server/email";
 import { markSucceeded } from "@/server/payments";
 import { normaliseKenyanPhone } from "@/server/payments/mpesa";
+import * as daraja from "@/server/payments/daraja";
+import { mpesaConfigured } from "@/server/env";
 
 const text = (v: FormDataEntryValue | null, max = 2000) => String(v ?? "").trim().slice(0, max);
 const date = (v: FormDataEntryValue | null) => {
@@ -206,4 +208,34 @@ export async function setLeadStage(fd: FormData) {
   if (!stage) return;
   await (await db()).query(`update crm_leads set stage = $2, updated_at = now() where id = $1`, [lid, stage]);
   revalidatePath("/admin", "layout");
+}
+
+// ------------------------------------------------------------------ M-Pesa check
+
+/**
+ * Sends a KES 1 prompt to a team phone, to prove the Daraja keys, shortcode and passkey work
+ * end to end. The shilling goes to our own Paybill or Till. The site's callback ignores it (it
+ * isn't a payment of ours), so nothing is activated.
+ */
+export async function testMpesa(_: ActionState, fd: FormData): Promise<ActionState & { checkout?: string }> {
+  await requireAdmin();
+  if (!mpesaConfigured()) return { ok: false, message: "M-Pesa isn't configured yet: add the MPESA_ keys in Vercel and redeploy." };
+  const phone = normaliseKenyanPhone(text(fd.get("phone"), 20));
+  if (!phone) return { ok: false, message: "Enter the phone to send the prompt to, like 0712 345 678." };
+  try {
+    const r = await daraja.stkPush({ phone, amount: 1, accountReference: "SuppliAfya", description: "Setup check" });
+    return { ok: true, checkout: r.checkoutRequestId, message: "Prompt sent. Enter the PIN on the phone, then press Check result." };
+  } catch (e) {
+    return { ok: false, message: e instanceof Error ? e.message : "Safaricom didn't accept the prompt." };
+  }
+}
+
+export async function checkMpesa(_: ActionState, fd: FormData): Promise<ActionState> {
+  await requireAdmin();
+  const checkout = text(fd.get("checkout"), 80);
+  if (!checkout) return { ok: false, message: "Send a prompt first." };
+  const o = await daraja.query(checkout).catch(() => ({ state: "pending" }) as const);
+  if (o.state === "success") return { ok: true, message: "Paid. M-Pesa works end to end: keys, shortcode, passkey and prompt." };
+  if (o.state === "failed") return { ok: false, message: `The prompt ended without paying: ${o.reason ?? o.code ?? "no reason given"}. The keys work; the payment didn't go through.` };
+  return { ok: false, message: "Still waiting for the phone. Enter the PIN, then check again." };
 }
