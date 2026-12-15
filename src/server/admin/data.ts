@@ -83,8 +83,25 @@ const ACCOUNT_SELECT = `
     left join subscriptions s on s.workspace_id = w.id
     left join crm_accounts c on c.workspace_id = w.id`;
 
-/** Gives every paid account (or just one) its setup checklist, once, due from its first payment. Idempotent. */
-export async function ensureDeliverables(workspaceId?: string) {
+/**
+ * Gives every paid account its setup checklist. Pages read through this, so it runs once at a time
+ * per server and at most once a minute: concurrent copies of the same inserts would only queue
+ * behind each other. A single account (its first payment) is always done at once.
+ */
+let sweep: { at: number; run: Promise<void> } | null = null;
+export async function ensureDeliverables(workspaceId?: string): Promise<void> {
+  if (workspaceId) return createDeliverables(workspaceId);
+  if (sweep && Date.now() - sweep.at < 60_000) return sweep.run;
+  const run = createDeliverables().catch((e) => {
+    sweep = null;
+    throw e;
+  });
+  sweep = { at: Date.now(), run };
+  return run;
+}
+
+/** The inserts themselves, idempotent: each item once per account, due from its first payment. */
+async function createDeliverables(workspaceId?: string) {
   const d = await db();
   for (const [i, x] of DELIVERABLES.entries()) {
     await d.query(

@@ -1,12 +1,17 @@
 import Link from "next/link";
+import { requireAdmin } from "@/server/admin/auth";
 import { StagePill, displayName, relativeDay } from "@/components/admin/bits";
 import { adminInput } from "@/components/admin/StatefulForm";
 import { Avatar, Card, Empty, PageHeader, Tabs, kesAmount, prettyPhone, shortDate } from "@/components/portal/ui";
 import { STAGES, accounts, type Stage } from "@/server/admin/data";
 
+/** A stuck query fails fast instead of holding the request for minutes. */
+export const maxDuration = 30;
 export const metadata = { title: "Distributors" };
 
 export default async function Distributors(props: PageProps<"/admin/distributors">) {
+  // Layouts and pages render in parallel: each page checks the session before it reads anything.
+  await requireAdmin();
   const sp = await props.searchParams;
   const stage = STAGES.find((s) => s.id === sp.stage)?.id as Stage | undefined;
   const q = typeof sp.q === "string" ? sp.q.slice(0, 60) : "";
