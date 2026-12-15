@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { requireAdmin } from "@/server/admin/auth";
 import { Stat, StatusPill, displayName } from "@/components/admin/bits";
 import { adminInput } from "@/components/admin/StatefulForm";
 import { buttonClass } from "@/components/ui/Button";
@@ -7,6 +8,8 @@ import { MpesaCheck } from "@/components/admin/MpesaCheck";
 import { paymentList } from "@/server/admin/data";
 import { env, mpesaConfigured, paystackConfigured } from "@/server/env";
 
+/** A stuck query fails fast instead of holding the request for minutes. */
+export const maxDuration = 30;
 export const metadata = { title: "Payments" };
 const STATUSES = [
   { id: "", label: "All" },
@@ -19,6 +22,8 @@ const how = (m: string, provider: string) =>
   `${m === "mpesa" ? "M-Pesa" : m === "card" ? "Card" : m === "cash" ? "Cash" : m === "bank" ? "Bank" : m}${provider === "manual" ? " · by hand" : provider === "test" ? " · test" : ""}`;
 
 export default async function Payments(props: PageProps<"/admin/payments">) {
+  // Layouts and pages render in parallel: each page checks the session before it reads anything.
+  await requireAdmin();
   const sp = await props.searchParams;
   const status = STATUSES.find((s) => s.id === sp.status)?.id ?? "";
   const from = day(sp.from);

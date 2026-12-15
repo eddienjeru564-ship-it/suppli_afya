@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { requireAdmin } from "@/server/admin/auth";
 import { notFound } from "next/navigation";
 import { addNote, saveLead } from "@/app/admin/actions";
 import { Section, StatusPill } from "@/components/admin/bits";
@@ -7,11 +8,15 @@ import { AdminField, StatefulForm, adminInput } from "@/components/admin/Statefu
 import { Card, longDate, prettyPhone } from "@/components/portal/ui";
 import { lead } from "@/server/admin/data";
 
+/** A stuck query fails fast instead of holding the request for minutes. */
+export const maxDuration = 30;
 export const metadata = { title: "Lead" };
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const NOTE_LABEL: Record<string, string> = { note: "Note", call: "Call", whatsapp: "WhatsApp", meeting: "Meeting", email: "Email" };
 
 export default async function LeadPage(props: PageProps<"/admin/leads/[id]">) {
+  // Layouts and pages render in parallel: each page checks the session before it reads anything.
+  await requireAdmin();
   const { id } = await props.params;
   if (!UUID.test(id)) notFound();
   const l = await lead(id);

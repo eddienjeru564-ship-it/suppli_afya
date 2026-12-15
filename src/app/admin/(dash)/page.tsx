@@ -1,9 +1,12 @@
 import Link from "next/link";
+import { requireAdmin } from "@/server/admin/auth";
 import { Section, Stat, relativeDay } from "@/components/admin/bits";
 import { Card, Empty, kesAmount } from "@/components/portal/ui";
 import { PLAN } from "@/config/plans";
 import { STAGES, overview, todos, type Todo } from "@/server/admin/data";
 
+/** A stuck query fails fast instead of holding the request for minutes. */
+export const maxDuration = 30;
 export const metadata = { title: "Overview" };
 
 const KIND: Record<Todo["kind"], { label: string; tone: string }> = {
@@ -16,6 +19,8 @@ const KIND: Record<Todo["kind"], { label: string; tone: string }> = {
 };
 
 export default async function AdminOverview() {
+  // Layouts and pages render in parallel: each page checks the session before it reads anything.
+  await requireAdmin();
   const [o, list] = await Promise.all([overview(), todos()]);
   const change = o.revenueLastMonth ? Math.round(((o.revenueMonth - o.revenueLastMonth) / o.revenueLastMonth) * 100) : null;
   const month = new Date().toLocaleDateString("en-KE", { month: "long", timeZone: "Africa/Nairobi" });

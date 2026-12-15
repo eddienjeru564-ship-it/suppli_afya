@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { requireAdmin } from "@/server/admin/auth";
 import { notFound } from "next/navigation";
 import { addNote, recordPayment, saveAccount, updateDeliverable } from "@/app/admin/actions";
 import { Detail, Section, StagePill, StatusPill, displayName, relativeDay } from "@/components/admin/bits";
@@ -9,12 +10,16 @@ import { site } from "@/config/site";
 import { businessTypeLabel } from "@/server/distributors";
 import { account, type Deliverable } from "@/server/admin/data";
 
+/** A stuck query fails fast instead of holding the request for minutes. */
+export const maxDuration = 30;
 export const metadata = { title: "Distributor" };
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const NOTE_LABEL = { note: "Note", call: "Call", whatsapp: "WhatsApp", meeting: "Meeting", email: "Email" } as const;
 
 export default async function DistributorPage(props: PageProps<"/admin/distributors/[id]">) {
+  // Layouts and pages render in parallel: each page checks the session before it reads anything.
+  await requireAdmin();
   const { id } = await props.params;
   if (!UUID.test(id)) notFound();
   const a = await account(id);

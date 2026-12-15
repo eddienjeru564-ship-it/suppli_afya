@@ -129,7 +129,7 @@ describe("company data", () => {
       [ws],
     );
     expect(p.id).toBeTruthy();
-    await data.ensureDeliverables();
+    await data.ensureDeliverables(ws);
     const rows = await d.query<{ key: string; due: string }>(
       `select key, to_char(due_on, 'YYYY-MM-DD') as due from deliverables where workspace_id = $1 order by sort`,
       [ws],

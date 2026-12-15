@@ -1,12 +1,17 @@
 import Link from "next/link";
+import { requireAdmin } from "@/server/admin/auth";
 import { StatusPill, relativeDay } from "@/components/admin/bits";
 import { buttonClass } from "@/components/ui/Button";
 import { Avatar, Card, Empty, PageHeader, Tabs, prettyPhone } from "@/components/portal/ui";
 import { LEAD_STAGES, leads } from "@/server/admin/data";
 
+/** A stuck query fails fast instead of holding the request for minutes. */
+export const maxDuration = 30;
 export const metadata = { title: "Leads" };
 
 export default async function Leads(props: PageProps<"/admin/leads">) {
+  // Layouts and pages render in parallel: each page checks the session before it reads anything.
+  await requireAdmin();
   const sp = await props.searchParams;
   const stage = LEAD_STAGES.find((s) => s.id === sp.stage)?.id;
   const all = await leads();

@@ -1,13 +1,18 @@
 import Link from "next/link";
+import { requireAdmin } from "@/server/admin/auth";
 import { updateDeliverable } from "@/app/admin/actions";
 import { displayName, relativeDay } from "@/components/admin/bits";
 import { Card, Empty, PageHeader, shortDate } from "@/components/portal/ui";
 import { DELIVERABLES, openDeliverables } from "@/server/admin/data";
 
+/** A stuck query fails fast instead of holding the request for minutes. */
+export const maxDuration = 30;
 export const metadata = { title: "Setup work" };
 
 /** Everything owed for setup fees, one card per distributor, the most overdue distributor first. */
 export default async function SetupWork() {
+  // Layouts and pages render in parallel: each page checks the session before it reads anything.
+  await requireAdmin();
   const list = await openDeliverables();
   const isLate = (due: string | null) => Boolean(due && relativeDay(due).endsWith("ago"));
   const groups = new Map<string, typeof list>();
