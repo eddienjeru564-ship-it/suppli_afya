@@ -24,7 +24,7 @@ export default async function LeadPage(props: PageProps<"/admin/leads/[id]">) {
           ← Leads
         </Link>
         <div className="mt-1 flex flex-wrap items-center gap-3">
-          <h1 className="font-display text-[2.1rem] leading-[1.05] tracking-[-0.02em] text-ink sm:text-[2.5rem]">{l.name}</h1>
+          <h1 className="font-display text-[1.7rem] leading-tight text-ink sm:text-[2rem]">{l.name}</h1>
           <StatusPill status={l.stage} />
         </div>
         <p className="mt-1.5 text-ink-soft">

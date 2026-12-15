@@ -47,7 +47,7 @@ export default async function Payments(props: PageProps<"/admin/payments">) {
       </div>
       <Card className="mb-6 p-5 sm:p-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="font-display text-[1.3rem] text-ink">Payment connections</h2>
+          <h2 className="font-display text-[1.05rem] text-ink">Payment connections</h2>
           <span className="text-[0.85rem] text-ink-mute">
             Card: {paystackConfigured() ? "on (Paystack)" : "not set up"}
           </span>

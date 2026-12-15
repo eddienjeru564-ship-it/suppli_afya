@@ -9,7 +9,7 @@ import { inputClass } from "@/components/ui/Field";
 export function ImportForm() {
   const [state, action, pending] = useActionState(importCustomers, null);
   return (
-    <form action={action} className="grid gap-4 rounded-[1.25rem] border border-ink/10 bg-paper p-5">
+    <form action={action} className="grid gap-4 rounded-2xl border border-ink/[0.08] bg-paper p-5">
       <label className="block text-[0.9rem] font-semibold text-ink">
         One customer per line: name, then phone
         <textarea

@@ -8,7 +8,7 @@ import { markDone, undoDone } from "@/app/portal/actions";
 import { whatsappLink } from "@/engine";
 import type { Task } from "@/server/portal";
 import { WhatsAppIcon } from "@/components/ui/icons";
-import { Pill } from "./ui";
+import { Avatar, Pill } from "./ui";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -84,7 +84,7 @@ export function TaskList({ tasks }: { tasks: Task[] }) {
     return (
       <div className="rounded-[1.25rem] border border-dashed border-ink/15 px-6 py-10 text-center">
         {toast}
-        <div className="font-display text-[1.35rem] text-ink">
+        <div className="font-display text-[1.15rem] text-ink">
           Nothing waiting on you right now
         </div>
         <p className="mx-auto mt-2 max-w-sm text-[0.93rem] leading-relaxed text-ink-soft">
@@ -125,9 +125,7 @@ export function TaskList({ tasks }: { tasks: Task[] }) {
                   aria-expanded={isOpen}
                   className="flex w-full items-center gap-3 p-4 text-left sm:px-5"
                 >
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-sand font-display text-lg text-ink">
-                    {t.title.charAt(0).toUpperCase()}
-                  </span>
+                  <Avatar name={t.title.split(" ordered")[0]} />
                   <span className="min-w-0 flex-1">
                     <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
                       <span className="font-semibold text-ink">{t.title}</span>

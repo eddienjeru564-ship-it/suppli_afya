@@ -8,6 +8,7 @@ import { WhatsAppIcon } from "@/components/ui/icons";
 import { SmsBubble } from "@/components/ui/SmsBubble";
 import { reorderSms } from "@/server/sms/templates";
 import { KindTag } from "./Screens";
+import { Avatar } from "@/components/portal/ui";
 import { KATE, SUGGESTED, TODAY, WHEN } from "./story";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -57,30 +58,43 @@ export function Workspace() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <div className="overflow-hidden rounded-[1.75rem] border border-ink/10 bg-cream shadow-float">
-            <div className="border-b border-ink/10 px-5 py-4 sm:px-6">
-              <div className="text-[0.8rem] text-ink-mute">{WHEN.today}</div>
-              <div className="font-display text-[1.45rem] leading-tight text-ink">Good morning, {KATE.first}.</div>
-              <div className="text-[0.9rem] text-ink-soft">{TODAY.length} people need you today.</div>
+          {/* Kate's real Today screen, in the app's own look, inside a browser window. */}
+          <div data-app className="overflow-hidden rounded-[1.25rem] border border-ink/10 bg-cream shadow-float">
+            <div aria-hidden className="flex items-center gap-3 border-b border-ink/[0.08] bg-paper px-4 py-2.5">
+              <span className="flex gap-1.5">
+                <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
+              </span>
+              <span className="mx-auto flex max-w-[15rem] flex-1 items-center justify-center gap-1.5 truncate rounded-md bg-cream px-3 py-1 text-[0.72rem] text-ink-mute">
+                <svg viewBox="0 0 12 12" className="h-2.5 w-2.5 shrink-0" fill="currentColor">
+                  <path d="M3.5 5V3.8a2.5 2.5 0 0 1 5 0V5h.3c.4 0 .7.3.7.7v4.1c0 .4-.3.7-.7.7H3.2a.7.7 0 0 1-.7-.7V5.7c0-.4.3-.7.7-.7h.3Zm1.2 0h2.6V3.8a1.3 1.3 0 0 0-2.6 0V5Z" />
+                </svg>
+                suppliafya.co.ke/portal
+              </span>
+              <span className="w-[2.6rem]" />
             </div>
-            <ul className="grid grid-cols-1 gap-1.5 p-3">
+            <div className="px-5 pb-2 pt-4 sm:px-6">
+              <div className="text-[0.78rem] font-medium text-ink-mute">{WHEN.today}</div>
+              <div className="font-display text-[1.35rem] leading-tight text-ink">Good morning, {KATE.first}.</div>
+              <div className="text-[0.88rem] text-ink-soft">{TODAY.length} people need you today.</div>
+            </div>
+            <ul className="grid grid-cols-1 gap-1.5 p-3 pt-2">
               {TODAY.map((p) => {
                 const isOpen = open === p.id;
                 return (
-                  <li key={p.id} className={clsx("pop-in min-w-0 origin-top rounded-2xl border transition-colors", isOpen ? "border-ink/15 bg-paper" : "border-transparent")}>
+                  <li key={p.id} className={clsx("pop-in min-w-0 origin-top rounded-2xl border bg-paper transition-colors", isOpen ? "border-ink/15 shadow-[0_1px_2px_rgb(22_36_28/0.05)]" : "border-ink/[0.06]")}>
                     <button
                       type="button"
                       onClick={() => setOpen(isOpen ? null : p.id)}
                       aria-expanded={isOpen}
                       className="flex w-full items-center gap-3 px-3 py-3 text-left"
                     >
-                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-sand font-display text-[1rem] text-ink">
-                        {p.name.charAt(0)}
-                      </span>
+                      <Avatar name={p.name} />
                       <span className="min-w-0 flex-1">
                         <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
                           <span className="text-[0.95rem] font-semibold text-ink">{p.name}</span>
-                          <KindTag kind={p.kind} className="!px-2 !text-[0.7rem]" />
+                          <KindTag kind={p.kind} className="!gap-1.5 !px-2 !text-[0.7rem] [&>span]:!h-1.5 [&>span]:!w-1.5" />
                         </span>
                         <span className={clsx("mt-0.5 block text-[0.86rem] text-ink-soft", !isOpen && "truncate")}>{p.why}</span>
                       </span>

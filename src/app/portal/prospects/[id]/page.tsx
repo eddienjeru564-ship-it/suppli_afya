@@ -21,7 +21,7 @@ export default async function ProspectPage(props: PageProps<"/portal/prospects/[
       </Link>
       <div>
         <div className="flex flex-wrap items-center gap-2">
-          <h1 className="font-display text-[2.2rem] leading-tight tracking-[-0.02em] text-ink">{[p.name, p.age].filter(Boolean).join(", ")}</h1>
+          <h1 className="font-display text-[1.75rem] leading-tight text-ink sm:text-[2rem]">{[p.name, p.age].filter(Boolean).join(", ")}</h1>
           <Pill tone={p.status} />
         </div>
         <p className="mt-1 text-[0.93rem] text-ink-soft">

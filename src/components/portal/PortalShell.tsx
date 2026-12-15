@@ -8,6 +8,7 @@ import type { ReactNode } from "react";
 import { Logo } from "@/components/brand/Logo";
 import { PortalRuntime } from "@/components/pwa/PortalRuntime";
 import { promptInstall, usePwa } from "@/components/pwa/store";
+import { Avatar } from "./ui";
 
 const NAV = [
   { href: "/portal", label: "Today", icon: IconToday },
@@ -36,19 +37,18 @@ export function PortalShell({
   return (
     <div data-app className="min-h-dvh bg-cream lg:grid lg:grid-cols-[16rem_1fr]">
       {/* desktop sidebar */}
-      <aside className="sticky top-0 hidden h-dvh flex-col border-r border-ink/10 bg-paper/60 px-4 py-5 lg:flex">
-        <Link href="/portal" className="px-2">
-          <Logo />
+      <aside className="sticky top-0 hidden h-dvh flex-col border-r border-ink/[0.08] bg-paper px-3 py-5 lg:flex">
+        <Link href="/portal" className="px-3">
+          <Logo className="h-7" />
         </Link>
-        <div className="mt-2 truncate px-2 text-[0.8rem] text-ink-mute">{businessName}</div>
-        <nav className="mt-8 grid gap-1">
+        <nav className="mt-8 grid gap-0.5">
           {NAV.map((n) => (
             <Link
               key={n.href}
               href={n.href}
               className={clsx(
-                "flex items-center gap-3 rounded-xl px-3 py-2.5 text-[0.95rem] font-medium transition-colors",
-                active(n.href) ? "bg-forest text-cream" : "text-ink-soft hover:bg-ink/5 hover:text-ink",
+                "flex min-h-10 items-center gap-3 rounded-lg px-3 text-[0.92rem] font-medium transition-colors",
+                active(n.href) ? "bg-forest/[0.08] text-forest" : "text-ink-soft hover:bg-ink/[0.04] hover:text-ink",
               )}
             >
               <n.icon className="h-[18px] w-[18px]" />
@@ -56,8 +56,8 @@ export function PortalShell({
               {n.href === "/portal/prospects" && newProspects > 0 && (
                 <span
                   className={clsx(
-                    "ml-auto rounded-full px-2 py-0.5 text-[0.7rem] font-semibold",
-                    active(n.href) ? "bg-cream/20 text-cream" : "bg-clay text-cream",
+                    "ml-auto rounded-full px-1.5 py-0.5 text-[0.7rem] font-semibold tabular-nums",
+                    "bg-clay text-cream",
                   )}
                 >
                   {newProspects}
@@ -71,7 +71,7 @@ export function PortalShell({
             <button
               type="button"
               onClick={promptInstall}
-              className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-left text-[0.95rem] font-medium text-ink-soft transition-colors hover:bg-ink/5 hover:text-ink"
+              className="flex min-h-10 items-center gap-3 rounded-lg px-3 text-left text-[0.92rem] font-medium text-ink-soft transition-colors hover:bg-ink/[0.04] hover:text-ink"
             >
               <IconInstall className="h-[18px] w-[18px]" />
               Install the app
@@ -80,19 +80,27 @@ export function PortalShell({
           <Link
             href="/portal/settings"
             className={clsx(
-              "flex items-center gap-3 rounded-xl px-3 py-2.5 text-[0.95rem] font-medium transition-colors",
-              active("/portal/settings") ? "bg-forest text-cream" : "text-ink-soft hover:bg-ink/5 hover:text-ink",
+              "flex min-h-10 items-center gap-3 rounded-lg px-3 text-[0.92rem] font-medium transition-colors",
+              active("/portal/settings") ? "bg-forest/[0.08] text-forest" : "text-ink-soft hover:bg-ink/[0.04] hover:text-ink",
             )}
           >
             <IconSettings className="h-[18px] w-[18px]" />
             Settings
           </Link>
+          {/* Whose workspace this is, at the foot of the sidebar. */}
+          <div className="mt-3 flex items-center gap-3 border-t border-ink/[0.08] px-2 pt-4">
+            <Avatar name={ownerName || businessName || "Suppli Afya"} size="sm" />
+            <div className="min-w-0 leading-tight">
+              <div className="truncate text-[0.86rem] font-semibold text-ink">{businessName || ownerName}</div>
+              {businessName && ownerName && <div className="truncate text-[0.78rem] text-ink-mute">{ownerName}</div>}
+            </div>
+          </div>
         </div>
       </aside>
 
       <div className="min-w-0 overflow-x-clip">
         {/* phone header */}
-        <header className="sticky top-0 z-30 border-b border-ink/10 bg-cream/90 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] pt-[env(safe-area-inset-top)] backdrop-blur lg:hidden">
+        <header className="sticky top-0 z-30 border-b border-ink/[0.08] bg-paper/90 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] pt-[env(safe-area-inset-top)] backdrop-blur lg:hidden">
           <div className="flex h-14 items-center justify-between">
             <Link href="/portal" aria-label="Today">
               <Logo className="h-7" />
@@ -100,12 +108,9 @@ export function PortalShell({
             <Link
               href="/portal/settings"
               aria-label="Settings and your account"
-              className={clsx(
-                "grid h-9 w-9 place-items-center rounded-full font-display text-[1.05rem] leading-none transition-colors",
-                active("/portal/settings") ? "bg-forest text-cream" : "bg-sand text-ink hover:bg-sand/70",
-              )}
+              className={clsx("grid h-11 w-11 place-items-center rounded-full transition-opacity hover:opacity-85", active("/portal/settings") && "ring-2 ring-forest ring-offset-2 ring-offset-cream")}
             >
-              {(ownerName.trim()[0] ?? "S").toUpperCase()}
+              <Avatar name={ownerName || businessName || "Suppli Afya"} size="sm" />
             </Link>
           </div>
         </header>
@@ -113,7 +118,7 @@ export function PortalShell({
           <PortalRuntime />
         </div>
         {banner}
-        <main className="mx-auto max-w-5xl px-4 pb-[calc(6.5rem+env(safe-area-inset-bottom))] pt-6 sm:px-6 lg:px-10 lg:pb-16 lg:pt-10">
+        <main className="mx-auto max-w-6xl px-4 pb-[calc(6.5rem+env(safe-area-inset-bottom))] pt-6 sm:px-6 lg:px-10 lg:pb-16 lg:pt-10">
           {children}
         </main>
       </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import clsx from "clsx";
+import { initials } from "@/components/portal/ui";
 import { motion } from "motion/react";
 import { Fragment, type ReactNode } from "react";
 import { PoweredBy } from "@/components/brand/Logo";
@@ -19,7 +20,7 @@ import { KATE, PLAN_REF, SARAH, SARAH_MESSAGE, SUGGESTED, type StoryProduct } fr
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-export function MockPhone({ children, className }: { children: ReactNode; className?: string }) {
+export function MockPhone({ children, className, light }: { children: ReactNode; className?: string; light?: boolean }) {
   return (
     <div
       className={clsx(
@@ -28,7 +29,10 @@ export function MockPhone({ children, className }: { children: ReactNode; classN
       )}
     >
       <div aria-hidden className="absolute left-1/2 top-2 z-20 h-5 w-20 -translate-x-1/2 rounded-full bg-[#0b1711]" />
-      <div className="relative h-full overflow-hidden rounded-[2rem]">{children}</div>
+      <div className="relative h-full overflow-hidden rounded-[2rem]">
+        {children}
+        <PhoneStatus light={light} className="!h-7 !px-6 !text-[0.62rem] transition-colors duration-300" />
+      </div>
     </div>
   );
 }
@@ -44,6 +48,41 @@ function Fade({ live, delay = 0, className, children }: { live?: boolean; delay?
     >
       {children}
     </motion.div>
+  );
+}
+
+/**
+ * The top of a phone screen: the time on the left, signal, wifi and battery on the right, either
+ * side of the camera. `light` for a dark header (WhatsApp's green), dark text otherwise.
+ */
+export function PhoneStatus({ light, className }: { light?: boolean; className?: string }) {
+  return (
+    <div
+      aria-hidden
+      className={clsx(
+        "pointer-events-none absolute inset-x-0 top-0 z-10 flex h-9 items-center justify-between px-7 text-[0.72rem] font-semibold tabular-nums",
+        light ? "text-white" : "text-ink",
+        className,
+      )}
+    >
+      <span>9:41</span>
+      <span className="flex items-center gap-1.5">
+        <svg viewBox="0 0 18 12" className="h-[0.6rem] w-auto" fill="currentColor">
+          <rect x="0" y="8" width="3" height="4" rx="0.8" />
+          <rect x="5" y="5.5" width="3" height="6.5" rx="0.8" />
+          <rect x="10" y="3" width="3" height="9" rx="0.8" />
+          <rect x="15" y="0" width="3" height="12" rx="0.8" />
+        </svg>
+        <svg viewBox="0 0 16 12" className="h-[0.6rem] w-auto" fill="currentColor">
+          <path d="M8 2.2c2.4 0 4.6.9 6.3 2.5l1.2-1.3A10.6 10.6 0 0 0 8 .4 10.6 10.6 0 0 0 .5 3.4l1.2 1.3A8.8 8.8 0 0 1 8 2.2Zm0 3.6c1.4 0 2.7.5 3.7 1.4l1.2-1.3A7.2 7.2 0 0 0 8 4a7.2 7.2 0 0 0-4.9 1.9l1.2 1.3c1-.9 2.3-1.4 3.7-1.4Zm0 3.5c.6 0 1.1.2 1.5.6L8 11.6 6.5 9.9c.4-.4.9-.6 1.5-.6Z" />
+        </svg>
+        <svg viewBox="0 0 26 12" className="h-[0.62rem] w-auto">
+          <rect x="0.5" y="0.5" width="22" height="11" rx="3" fill="none" stroke="currentColor" strokeOpacity="0.45" />
+          <rect x="2" y="2" width="16" height="8" rx="1.8" fill="currentColor" />
+          <rect x="23.5" y="4" width="1.8" height="4" rx="0.9" fill="currentColor" fillOpacity="0.45" />
+        </svg>
+      </span>
+    </div>
   );
 }
 
@@ -228,7 +267,7 @@ export function SuggestionsScreen({ live }: { live?: boolean }) {
 function ChatHeader({ with: who, initial }: { with: string; initial: string }) {
   return (
     <div className="flex items-center gap-2 bg-wa-deep px-3 pb-2.5 pt-8 text-white">
-      <span className="grid h-7 w-7 place-items-center rounded-full bg-[#dfe5e7] text-xs font-semibold text-wa-deep">{initial}</span>
+      <span className="grid h-7 w-7 place-items-center rounded-full bg-[#dfe5e7] text-[0.6rem] font-semibold text-wa-deep">{initial}</span>
       <div className="leading-tight">
         <div className="text-[0.8rem] font-semibold">{who}</div>
         <div className="text-[0.6rem] text-white/75">online</div>
@@ -275,7 +314,7 @@ function Bubble({
 export function ChatScreen({ live }: { live?: boolean }) {
   return (
     <div className="absolute inset-0 flex flex-col bg-wa-bg">
-      <ChatHeader with={KATE.name} initial={KATE.first[0]} />
+      <ChatHeader with={KATE.name} initial={initials(KATE.name)} />
       <div className="flex flex-1 flex-col justify-end overflow-hidden px-2.5 pb-3">
         <Bubble mine time="9:14 pm" live={live} delay={0.3} className="text-[0.62rem]">
           <WaText text={SARAH_MESSAGE} />
@@ -291,13 +330,18 @@ type Kind = "new" | "payment" | "reorder" | "checkin" | "quiet";
 
 /** The same tags the real Today list uses (src/components/portal/ui.tsx). */
 export const KIND: Record<Kind, { label: string; tone: string }> = {
-  new: { label: "New", tone: "bg-sage-soft text-forest" },
-  payment: { label: "Unpaid", tone: "bg-clay-soft text-clay" },
-  reorder: { label: "Reorder due", tone: "bg-[#f3e3c3] text-[#7a5412]" },
-  checkin: { label: "Check in", tone: "bg-sand text-ink-soft" },
-  quiet: { label: "Gone quiet", tone: "bg-ink/[0.06] text-ink-soft" },
+  new: { label: "New", tone: "bg-[#2f7d4f]" },
+  payment: { label: "Unpaid", tone: "bg-[#c2542d]" },
+  reorder: { label: "Reorder due", tone: "bg-[#c48b2c]" },
+  checkin: { label: "Check in", tone: "bg-[#5b7fa6]" },
+  quiet: { label: "Gone quiet", tone: "bg-[#8a8f87]" },
 };
 
 export function KindTag({ kind, className }: { kind: Kind; className?: string }) {
-  return <span className={clsx("rounded-full px-1.5 py-px text-[0.56rem] font-semibold", KIND[kind].tone, className)}>{KIND[kind].label}</span>;
+  return (
+    <span className={clsx("inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-ink/10 bg-paper px-1.5 py-px text-[0.56rem] font-medium text-ink-soft", className)}>
+      <span aria-hidden className={clsx("h-1 w-1 rounded-full", KIND[kind].tone)} />
+      {KIND[kind].label}
+    </span>
+  );
 }

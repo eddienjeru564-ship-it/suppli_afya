@@ -37,7 +37,7 @@ export default async function CustomerPage(props: PageProps<"/portal/customers/[
       </Link>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-[2.2rem] leading-tight tracking-[-0.02em] text-ink">{c.name}</h1>
+          <h1 className="font-display text-[1.75rem] leading-tight text-ink sm:text-[2rem]">{c.name}</h1>
           <p className="mt-1 text-[0.93rem] text-ink-soft">
             {[c.phone && prettyPhone(c.phone), `Customer since ${longDate(c.created_at)}`, c.source === "health_check" && "Came through your page"]
               .filter(Boolean)
@@ -159,7 +159,7 @@ export default async function CustomerPage(props: PageProps<"/portal/customers/[
 
 function Mini({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-[1.1rem] border border-ink/10 bg-paper p-3.5">
+    <div className="rounded-2xl border border-ink/[0.08] bg-paper p-3.5">
       <div className="text-[0.75rem] font-semibold text-ink-mute">{label}</div>
       <div className="mt-0.5 font-display text-[1.25rem] leading-tight text-ink">{value}</div>
     </div>
