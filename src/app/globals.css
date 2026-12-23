@@ -280,10 +280,10 @@
     animation: invite-ring 2.4s var(--ease-soft) infinite;
     pointer-events: none;
   }
-  /* Drawn left to right once the word it ends under has mostly risen. */
+  /* Drawn left to right just after the first paint; the words under it are already there. */
   .draw-underline {
     animation: draw-underline 0.8s var(--ease-soft) both;
-    animation-delay: calc(650ms + var(--i, 0) * 55ms);
+    animation-delay: 250ms;
   }
   @supports (animation-timeline: view()) {
     .reveal {

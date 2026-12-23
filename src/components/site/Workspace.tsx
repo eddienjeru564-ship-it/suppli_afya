@@ -156,7 +156,8 @@ export function Workspace() {
             </ul>
           </div>
 
-          <div className="relative mx-auto w-full max-w-[25rem]">
+          {/* The text above already says it; on a phone the picture would add a screen of scrolling. */}
+          <div className="relative mx-auto hidden w-full max-w-[25rem] lg:block">
             {/* What Sarah's lock screen shows: just the first line, so it has to be a good one. */}
             <div className="notify-in relative z-10 mx-3 flex items-start gap-3 rounded-[1.25rem] bg-forest-deep/95 px-4 py-3.5 text-cream shadow-float backdrop-blur">
               <span aria-hidden className="grid h-9 w-9 shrink-0 place-items-center rounded-[0.6rem] bg-[#34c759] text-white">

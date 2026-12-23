@@ -18,7 +18,8 @@ import { MobileCta } from "@/components/site/MobileCta";
  * One story, in order of what matters: the hero → where WhatsApp sales get lost → how it works,
  * by trying it (answers → recommendation → WhatsApp → the distributor gets the enquiry, and it
  * stops there) → and it doesn't stop at the enquiry (the daily follow-up list) → your name, your
- * page, your customers → common questions → pricing.
+ * page, your customers → pricing → common questions. Pricing comes before the questions so the
+ * answers about the setup fee and stopping are read with the price already in mind.
  */
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -43,10 +44,10 @@ export default function Home() {
           <YourPage />
         </Suspense>
         <Suspense>
-          <Faq />
+          <Pricing />
         </Suspense>
         <Suspense>
-          <Pricing />
+          <Faq />
         </Suspense>
       </main>
       <Footer />

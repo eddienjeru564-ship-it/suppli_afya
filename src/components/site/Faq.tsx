@@ -7,6 +7,7 @@ import { Plus } from "@/components/ui/icons";
 import { Reveal } from "@/components/ui/Reveal";
 import { keepTogether } from "@/components/ui/KeepTogether";
 import { FAQ } from "./faq-data";
+import { TeamWhatsApp, teamWhatsAppHref } from "./TeamWhatsApp";
 
 
 export function Faq() {
@@ -54,6 +55,12 @@ export function Faq() {
               </div>
             );
           })}
+          {teamWhatsAppHref && (
+            <div className="flex flex-wrap items-center justify-between gap-4 py-6">
+              <span className="font-display text-[1.3rem] leading-snug text-ink sm:text-[1.45rem]">Still have a question?</span>
+              <TeamWhatsApp label="Ask us on WhatsApp" />
+            </div>
+          )}
         </div>
       </div>
     </section>

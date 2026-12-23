@@ -2,6 +2,7 @@ import { Fragment, type CSSProperties } from "react";
 import { ButtonLink } from "@/components/ui/Button";
 import { MONTHLY_PRICE, SETUP_PRICE } from "@/config/plans";
 import { HeroPhone } from "./HeroPhone";
+import { TeamWhatsApp } from "./TeamWhatsApp";
 
 /**
  * The headline in phrases. Each starts a new line, so no line ends mid-thought ("…Turn" or "…Into"),
@@ -24,9 +25,7 @@ function Words({ items }: { items: Word[] }) {
   return items.map(({ w, i }, k) => (
     <Fragment key={i}>
       <span className="inline-block overflow-hidden pb-[0.08em] align-bottom">
-        <span className="rise-word" style={at(i)}>
-          {w}
-        </span>
+        <span className="inline-block">{w}</span>
       </span>
       {k < items.length - 1 && " "}
     </Fragment>
@@ -56,8 +55,9 @@ function Underline({ i }: { i: number }) {
 }
 
 /**
- * The first screen. Its entrances are CSS (globals.css: .rise, .rise-word), so the words are in
- * the HTML and readable before any JavaScript arrives, and look the same with reduced motion.
+ * The first screen. Everything a visitor needs to decide (headline, lede, buttons, price) paints on
+ * the first frame, with no entrance: on a slow phone a fade-in is the difference between reading the
+ * page and leaving it. The underline and the phone are the only motion, and neither holds up reading.
  */
 export function Hero() {
   return (
@@ -103,13 +103,13 @@ export function Hero() {
             })}
           </h1>
 
-          <p className="lede rise mt-7 max-w-[30rem]" style={at(9)}>
+          <p className="lede mt-7 max-w-[30rem]">
             Give customers a simple way to get personalised product recommendations based on their needs, lifestyle and
             goals, then connect with you on WhatsApp when they&apos;re ready. After that, Suppli Afya reminds you who to
             follow up with.
           </p>
 
-          <div className="rise mt-9 flex flex-col gap-3 sm:flex-row sm:items-center" style={at(11)}>
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
             <ButtonLink href="#try" size="lg" arrow>
               See it in action
             </ButtonLink>
@@ -118,11 +118,12 @@ export function Hero() {
             </ButtonLink>
           </div>
           {/* Two tidy lines on a phone, one line on wider screens: never a separator left hanging. */}
-          <p className="rise mt-5 text-[0.85rem] leading-relaxed text-ink-mute" style={at(13)}>
+          <p className="mt-5 text-[0.85rem] leading-relaxed text-ink-mute">
             <span className="block sm:inline">{SETUP_PRICE} setup, then {MONTHLY_PRICE} a month</span>
             <span className="hidden sm:inline"> · </span>
             <span>No contract · Pay by <span className="whitespace-nowrap">M-Pesa</span></span>
           </p>
+          <TeamWhatsApp className="mt-4" label="Questions? Message our team on WhatsApp" />
         </div>
 
         {/* Phones and small tablets would stack the phone below the buttons; there the demo further down shows it. */}

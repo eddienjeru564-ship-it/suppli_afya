@@ -7,6 +7,7 @@ import { Field } from "@/components/ui/Field";
 import { PasswordField } from "@/components/ui/PasswordField";
 import { PlanSummary } from "@/components/start/PlanSummary";
 import { StartShell } from "@/components/start/Shell";
+import { TeamWhatsApp } from "@/components/site/TeamWhatsApp";
 import { createAccount, type FormState } from "./actions";
 
 export function AccountStep() {
@@ -67,6 +68,7 @@ export function AccountStep() {
             Log in
           </Link>
         </p>
+        <TeamWhatsApp label="Not sure yet? Ask us on WhatsApp first" className="mt-4" />
       </div>
     </StartShell>
   );

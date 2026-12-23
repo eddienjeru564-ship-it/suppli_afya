@@ -6,6 +6,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Check } from "@/components/ui/icons";
 import { Reveal } from "@/components/ui/Reveal";
 import { MPesa, keepTogether } from "@/components/ui/KeepTogether";
+import { TeamWhatsApp } from "./TeamWhatsApp";
 
 /** One small drawing per part of the work: the shop, the follow-up, the payment, the setup. */
 const ICON: Record<FeatureGroup["id"], ReactNode> = {
@@ -162,7 +163,10 @@ function PriceCard() {
               <span className="whitespace-nowrap font-display text-[2.2rem] leading-none tracking-[-0.02em]">{kes(PLAN.monthly)}</span>
               <span className="text-[1rem] text-cream/70">a month</span>
             </div>
-            <p className="mt-2 text-[0.95rem] leading-snug text-cream/80">Under {kes(PER_DAY)} a day, from your second month.</p>
+            {/* Anchored to what it earns, not what it costs: BF Suma products start around KES 3,000 (docs/BRAIN.md). */}
+            <p className="mt-2 text-[0.95rem] leading-snug text-cream/80">
+              Less than one product sale a month. Under {kes(PER_DAY)} a day.
+            </p>
           </div>
         </div>
 
@@ -187,6 +191,7 @@ function PriceCard() {
               <span>No contract. Stop anytime.</span>
             </li>
           </ul>
+          <TeamWhatsApp tone="cream" label="Ask us anything first" className="mt-5" />
         </div>
       </div>
     </div>
@@ -202,7 +207,7 @@ function Group({ group, wide }: { group: FeatureGroup; wide?: boolean }) {
         </span>
         <h3 className="font-display text-[1.45rem] leading-none text-ink">{group.title}</h3>
       </div>
-      <ul className={clsx("mt-5 grid gap-4", wide && "md:grid-cols-2 md:gap-x-8")}>
+      <ul className={clsx("mt-5 grid gap-2.5 md:gap-4", wide && "md:grid-cols-2 md:gap-x-8")}>
         {group.features.map((f) => (
           <li key={f.title} className="flex items-start gap-3">
             <Check className={clsx("mt-[0.2rem] h-4 w-4 shrink-0", f.soon ? "text-ink-mute/60" : "text-moss")} />
@@ -218,7 +223,8 @@ function Group({ group, wide }: { group: FeatureGroup; wide?: boolean }) {
                   </>
                 )}
               </div>
-              <p className="mt-0.5 text-[0.9rem] leading-relaxed text-ink-soft">{keepTogether(f.body)}</p>
+              {/* Titles carry the list on a phone; the detail is for wider screens (and repeats on /start). */}
+              <p className="mt-0.5 hidden text-[0.9rem] leading-relaxed text-ink-soft md:block">{keepTogether(f.body)}</p>
             </div>
           </li>
         ))}
@@ -263,6 +269,7 @@ function Setup() {
           </a>
           .
         </p>
+        <TeamWhatsApp />
       </Reveal>
     </div>
   );
