@@ -33,7 +33,7 @@ export const GUIDES: Guide[] = [
     summary: "Turn \"which one should I take?\" into an order, without sending photo after photo.",
     readMinutes: 5,
     published: "2026-11-05",
-    updated: "2026-11-05",
+    updated: "2026-12-25",
     sections: [
       {
         heading: "Most sales start with one question",
@@ -73,8 +73,8 @@ export const GUIDES: Guide[] = [
       {
         heading: "Where Suppli Afya helps",
         paragraphs: [
-          "Suppli Afya gives you your own page with your name on it. Customers answer a short assessment there and see which products may suit them, with the reasons. Then they message you on WhatsApp with their answers already written.",
-          "You still do the selling, on your own WhatsApp. You just start every conversation knowing what the customer needs.",
+          "Suppli Afya gives your customers a personal wellness page with your name on it. They answer a few questions there and get suggestions, with the reason for each. Then they message you on WhatsApp with their answers already written.",
+          "You still do the selling, on your own WhatsApp. You just start every conversation knowing what the customer needs, and you stop explaining the same products in every chat.",
         ],
       },
     ],
@@ -87,7 +87,7 @@ export const GUIDES: Guide[] = [
     summary: "When to message, what to say, and how to keep track of who needs you today.",
     readMinutes: 4,
     published: "2026-11-05",
-    updated: "2026-11-05",
+    updated: "2026-12-25",
     sections: [
       {
         heading: "Most sales are lost after the first chat",
@@ -125,7 +125,8 @@ export const GUIDES: Guide[] = [
       {
         heading: "Where Suppli Afya helps",
         paragraphs: [
-          "Suppli Afya makes that list for you. Each morning your app shows who needs you today and why, each with a WhatsApp message ready to send. Customers who are about to run out can also get a short reminder text, signed with your name.",
+          "Suppli Afya makes that list for you. Every enquiry from your page lands on it, along with unpaid orders and customers due a reorder. Each morning your app shows who needs you and why, with a WhatsApp message ready to send.",
+          "Customers who are about to run out can also get a short reminder text, signed with your name.",
         ],
       },
     ],
@@ -138,7 +139,7 @@ export const GUIDES: Guide[] = [
     summary: "Know when customers will run out, and be there before they buy elsewhere.",
     readMinutes: 4,
     published: "2026-11-05",
-    updated: "2026-11-05",
+    updated: "2026-12-25",
     sections: [
       {
         heading: "Your best customers already know you",
@@ -171,7 +172,7 @@ export const GUIDES: Guide[] = [
         heading: "Where Suppli Afya helps",
         paragraphs: [
           "Suppli Afya works out when each customer is likely to run out from what they bought. A few days before, it puts them on your morning list with a message ready to send, and it can send them a short reminder text in your name.",
-          "Customers can also reorder from your own shop page at any time, and their order comes straight to your WhatsApp.",
+          "Customers can also reorder from your page at any time, and their order comes straight to your WhatsApp.",
         ],
       },
     ],
