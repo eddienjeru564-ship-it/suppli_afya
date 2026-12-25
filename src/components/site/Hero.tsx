@@ -6,15 +6,15 @@ import { TeamWhatsApp } from "./TeamWhatsApp";
 
 /**
  * The headline in phrases, one per line, so no line ends mid-thought and "BF Suma" never splits.
- * It says what the product does for the distributor's customers, which is what they're selling
- * (docs/POSITIONING.md). Sized to its own column (container units): the longest phrase, "Help every
- * customer", fits one line on a phone at 10.6cqi and on wide screens at 7.8cqi. Sentence case.
+ * Founder's wording (December 2026). Sized to its own column (container units): on wide screens
+ * 7.8cqi fits "Helping BF Suma distributors" on one line; on phones that phrase wraps and 10.6cqi
+ * keeps "turn customer interest" on one line. Sentence case.
  */
-const HEADLINE = ["Help every customer", "find the right", "BF\u00a0Suma products"].map((l) => l.split(" "));
+const HEADLINE = ["Helping BF\u00a0Suma distributors", "turn customer interest", "into sales"].map((l) => l.split(" "));
 /** Where each phrase's words start in the entrance sequence. */
 const START = HEADLINE.map((_, l) => HEADLINE.slice(0, l).flat().length);
-/** Underlined in clay, like a pen stroke: the point of the whole product. The one mark in the headline. */
-const MARKED = new Set(["right"]);
+/** Underlined in clay, like a pen stroke: the interest every sale starts from. The one mark in the headline. */
+const MARKED = new Set(["customer", "interest"]);
 const at = (i: number) => ({ "--i": i }) as CSSProperties;
 
 type Word = { w: string; i: number };
@@ -69,7 +69,6 @@ export function Hero() {
       <div className="container-x grid items-center gap-16 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10">
         <div className="@container">
           {/* One headline: who it's for and what it does. Smaller than display-xl, since it's a sentence. */}
-          <p className="mb-5 text-[0.9rem] font-semibold text-moss">For BF&nbsp;Suma distributors in Kenya</p>
           <h1 className="display-xl text-[length:min(10.6cqi,2.6rem)] leading-[1.04] text-ink @min-[30rem]:text-[length:min(7.8cqi,4.4rem)]">
             {/* Each word rises inside its own clipping box; the spaces sit between the boxes, where they
                 stay spaces (a space at the end of an inline-block is dropped). The marked words share
@@ -104,8 +103,8 @@ export function Hero() {
           </h1>
 
           <p className="lede mt-7 max-w-[30rem]">
-            Get your own wellness page, where customers answer a few questions and see what suits them, and why. Then they
-            WhatsApp you, ready to order.
+            Give your customers a personal wellness page where they can explore products, answer a few questions and
+            receive personalised recommendations based on their needs and goals.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
