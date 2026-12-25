@@ -10,11 +10,11 @@ import { StartShell } from "@/components/start/Shell";
 import { TeamWhatsApp } from "@/components/site/TeamWhatsApp";
 import { createAccount, type FormState } from "./actions";
 
-export function AccountStep() {
+export function AccountStep({ founding }: { founding: boolean }) {
   const [state, action, pending] = useActionState<FormState, FormData>(createAccount, {});
 
   return (
-    <StartShell step={0} aside={<PlanSummary />}>
+    <StartShell step={0} aside={<PlanSummary founding={founding} />}>
       <div className="max-w-md">
         <h1 className="font-display text-[2.3rem] leading-[1.05] tracking-[-0.02em] text-ink sm:text-[2.8rem]">
           Create your account

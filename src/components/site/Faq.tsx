@@ -4,6 +4,8 @@ import clsx from "clsx";
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { Plus } from "@/components/ui/icons";
+import { ButtonLink } from "@/components/ui/Button";
+import { FOUNDING, FOUNDING_PRICE, MONTHLY_PRICE, SETUP_PRICE } from "@/config/plans";
 import { Reveal } from "@/components/ui/Reveal";
 import { keepTogether } from "@/components/ui/KeepTogether";
 import { FAQ } from "./faq-data";
@@ -63,6 +65,20 @@ export function Faq() {
           )}
         </div>
       </div>
+
+      {/* The one last thing to do, for anyone who read this far. */}
+      <Reveal className="container-x mt-16 flex flex-col items-center text-center sm:mt-20">
+        <h2 className="font-display text-[1.9rem] leading-tight tracking-[-0.015em] text-ink sm:text-[2.3rem]">
+          {FOUNDING.open ? "Be one of our first 10" : "Ready when you are"}
+        </h2>
+        <p className="mt-3 max-w-[30rem] text-[1rem] leading-relaxed text-ink-soft">
+          {FOUNDING.open ? `Setup for ${FOUNDING_PRICE} instead of ${SETUP_PRICE}, then ${MONTHLY_PRICE} a month.` : `${SETUP_PRICE} setup, then ${MONTHLY_PRICE} a month.`}{" "}
+          We do the setup. You share your page.
+        </p>
+        <ButtonLink href="/start" size="lg" className="mt-7" arrow>
+          {FOUNDING.open ? "Claim a founding spot" : "Get started"}
+        </ButtonLink>
+      </Reveal>
     </section>
   );
 }

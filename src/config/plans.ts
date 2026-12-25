@@ -18,7 +18,7 @@ export interface PlanFeature {
 }
 
 export interface FeatureGroup {
-  id: "sell" | "follow" | "setup";
+  id: "choose" | "follow" | "setup";
   title: string;
   features: PlanFeature[];
 }
@@ -49,20 +49,20 @@ export const PLAN: Plan = {
   monthlySummary: true,
   groups: [
     {
-      id: "sell",
-      title: "Sell",
+      id: "choose",
+      title: "Help customers choose",
       features: [
         {
-          title: "Your own branded shop",
+          title: "Personal product suggestions",
+          body: "A short assessment matches each customer to products and explains why each one suits them.",
+        },
+        {
+          title: "Your own wellness page",
           body: "Your name and photo at yourname.suppliafya.co.ke, with every product and its price.",
         },
         {
-          title: "WhatsApp checkout",
-          body: "Customers fill a basket and send the order to your WhatsApp, with their details already written.",
-        },
-        {
-          title: "Personal product recommendations",
-          body: "A short assessment matches each customer to products, explains why, and sends them to you on WhatsApp.",
+          title: "Orders on your WhatsApp",
+          body: "Customers send their choice or basket to your WhatsApp, with their details already written.",
         },
         {
           title: "Personal QR business cards",
@@ -72,7 +72,7 @@ export const PLAN: Plan = {
     },
     {
       id: "follow",
-      title: "Follow up",
+      title: "Follow up and reorders",
       features: [
         {
           title: "Your customer app",
@@ -95,11 +95,11 @@ export const PLAN: Plan = {
     },
     {
       id: "setup",
-      title: "Done for you",
+      title: "Set up for you",
       features: [
         {
           title: "Full setup by our team",
-          body: "We build your shop, add your products and prices, and design your cards.",
+          body: "We build your page, add your products and prices, and design your cards.",
         },
         {
           title: "Your existing customers moved in",
@@ -124,14 +124,23 @@ export function planFor(id?: string | null): Plan {
   return PLAN;
 }
 
-/** What a workspace pays next: the setup fee the first time, the monthly fee after that. */
-export function amountDue(hasPaidBefore: boolean): number {
-  return hasPaidBefore ? PLAN.monthly : PLAN.setupFee;
+/**
+ * The founding offer (founder decision, December 2026): the first 10 distributors to pay get a lower
+ * setup fee, which still includes the first month. Checkout counts the spots really taken
+ * (server/payments: foundingSpotsLeft), so the 11th distributor is charged the standard fee even if
+ * the site still shows the offer. Set `open` to false to take the offer off the site.
+ */
+export const FOUNDING = { open: true, spots: 10, setupFee: 3500 } as const;
+
+/** What a workspace pays next: the setup fee the first time (founding while spots last), the monthly fee after that. */
+export function amountDue(hasPaidBefore: boolean, founding = false): number {
+  if (hasPaidBefore) return PLAN.monthly;
+  return founding ? FOUNDING.setupFee : PLAN.setupFee;
 }
 
 /** What a payment of this amount was for, for receipts and payment history. */
 export function paymentLabel(amount: number): string {
-  return amount === PLAN.setupFee ? "Setup and first month" : "Monthly subscription";
+  return amount === PLAN.setupFee || amount === FOUNDING.setupFee ? "Setup and first month" : "Monthly subscription";
 }
 
 export const kes = (n: number) => `KES ${Math.round(n).toLocaleString("en-KE")}`;
@@ -139,3 +148,6 @@ export const kes = (n: number) => `KES ${Math.round(n).toLocaleString("en-KE")}`
 /** "KES 2,500" with a non-breaking space, for "then … a month" lines. */
 export const MONTHLY_PRICE = kes(PLAN.monthly).replace(" ", " ");
 export const SETUP_PRICE = kes(PLAN.setupFee).replace(" ", " ");
+export const FOUNDING_PRICE = kes(FOUNDING.setupFee).replace(" ", "\u00a0");
+/** What a founding distributor saves on setup. */
+export const FOUNDING_SAVING = kes(PLAN.setupFee - FOUNDING.setupFee).replace(" ", "\u00a0");

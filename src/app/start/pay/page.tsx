@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getAccount, nextStepFor, subscriptionState } from "@/server/auth";
 import { db } from "@/server/db";
-import { methodModes } from "@/server/payments";
+import { foundingSpotsLeft, methodModes } from "@/server/payments";
 import { PaymentStep } from "./PaymentStep";
 
 export const metadata: Metadata = { title: "Payment" };
@@ -23,11 +23,15 @@ export default async function PayPage(props: PageProps<"/start/pay">) {
   );
   const failedHere = typeof sp.payment === "string" && last?.id === sp.payment && last.status === "failed";
 
+  const renewing = Boolean(account.subscription);
+  const founding = !renewing && (await foundingSpotsLeft()) > 0;
+
   return (
     <PaymentStep
       modes={methodModes()}
       email={account.user.email}
-      renewing={Boolean(account.subscription)}
+      renewing={renewing}
+      founding={founding}
       lastPhone={last?.phone ?? null}
       lastFailure={failedHere ? last.failure_reason : null}
     />

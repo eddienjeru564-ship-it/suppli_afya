@@ -5,22 +5,11 @@ import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { Reveal } from "@/components/ui/Reveal";
 import { WhatsAppIcon } from "@/components/ui/icons";
-import { SmsBubble } from "@/components/ui/SmsBubble";
-import { reorderSms } from "@/server/sms/templates";
 import { KindTag } from "./Screens";
 import { Avatar } from "@/components/portal/ui";
-import { KATE, SUGGESTED, TODAY, WHEN } from "./story";
+import { KATE, TODAY, WHEN } from "./story";
 
 const ease = [0.22, 1, 0.36, 1] as const;
-
-/** The text Sarah gets from Kate on the morning of the story, two days before she runs out. */
-const SARAH_TEXT = reorderSms({
-  customer: { name: "Sarah" },
-  seller: { name: KATE.name, whatsapp: "254722750455" },
-  products: SUGGESTED.map((p) => p.name),
-  dueAt: new Date("2026-10-28T09:00:00Z"),
-  stopUrl: "suppliafya.co.ke/s/Ab3xK9q",
-});
 
 /**
  * The second story, after the enquiry: the distributor wakes up knowing who needs them today and
@@ -37,7 +26,8 @@ export function Workspace() {
           <p className="font-display text-[1.45rem] italic leading-snug text-clay">And it doesn&apos;t stop at the enquiry.</p>
           <h2 className="display-lg mt-3 max-w-[15ch] text-ink">Each morning, a short list of who to talk to, and why</h2>
           <p className="lede mt-6 max-w-[30rem]">
-            New enquiries, unpaid orders, check-ins and reorders, each with a WhatsApp message ready to send.
+            New enquiries, unpaid orders and reorders, each with a WhatsApp message ready to send. Customers also get a
+            reminder text in your name before they run out.
           </p>
           <p className="mt-5 max-w-[30rem] text-[1.05rem] font-semibold leading-snug text-ink">
             You don&apos;t have to remember who to follow up with.
@@ -118,40 +108,6 @@ export function Workspace() {
         </Reveal>
       </div>
 
-      {/* And the customers who need a nudge get one by text, without Kate lifting a finger. */}
-      <div className="container-x mt-16 sm:mt-24">
-        <Reveal className="grid grid-cols-1 items-center gap-10 rounded-[2rem] bg-cream p-6 ring-1 ring-ink/[0.06] sm:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)] lg:gap-16 lg:p-14">
-          <div className="min-w-0">
-            <h3 className="font-display text-[1.9rem] leading-[1.1] tracking-[-0.015em] text-ink sm:text-[2.3rem]">
-              Reminder texts, in your name
-            </h3>
-            <p className="mt-4 max-w-[30rem] text-[1.02rem] leading-relaxed text-ink-soft">
-              Customers get a short text three days before they run out, or when they still owe you. They can stop them with
-              one tap.
-            </p>
-          </div>
-
-          {/* The text above already says it; on a phone the picture would add a screen of scrolling. */}
-          <div className="relative mx-auto hidden w-full max-w-[25rem] lg:block">
-            {/* What Sarah's lock screen shows: just the first line, so it has to be a good one. */}
-            <div className="notify-in relative z-10 mx-3 flex items-start gap-3 rounded-[1.25rem] bg-forest-deep/95 px-4 py-3.5 text-cream shadow-float backdrop-blur">
-              <span aria-hidden className="grid h-9 w-9 shrink-0 place-items-center rounded-[0.6rem] bg-[#34c759] text-white">
-                <svg viewBox="0 0 20 20" className="h-5 w-5" fill="currentColor">
-                  <path d="M10 3C5.6 3 2 5.9 2 9.5c0 2 1.1 3.8 2.9 5L4.2 17l3-1.6c.9.3 1.8.4 2.8.4 4.4 0 8-2.9 8-6.4S14.4 3 10 3Z" />
-                </svg>
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="flex items-center justify-between gap-2 text-[0.72rem] text-cream/60">
-                  <span className="font-semibold tracking-[0.04em] text-cream/85">SUPPLIAFYA</span>
-                  <span>08:00</span>
-                </span>
-                <span className="mt-0.5 block text-[0.9rem] leading-snug">{SARAH_TEXT.preview}</span>
-              </span>
-            </div>
-            <SmsBubble body={SARAH_TEXT.body} time="Mon 08:00" className="-mt-5 pt-9 shadow-card" />
-          </div>
-        </Reveal>
-      </div>
     </section>
   );
 }

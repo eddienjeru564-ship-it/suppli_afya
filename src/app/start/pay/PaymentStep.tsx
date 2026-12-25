@@ -30,12 +30,15 @@ export function PaymentStep({
   modes,
   email,
   renewing,
+  founding,
   lastPhone,
   lastFailure,
 }: {
   modes: Record<Method, Mode>;
   email: string;
   renewing: boolean;
+  /** A founding spot is still open, so the first payment is the founding setup fee. */
+  founding: boolean;
   lastPhone: string | null;
   lastFailure: string | null;
 }) {
@@ -47,7 +50,7 @@ export function PaymentStep({
   const [stage, setStage] = useState<Stage>(lastFailure ? { kind: "failed", reason: lastFailure } : { kind: "choose" });
   const [pending, start] = useTransition();
   // The server works the amount out the same way: setup the first time, the monthly fee after.
-  const amount = amountDue(renewing);
+  const amount = amountDue(renewing, founding);
   const mode = modes[method];
 
   const pay = () => {
@@ -74,7 +77,7 @@ export function PaymentStep({
   };
 
   return (
-    <StartShell step={1} aside={<PlanSummary renewing={renewing} />}>
+    <StartShell step={1} aside={<PlanSummary renewing={renewing} founding={founding} />}>
       <div className="max-w-md">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div

@@ -1,21 +1,20 @@
 import { Fragment, type CSSProperties } from "react";
 import { ButtonLink } from "@/components/ui/Button";
-import { MONTHLY_PRICE, SETUP_PRICE } from "@/config/plans";
+import { FOUNDING, FOUNDING_PRICE, MONTHLY_PRICE, SETUP_PRICE } from "@/config/plans";
 import { HeroPhone } from "./HeroPhone";
 import { TeamWhatsApp } from "./TeamWhatsApp";
 
 /**
- * The headline in phrases. Each starts a new line, so no line ends mid-thought ("…Turn" or "…Into"),
- * and "BF Suma" never splits. It's sized to its own column (container units), not the window or the
- * browser's font metrics: where the column fits the first phrase it reads in three lines (7.8cqi
- * leaves ~5% spare on "Helping BF Suma distributors"); on phones that phrase wraps and 10.6cqi keeps
- * "turn product interest" and "into paying customers" on one line each. Sentence case: it scans faster.
+ * The headline in phrases, one per line, so no line ends mid-thought and "BF Suma" never splits.
+ * It says what the product does for the distributor's customers, which is what they're selling
+ * (docs/POSITIONING.md). Sized to its own column (container units): the longest phrase, "Help every
+ * customer", fits one line on a phone at 10.6cqi and on wide screens at 7.8cqi. Sentence case.
  */
-const HEADLINE = ["Helping BF\u00a0Suma distributors", "turn product interest", "into paying customers"].map((l) => l.split(" "));
+const HEADLINE = ["Help every customer", "find the right", "BF\u00a0Suma products"].map((l) => l.split(" "));
 /** Where each phrase's words start in the entrance sequence. */
 const START = HEADLINE.map((_, l) => HEADLINE.slice(0, l).flat().length);
-/** Underlined in clay, like a pen stroke: the interest every sale starts from. The one mark in the headline. */
-const MARKED = new Set(["product", "interest"]);
+/** Underlined in clay, like a pen stroke: the point of the whole product. The one mark in the headline. */
+const MARKED = new Set(["right"]);
 const at = (i: number) => ({ "--i": i }) as CSSProperties;
 
 type Word = { w: string; i: number };
@@ -70,6 +69,7 @@ export function Hero() {
       <div className="container-x grid items-center gap-16 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10">
         <div className="@container">
           {/* One headline: who it's for and what it does. Smaller than display-xl, since it's a sentence. */}
+          <p className="mb-5 text-[0.9rem] font-semibold text-moss">For BF&nbsp;Suma distributors in Kenya</p>
           <h1 className="display-xl text-[length:min(10.6cqi,2.6rem)] leading-[1.04] text-ink @min-[30rem]:text-[length:min(7.8cqi,4.4rem)]">
             {/* Each word rises inside its own clipping box; the spaces sit between the boxes, where they
                 stay spaces (a space at the end of an inline-block is dropped). The marked words share
@@ -104,21 +104,31 @@ export function Hero() {
           </h1>
 
           <p className="lede mt-7 max-w-[30rem]">
-            Customers answer a few questions and see what suits them. Then they message you on WhatsApp. We remind you
-            who to follow up with.
+            Your own wellness page, where customers answer a few questions and see what suits them, and why. Then they
+            WhatsApp you, ready to order.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
             <ButtonLink href="#try" size="lg" arrow>
-              See it in action
+              Try it as a customer
             </ButtonLink>
             <ButtonLink href="#pricing" size="lg" variant="secondary">
-              Claim your page
+              {FOUNDING.open ? "Claim a founding spot" : "Claim your page"}
             </ButtonLink>
           </div>
           {/* Two tidy lines on a phone, one line on wider screens: never a separator left hanging. */}
           <p className="mt-5 text-[0.85rem] leading-relaxed text-ink-mute">
-            <span className="block sm:inline">{SETUP_PRICE} setup, then {MONTHLY_PRICE} a month</span>
+            <span className="block sm:inline">
+              {FOUNDING.open ? (
+                <>
+                  <span className="font-semibold text-ink">First 10:</span> {FOUNDING_PRICE} setup <s>{SETUP_PRICE}</s>, then {MONTHLY_PRICE} a month
+                </>
+              ) : (
+                <>
+                  {SETUP_PRICE} setup, then {MONTHLY_PRICE} a month
+                </>
+              )}
+            </span>
             <span className="hidden sm:inline"> · </span>
             <span>No contract · Pay by <span className="whitespace-nowrap">M-Pesa</span></span>
           </p>

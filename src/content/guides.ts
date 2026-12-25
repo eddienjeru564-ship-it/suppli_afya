@@ -27,7 +27,7 @@ export interface Guide {
 export const GUIDES: Guide[] = [
   {
     slug: "sell-bf-suma-products-on-whatsapp",
-    title: "How to Sell BF Suma Products on WhatsApp",
+    title: "How to sell BF Suma products on WhatsApp",
     description:
       "A practical guide for BF Suma distributors in Kenya: how to turn \"which one should I take?\" messages on WhatsApp into orders, without sending photo after photo.",
     summary: "Turn \"which one should I take?\" into an order, without sending photo after photo.",
@@ -81,7 +81,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "follow-up-with-customers",
-    title: "How to Follow Up With Customers Without Being Pushy",
+    title: "How to follow up with customers without being pushy",
     description:
       "Follow-up messages for BF Suma distributors: when to send them, what to say, and how to keep track of who needs you today.",
     summary: "When to message, what to say, and how to keep track of who needs you today.",
@@ -132,7 +132,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "get-repeat-orders",
-    title: "How BF Suma Distributors Can Get More Repeat Orders",
+    title: "How BF Suma distributors can get more repeat orders",
     description:
       "Repeat orders are where a distributor's income grows. How to know when customers will run out, and how to be there before they buy elsewhere.",
     summary: "Know when customers will run out, and be there before they buy elsewhere.",

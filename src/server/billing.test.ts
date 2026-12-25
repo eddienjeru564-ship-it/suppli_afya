@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import type { Workspace } from "./auth";
-import { PLAN } from "@/config/plans";
+import { FOUNDING, PLAN } from "@/config/plans";
 
 // An in-memory database per test file. Set before the server modules read their env.
 process.env.PGLITE_DIR = "memory://";
@@ -66,7 +66,8 @@ describe("billing", () => {
     if (!r.ok) return;
 
     const p = await payments.getPayment(r.paymentId);
-    expect(p).toMatchObject({ status: "pending", amount: PLAN.setupFee, phone: "254712345678", plan: "suppli" });
+    // The first ten workspaces to pay get the founding setup fee.
+    expect(p).toMatchObject({ status: "pending", amount: FOUNDING.setupFee, phone: "254712345678", plan: "suppli" });
     expect(await subscription(w.id)).toBeUndefined();
 
     expect(await payments.markSucceeded(r.paymentId, "TEST123")).toBe(true);
@@ -110,7 +111,7 @@ describe("billing", () => {
     const secondEnd = await start();
     // Setup once, then the monthly fee.
     const paid = await d.query<{ amount: number }>(`select amount from payments where workspace_id = $1 order by created_at`, [w.id]);
-    expect(paid.map((p) => p.amount)).toEqual([PLAN.setupFee, PLAN.monthly]);
+    expect(paid.map((p) => p.amount)).toEqual([FOUNDING.setupFee, PLAN.monthly]);
     expect(days(secondEnd, firstEnd)).toBeGreaterThanOrEqual(28);
     expect(days(secondEnd, new Date())).toBeGreaterThanOrEqual(56);
   });
@@ -129,6 +130,23 @@ describe("billing", () => {
     const end = (await subscription(w.id)).current_period_end;
     expect(days(end, new Date())).toBeGreaterThanOrEqual(28);
     expect(days(end, new Date())).toBeLessThanOrEqual(31);
+  });
+});
+
+describe("founding offer", () => {
+  it("charges the standard setup fee once all ten founding spots are taken", async () => {
+    // Fill whatever founding spots the tests above left open.
+    while ((await payments.foundingSpotsLeft()) > 0) {
+      const w = await workspace();
+      const r = await payments.startPayment({ workspaceId: w.id, email: "a@b.c", method: "mpesa", phone: "0712345678" });
+      if (!r.ok) throw new Error(r.error);
+      expect((await payments.getPayment(r.paymentId))?.amount).toBe(FOUNDING.setupFee);
+      await payments.markSucceeded(r.paymentId, null);
+    }
+    const late = await workspace();
+    const r = await payments.startPayment({ workspaceId: late.id, email: "a@b.c", method: "mpesa", phone: "0712345678" });
+    if (!r.ok) throw new Error(r.error);
+    expect((await payments.getPayment(r.paymentId))?.amount).toBe(PLAN.setupFee);
   });
 });
 

@@ -7,6 +7,7 @@ import { Nav } from "@/components/site/Nav";
 import { Hero } from "@/components/site/Hero";
 import { Problem } from "@/components/site/Problem";
 import { Demo } from "@/components/site/Demo";
+import { Understand } from "@/components/site/Understand";
 import { Workspace } from "@/components/site/Workspace";
 import { YourPage } from "@/components/site/YourPage";
 import { Faq } from "@/components/site/Faq";
@@ -15,10 +16,11 @@ import { Footer } from "@/components/site/Footer";
 import { MobileCta } from "@/components/site/MobileCta";
 
 /**
- * One story, in order of what matters: the hero → where WhatsApp sales get lost → how it works,
- * by trying it (answers → recommendation → WhatsApp → the distributor gets the enquiry, and it
- * stops there) → and it doesn't stop at the enquiry (the daily follow-up list) → your name, your
- * page, your customers → pricing → common questions. Pricing comes before the questions so the
+ * One story, in order of what matters (docs/POSITIONING.md): the hero → where WhatsApp sales get
+ * lost → try it as a customer (answers → suggestions → WhatsApp → the distributor gets the
+ * enquiry) → the customer understands what they're choosing → and it doesn't stop at the enquiry
+ * (the daily follow-up list) → your name, your page, your customers → the founding offer and how
+ * to start → common questions. Pricing comes before the questions so the
  * answers about the setup fee and stopping are read with the price already in mind.
  */
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -37,6 +39,7 @@ export default function Home() {
         <Suspense>
           <Demo />
         </Suspense>
+        <Understand />
         <Suspense>
           <Workspace />
         </Suspense>

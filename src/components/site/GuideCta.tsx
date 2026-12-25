@@ -1,4 +1,4 @@
-import { MONTHLY_PRICE, SETUP_PRICE } from "@/config/plans";
+import { FOUNDING, FOUNDING_PRICE, MONTHLY_PRICE, SETUP_PRICE } from "@/config/plans";
 import { LogoMark } from "@/components/brand/Logo";
 import { ButtonLink } from "@/components/ui/Button";
 
@@ -9,18 +9,19 @@ export function GuideCta() {
       <div aria-hidden className="price-sheen pointer-events-none absolute inset-0 -z-10" />
       <LogoMark tone="cream" className="h-9 w-auto" />
       <h2 className="mt-5 max-w-[22ch] text-balance font-display text-[1.9rem] leading-[1.1] tracking-[-0.015em] sm:text-[2.2rem]">
-        Your own shop, a morning follow-up list and reminder texts, set up for you.
+        Let every customer see which products suit them, before they message you.
       </h2>
       <p className="mt-4 max-w-[34rem] text-[1rem] leading-relaxed text-cream/80">
-        Suppli Afya gives BF Suma distributors in Kenya their own page, personal product suggestions for every customer and an
-        app that remembers who to follow up with. {SETUP_PRICE} once, then {MONTHLY_PRICE} a month.
+        Suppli Afya gives you your own wellness page. Customers answer a few questions, see what suits them and why, then
+        WhatsApp you. Your app shows who to follow up with.{" "}
+        {FOUNDING.open ? `First 10 distributors: ${FOUNDING_PRICE} setup, then ${MONTHLY_PRICE} a month.` : `${SETUP_PRICE} setup, then ${MONTHLY_PRICE} a month.`}
       </p>
       <div className="mt-7 flex flex-col gap-3 sm:flex-row">
         <ButtonLink href="/#try" variant="light" size="lg" arrow>
-          See it in action
+          Try it as a customer
         </ButtonLink>
         <ButtonLink href="/#pricing" size="lg" className="border border-cream/25 bg-transparent text-cream hover:bg-cream/10">
-          See pricing
+          {FOUNDING.open ? "See the founding offer" : "See pricing"}
         </ButtonLink>
       </div>
     </aside>

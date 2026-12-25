@@ -32,7 +32,7 @@ const LEAKS = [
   },
   {
     title: "Photos and prices aren't advice",
-    body: "Left to choose alone, most customers say they'll think about it.",
+    body: "Customers need more than a list. Left to choose alone, most say they'll think about it.",
   },
   {
     title: "Interest fades while you're busy",
@@ -54,9 +54,14 @@ export function Problem() {
           </Reveal>
           <ul className="mt-10 max-w-[34rem] divide-y divide-ink/10 border-y border-ink/10">
             {LEAKS.map((l, i) => (
-              <Reveal as="li" key={l.title} delay={0.04 * i} className="py-4">
-                <h3 className="text-[1.08rem] font-semibold leading-snug text-ink">{l.title}</h3>
-                <p className="mt-1 text-[0.98rem] leading-relaxed text-ink-soft">{l.body}</p>
+              <Reveal as="li" key={l.title} delay={0.04 * i} className="flex gap-4 py-4">
+                <span aria-hidden className="pt-0.5 font-display text-[1.15rem] leading-none text-clay">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <div className="min-w-0">
+                  <h3 className="text-[1.08rem] font-semibold leading-snug text-ink">{l.title}</h3>
+                  <p className="mt-1 text-[0.98rem] leading-relaxed text-ink-soft">{l.body}</p>
+                </div>
               </Reveal>
             ))}
           </ul>

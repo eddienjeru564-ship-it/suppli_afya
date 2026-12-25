@@ -1,6 +1,6 @@
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import type { PaymentRow } from "./payments";
-import { PLAN } from "@/config/plans";
+import { FOUNDING } from "@/config/plans";
 
 // Live-mode Daraja against a fake Safaricom API, on an in-memory database.
 process.env.PGLITE_DIR = "memory://";
@@ -125,7 +125,7 @@ describe("Daraja STK Push", () => {
       BusinessShortCode: "600123",
       Password: Buffer.from(`600123pass${ts}`).toString("base64"),
       TransactionType: "CustomerPayBillOnline",
-      Amount: PLAN.setupFee,
+      Amount: FOUNDING.setupFee, // a founding spot: the database is new
       PartyA: "254712345678",
       PartyB: "600123",
       PhoneNumber: "254712345678",

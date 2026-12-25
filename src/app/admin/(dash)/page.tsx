@@ -2,7 +2,8 @@ import Link from "next/link";
 import { requireAdmin } from "@/server/admin/auth";
 import { Section, Stat, relativeDay } from "@/components/admin/bits";
 import { Card, Empty, kesAmount } from "@/components/portal/ui";
-import { PLAN } from "@/config/plans";
+import { FOUNDING, PLAN } from "@/config/plans";
+import { foundingSpotsLeft } from "@/server/payments";
 import { STAGES, overview, todos, type Todo } from "@/server/admin/data";
 
 /** A stuck query fails fast instead of holding the request for minutes. */
@@ -21,7 +22,7 @@ const KIND: Record<Todo["kind"], { label: string; tone: string }> = {
 export default async function AdminOverview() {
   // Layouts and pages render in parallel: each page checks the session before it reads anything.
   await requireAdmin();
-  const [o, list] = await Promise.all([overview(), todos()]);
+  const [o, list, spotsLeft] = await Promise.all([overview(), todos(), foundingSpotsLeft()]);
   const change = o.revenueLastMonth ? Math.round(((o.revenueMonth - o.revenueLastMonth) / o.revenueLastMonth) * 100) : null;
   const month = new Date().toLocaleDateString("en-KE", { month: "long", timeZone: "Africa/Nairobi" });
   const total = Object.values(o.stages).reduce((a, b) => a + b, 0);
@@ -95,7 +96,16 @@ export default async function AdminOverview() {
         <Stat label={`Sign-ups in ${month}`} value={String(o.signupsMonth)} href="/admin/distributors" />
         <Stat label="Open leads" value={String(o.leadsOpen)} href="/admin/leads" />
         <Stat label="Failed payments, 7 days" value={String(o.paymentsFailedWeek)} href="/admin/payments?status=failed" alert={o.paymentsFailedWeek > 0} />
-        <Stat label="Price" value={kesAmount(PLAN.setupFee)} sub={`setup, then ${kesAmount(PLAN.monthly)} a month`} />
+        {FOUNDING.open ? (
+          <Stat
+            label="Founding spots left"
+            value={`${spotsLeft} of ${FOUNDING.spots}`}
+            sub={spotsLeft === 0 ? "All taken: set FOUNDING.open to false in config/plans.ts" : `at ${kesAmount(FOUNDING.setupFee)} setup`}
+            alert={spotsLeft === 0}
+          />
+        ) : (
+          <Stat label="Price" value={kesAmount(PLAN.setupFee)} sub={`setup, then ${kesAmount(PLAN.monthly)} a month`} />
+        )}
       </div>
     </div>
   );

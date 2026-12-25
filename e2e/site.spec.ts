@@ -5,7 +5,7 @@ test("the first screen is readable before any JavaScript arrives", async ({ brow
   const page = await ctx.newPage();
   await page.goto("/");
   const h1 = page.getByRole("heading", { level: 1 });
-  await expect(h1).toHaveText("Helping BF Suma distributors turn product interest into paying customers");
+  await expect(h1).toHaveText("Help every customer find the right BF Suma products");
   // Every word is visible in the HTML itself, not waiting on a script to fade it in.
   const hidden = await h1.locator("span span").evaluateAll((els) => els.filter((e) => getComputedStyle(e).opacity !== "1").length);
   expect(hidden).toBe(0);
@@ -55,8 +55,8 @@ test("the workspace preview opens each person's ready message", async ({ page })
 test("the offer leads straight to checkout", async ({ page }) => {
   await page.goto("/#pricing");
   const pricing = page.locator("#pricing");
-  await expect(pricing.getByText("KES 6,500", { exact: true })).toBeVisible();
+  await expect(pricing.getByText("KES 3,500", { exact: true })).toBeVisible();
   await expect(pricing.getByText("KES 2,500", { exact: true })).toBeVisible();
-  await pricing.getByRole("link", { name: "Get started", exact: true }).click();
+  await pricing.getByRole("link", { name: "Claim a founding spot", exact: true }).click();
   await expect(page).toHaveURL(/\/start$/);
 });

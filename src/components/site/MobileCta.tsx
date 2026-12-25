@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { Arrow } from "@/components/ui/Button";
+import { FOUNDING, FOUNDING_PRICE } from "@/config/plans";
 
 /** Sections that already have their own call to action or a control at the bottom of the screen. */
 const QUIET_ZONES = ["try", "pricing", "site-footer"];
@@ -56,13 +57,13 @@ export function MobileCta() {
         >
           <div className="flex items-center gap-2 rounded-full bg-forest-deep/95 p-1.5 pl-5 text-cream shadow-float ring-1 ring-cream/10 backdrop-blur">
             <span className="min-w-0 flex-1 truncate text-[0.85rem] text-cream/80">
-              {pastDemo ? "Set up for you" : "Try the real assessment"}
+              {pastDemo ? (FOUNDING.open ? `First 10: ${FOUNDING_PRICE} setup` : "Set up for you") : "Try the real assessment"}
             </span>
             <a
               href={pastDemo ? "#pricing" : "#try"}
               className="group inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full bg-cream px-4 text-[0.85rem] font-semibold text-forest-deep"
             >
-              {pastDemo ? "Claim your page" : "See it in action"} <Arrow className="h-3.5 w-3.5" />
+              {pastDemo ? (FOUNDING.open ? "Claim a spot" : "Claim your page") : "Try it"} <Arrow className="h-3.5 w-3.5" />
             </a>
           </div>
         </motion.div>

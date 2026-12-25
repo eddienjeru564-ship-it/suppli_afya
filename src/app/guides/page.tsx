@@ -35,7 +35,7 @@ export default function GuidesPage() {
       <main className="pb-20 pt-28 sm:pb-28 sm:pt-36">
         <div className="container-x">
           <Reveal className="max-w-[44rem]">
-            <h1 className="display-lg text-ink">Guides for BF Suma Distributors</h1>
+            <h1 className="display-lg text-ink">Guides for BF Suma distributors</h1>
             <p className="lede mt-5 max-w-[36rem]">
               Plain, practical advice on the parts of the work that decide your income: answering &quot;which one should I
               take?&quot;, following up, and getting the reorder.

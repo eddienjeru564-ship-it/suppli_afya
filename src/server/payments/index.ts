@@ -1,4 +1,4 @@
-import { PLAN, amountDue, type PlanId } from "@/config/plans";
+import { FOUNDING, PLAN, amountDue, type PlanId } from "@/config/plans";
 import { db, json } from "../db";
 import { refreshDistributorPage } from "../distributors";
 import { notifyPaymentSucceeded } from "../email";
@@ -45,6 +45,20 @@ export interface PaymentRow {
   updated_at: Date;
 }
 
+/**
+ * Founding setup spots still open: the offer's spots, less every workspace that has ever paid.
+ * Zero once the offer is closed. Read by checkout before each first payment, so the price shown
+ * there is the price charged.
+ */
+export async function foundingSpotsLeft(): Promise<number> {
+  if (!FOUNDING.open) return 0;
+  const d = await db();
+  const [{ n }] = await d.query<{ n: number }>(
+    `select count(distinct workspace_id)::int as n from payments where status = 'succeeded'`,
+  );
+  return Math.max(0, FOUNDING.spots - n);
+}
+
 export type StartResult =
   | { ok: true; paymentId: string; next: "poll" | "test" }
   | { ok: true; paymentId: string; next: "redirect"; url: string }
@@ -88,7 +102,7 @@ export async function startPayment(opts: {
   const [prior] = await d.query<{ n: number }>(`select count(*)::int as n from subscriptions where workspace_id = $1`, [
     opts.workspaceId,
   ]);
-  const amount = amountDue(prior.n > 0);
+  const amount = prior.n > 0 ? amountDue(true) : amountDue(false, (await foundingSpotsLeft()) > 0);
   const [row] = await d.query<PaymentRow>(
     `insert into payments (workspace_id, plan, amount, method, provider, phone)
      values ($1, $2, $3, $4, $5, $6) returning *`,

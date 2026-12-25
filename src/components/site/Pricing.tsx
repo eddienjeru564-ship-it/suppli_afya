@@ -1,6 +1,6 @@
 import clsx from "clsx";
 import type { ReactNode } from "react";
-import { MONTHLY_PRICE, PLAN, SETUP_PRICE, kes, type FeatureGroup } from "@/config/plans";
+import { FOUNDING, FOUNDING_PRICE, FOUNDING_SAVING, MONTHLY_PRICE, PLAN, SETUP_PRICE, kes, type FeatureGroup } from "@/config/plans";
 import { LogoMark } from "@/components/brand/Logo";
 import { ButtonLink } from "@/components/ui/Button";
 import { Check } from "@/components/ui/icons";
@@ -10,7 +10,7 @@ import { TeamWhatsApp } from "./TeamWhatsApp";
 
 /** One small drawing per part of the work: the shop, the follow-up, the payment, the setup. */
 const ICON: Record<FeatureGroup["id"], ReactNode> = {
-  sell: (
+  choose: (
     <svg
       viewBox="0 0 20 20"
       aria-hidden
@@ -58,21 +58,27 @@ const ICON: Record<FeatureGroup["id"], ReactNode> = {
   ),
 };
 
-/** What happens after someone pays: the setup fee buys real work, so show the work. */
+/**
+ * How to start, and what the setup fee buys. "Live within three days" is the team's own setup
+ * checklist (server/admin/data.ts: page_live is due on day 3).
+ */
 const STEPS = [
   {
-    title: "Join in two minutes",
-    body: "Create your account, pay by M-Pesa, and tell us a little about how you sell.",
+    title: "Sign up",
+    body: "Create your account and pay by M-Pesa. It takes about two minutes.",
   },
   {
-    title: "We build everything",
-    body: "Your shop, your QR cards and your customer app, with your existing customers moved in.",
+    title: "We set up your wellness page",
+    body: "Your products, prices, QR cards and customer app, with your customers moved in. Usually live within three days.",
   },
   {
-    title: "Share and start selling",
-    body: "Put your link on your status and hand out your cards. Enquiries come straight to you.",
+    title: "Share it with your customers",
+    body: "Put your link on your WhatsApp status and hand out your cards. Enquiries come straight to you.",
   },
 ];
+
+/** The button that buys: the founding spot while the offer is open. */
+const CTA = FOUNDING.open ? "Claim a founding spot" : "Get started";
 
 /** Shown full width under the other two, its items side by side. */
 const WIDE: FeatureGroup["id"] = "setup";
@@ -94,8 +100,12 @@ export function Pricing() {
       />
       <div className="container-x relative">
         <Reveal className="mx-auto max-w-[44rem] text-center">
-          <h2 className="display-lg mx-auto max-w-[18ch] text-ink">One price, everything set up for you</h2>
-          <p className="lede mx-auto mt-5 max-w-[36rem]">No plans to compare and nothing held back.</p>
+          <h2 className="display-lg mx-auto max-w-[18ch] text-ink">Everything set up for you, at one price</h2>
+          <p className="lede mx-auto mt-5 max-w-[36rem]">
+            {FOUNDING.open
+              ? `Available to our first ${FOUNDING.spots} founding distributors: setup for ${FOUNDING_PRICE} instead of ${SETUP_PRICE}.`
+              : "No plans to compare and nothing held back."}
+          </p>
         </Reveal>
 
         <div className="mx-auto mt-12 grid max-w-[30rem] grid-cols-1 gap-5 sm:mt-14 md:max-w-[46rem] lg:max-w-[58rem] xl:max-w-[72rem] xl:grid-cols-[minmax(0,25rem)_minmax(0,1fr)] xl:items-start xl:gap-7">
@@ -134,15 +144,24 @@ function PriceCard() {
             <span className="text-[0.95rem] font-semibold tracking-[0.01em] text-cream/85">{PLAN.name}</span>
           </div>
 
-          <div className="mt-7">
-            <div className="text-[0.8rem] font-semibold text-sage">To start</div>
+          {FOUNDING.open && (
+            <div className="mt-6 inline-flex rounded-full bg-ochre/90 px-3 py-1 text-[0.78rem] font-semibold text-forest-deep">
+              Founding offer · first {FOUNDING.spots} distributors
+            </div>
+          )}
+
+          <div className={FOUNDING.open ? "mt-5" : "mt-7"}>
+            <div className="text-[0.8rem] font-semibold text-sage">Setup and your first month</div>
             <div className="mt-1.5 flex flex-wrap items-baseline gap-x-2">
               <span className="whitespace-nowrap font-display text-[3.1rem] leading-none tracking-[-0.025em] sm:text-[3.5rem]">
-                {kes(PLAN.setupFee)}
+                {kes(FOUNDING.open ? FOUNDING.setupFee : PLAN.setupFee)}
               </span>
               <span className="text-[1rem] text-cream/70">once</span>
+              {FOUNDING.open && <s className="text-[1.05rem] text-cream/55">{kes(PLAN.setupFee)}</s>}
             </div>
-            <p className="mt-2 text-[0.95rem] leading-snug text-cream/80">Full setup by our team, plus your first month.</p>
+            <p className="mt-2 text-[0.95rem] leading-snug text-cream/80">
+              {FOUNDING.open ? `You save ${FOUNDING_SAVING}. Full setup by our team, plus your first month.` : "Full setup by our team, plus your first month."}
+            </p>
           </div>
 
           <div aria-hidden className="my-6 flex items-center gap-3 text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-cream/45">
@@ -165,7 +184,7 @@ function PriceCard() {
 
         <div className="md:flex md:flex-col md:justify-end xl:block">
           <ButtonLink href="/start" variant="light" size="lg" className="mt-7 w-full" arrow>
-            Get started
+            {CTA}
           </ButtonLink>
 
           <ul className="mt-6 grid gap-2.5 border-t border-cream/10 pt-5 text-[0.9rem] leading-snug text-cream/80">
@@ -227,7 +246,7 @@ function Setup() {
     <div className="mx-auto mt-16 max-w-[72rem] sm:mt-20">
       <Reveal className="text-center">
         <h3 className="font-display text-[1.9rem] leading-tight tracking-[-0.015em] text-ink sm:text-[2.2rem]">
-          What the setup fee pays for
+          How to get started
         </h3>
       </Reveal>
       <ol className="relative mt-10 grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-5">
@@ -246,10 +265,10 @@ function Setup() {
       </ol>
       <Reveal className="mt-10 flex flex-col items-center gap-3 text-center">
         <ButtonLink href="/start" size="lg" arrow>
-          Get your shop set up
+          {FOUNDING.open ? "Claim your founding spot" : "Get your page set up"}
         </ButtonLink>
         <p className="text-[0.85rem] text-ink-mute">
-          {SETUP_PRICE} once, then {MONTHLY_PRICE} a month. Questions first?{" "}
+          {FOUNDING.open ? FOUNDING_PRICE : SETUP_PRICE} once, then {MONTHLY_PRICE} a month. Questions first?{" "}
           <a href="#faq" className="font-semibold text-forest underline underline-offset-2">
             Read the answers
           </a>

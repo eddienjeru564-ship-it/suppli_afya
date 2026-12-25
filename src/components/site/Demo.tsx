@@ -31,7 +31,7 @@ const ease = [0.22, 1, 0.36, 1] as const;
 /** The whole story, and where it stops: the enquiry reaching Kate. The rail lights up as the visitor goes. */
 const STEPS = [
   { short: "Answers", long: "Answers a few questions" },
-  { short: "Plan", long: "Gets a personal recommendation" },
+  { short: "Suggestions", long: "Sees what suits them, and why" },
   { short: "WhatsApp", long: "Sends it on WhatsApp" },
   { short: KATE_FIRST, long: `${KATE_FIRST} gets the enquiry` },
 ];
@@ -166,8 +166,8 @@ export function Demo() {
         <Reveal>
           <h2 className="display-lg max-w-[20ch]">Try it the way your customers will</h2>
           <p className="mt-6 max-w-[34rem] text-[1.1rem] leading-relaxed text-cream/75">
-            This is {DEMO_DISTRIBUTOR.name}&apos;s page. Yours looks the same, with your name. Answer as a customer, then
-            watch the message reach {KATE_FIRST}&apos;s WhatsApp.
+            This is {DEMO_DISTRIBUTOR.name}&apos;s page. Yours looks the same, with your name. Answer as a customer, see
+            what suits you, then watch the message reach {KATE_FIRST}&apos;s WhatsApp.
           </p>
         </Reveal>
 

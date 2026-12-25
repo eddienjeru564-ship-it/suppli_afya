@@ -80,7 +80,7 @@ describe("payment emails", () => {
     expect(sent[0].subject).toBe("Welcome to Suppli Afya");
     expect(sent[0].text).toContain("Hi Mama Njeri, thank you for joining. Your Suppli Afya subscription is active.");
     expect(sent[0].text).toContain("Set up your page: https://suppliafya.co.ke/start/setup");
-    expect(sent[0].text).toContain("Amount: KES 6,500");
+    expect(sent[0].text).toContain("Amount: KES 3,500"); // a founding spot
     expect(sent[0].text).toContain("Receipt: QWE123ABC");
 
     // A webhook reporting the same payment again sends nothing.

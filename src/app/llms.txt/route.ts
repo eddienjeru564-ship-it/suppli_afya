@@ -1,4 +1,4 @@
-import { PLAN, kes } from "@/config/plans";
+import { FOUNDING, PLAN, kes } from "@/config/plans";
 import { site } from "@/config/site";
 import { GUIDES } from "@/content/guides";
 import { FAQ } from "@/components/site/faq-data";
@@ -18,7 +18,7 @@ export function GET() {
 - Website: ${site.url}
 - Country: Kenya
 - Who it's for: BF Suma distributors (independent sellers, pharmacies and wellness shops)
-- Price: ${kes(PLAN.setupFee)} once for setup and the first month, then ${kes(PLAN.monthly)} a month. One subscription, everything included, no contract. Pay by M-Pesa.
+- Price: ${kes(PLAN.setupFee)} once for setup and the first month (founding offer for the first 10 distributors: ${kes(FOUNDING.setupFee)}), then ${kes(PLAN.monthly)} a month. One subscription, everything included, no contract. Pay by M-Pesa.
 - Example distributor shop: https://kate.suppliafya.co.ke
 - The assessment gives general wellness information to help customers choose products. It is not medical advice and never says a product treats, cures or prevents a disease.
 
