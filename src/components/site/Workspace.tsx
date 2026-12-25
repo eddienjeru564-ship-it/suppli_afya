@@ -126,8 +126,8 @@ export function Workspace() {
               Reminder texts, in your name
             </h3>
             <p className="mt-4 max-w-[30rem] text-[1.02rem] leading-relaxed text-ink-soft">
-              Customers get a short text three days before they run out, or when an order is unpaid. They can stop them with one
-              tap, and you can switch each one off.
+              Customers get a short text three days before they run out, or when they still owe you. They can stop them with
+              one tap.
             </p>
           </div>
 

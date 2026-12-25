@@ -104,8 +104,8 @@ export function Hero() {
           </h1>
 
           <p className="lede mt-7 max-w-[30rem]">
-            Customers answer a few questions on your page and see what suits them. Then they message you on WhatsApp.
-            Suppli Afya reminds you who to follow up with.
+            Customers answer a few questions and see what suits them. Then they message you on WhatsApp. We remind you
+            who to follow up with.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">

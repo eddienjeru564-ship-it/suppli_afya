@@ -7,7 +7,7 @@ import { PLAN, kes } from "@/config/plans";
 export const FAQ = [
   {
     q: "What is Suppli Afya?",
-    a: "A Kenyan business tool for people who sell BF Suma products. You get your own shop and a short assessment that suggests products to each customer. You also get an app that tells you who to follow up with. Our team sets it up for you.",
+    a: "A business tool for BF Suma distributors in Kenya. You get your own shop, product suggestions for each customer and a daily follow-up list. Our team sets it all up.",
   },
   {
     q: "Is Suppli Afya part of BF Suma?",
