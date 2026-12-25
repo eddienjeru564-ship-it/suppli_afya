@@ -73,7 +73,8 @@ export function Problem() {
           </Reveal>
         </div>
 
-        <Reveal delay={0.1}>
+        {/* On phones the three points above already tell it, and the chat would land after the conclusion. */}
+        <Reveal delay={0.1} className="hidden lg:block">
           <figure className="mx-auto max-w-[26rem] overflow-hidden rounded-[1.75rem] bg-wa-bg shadow-float ring-1 ring-ink/10">
             <div className="flex items-center gap-2.5 bg-wa-deep px-4 py-3 text-white">
               <span className="grid h-8 w-8 place-items-center rounded-full bg-[#dfe5e7] text-[0.8rem] font-semibold text-wa-deep">?</span>
