@@ -28,15 +28,15 @@ const THREAD: Line[] = [
 const LEAKS = [
   {
     title: "Every customer needs a different answer",
-    body: "What suits someone who's tired all the time isn't what suits someone with stiff joints. Finding out means asking the same questions in every chat.",
+    body: "What helps someone who's always tired won't help someone with stiff joints.",
   },
   {
-    title: "A list of products isn't a recommendation",
-    body: "Photos and prices leave the customer to choose alone. Without a reason that fits them, most say they'll think about it.",
+    title: "Photos and prices aren't advice",
+    body: "Left to choose alone, most customers say they'll think about it.",
   },
   {
     title: "Interest fades while you're busy",
-    body: "Questions arrive while you're delivering an order or with family. By the time you've worked out what suits them, they've moved on.",
+    body: "By the time you've worked out what suits them, they've moved on.",
   },
 ];
 
@@ -46,10 +46,10 @@ export function Problem() {
       <div className="container-x grid grid-cols-1 items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
         <div>
           <Reveal>
-            <h2 className="display-lg max-w-[16ch] text-ink">Where WhatsApp Sales Get Lost</h2>
+            <h2 className="display-lg max-w-[16ch] text-ink">Where WhatsApp sales get lost</h2>
             <p className="lede mt-6 max-w-[34rem]">
-              Most potential customers start with the same WhatsApp message: “Which one should I take?” The right answer is
-              different for every person. Working it out in a chat takes time you don&apos;t always have.
+              Most customers start with the same message: “Which one should I take?” Answering it well, in every chat, takes
+              time you don&apos;t have.
             </p>
           </Reveal>
           <ul className="mt-10 max-w-[34rem] divide-y divide-ink/10 border-y border-ink/10">

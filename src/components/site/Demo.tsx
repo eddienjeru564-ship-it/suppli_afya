@@ -164,11 +164,10 @@ export function Demo() {
     <section ref={sectionRef} id="try" className="relative overflow-clip bg-forest-deep py-16 text-cream sm:py-24 lg:py-28">
       <div className="container-x">
         <Reveal>
-          <h2 className="display-lg max-w-[20ch]">How Suppli Afya Works</h2>
+          <h2 className="display-lg max-w-[20ch]">Try it the way your customers will</h2>
           <p className="mt-6 max-w-[34rem] text-[1.1rem] leading-relaxed text-cream/75">
-            This is {DEMO_DISTRIBUTOR.name}&apos;s page, an example of what yours would look like with your name. Answer the
-            questions as a customer would. You&apos;ll get a personal recommendation, then see it arrive on{" "}
-            {KATE_FIRST}&apos;s WhatsApp.
+            This is {DEMO_DISTRIBUTOR.name}&apos;s page. Yours looks the same, with your name. Answer as a customer, then
+            watch the message reach {KATE_FIRST}&apos;s WhatsApp.
           </p>
         </Reveal>
 

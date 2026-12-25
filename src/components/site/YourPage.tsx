@@ -21,10 +21,9 @@ export function YourPage() {
       <div className="container-x grid grid-cols-1 items-center gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-20">
         {/* Text second on large screens, so it doesn't mirror the follow-up section just above. */}
         <Reveal className="lg:order-2">
-          <h2 className="display-lg max-w-[14ch] text-ink">Your Name. Your Page. Your Customers.</h2>
+          <h2 className="display-lg max-w-[14ch] text-ink">Your name, your page, your customers</h2>
           <p className="lede mt-6 max-w-[32rem]">
-            Customers find you through a page with your name on it. Share the link on your WhatsApp status, in your bio or on
-            a printed QR card. Every conversation happens on your own WhatsApp.
+            Share your link on your WhatsApp status or a printed QR card. Every chat stays on your own WhatsApp.
           </p>
           <ul className="mt-8 grid max-w-[32rem] gap-3.5">
             {YOURS.map((y) => (

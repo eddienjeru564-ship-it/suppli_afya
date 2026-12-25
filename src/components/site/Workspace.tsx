@@ -22,9 +22,6 @@ const SARAH_TEXT = reorderSms({
   stopUrl: "suppliafya.co.ke/s/Ab3xK9q",
 });
 
-/** The journey so far, with the part this section is about at the end. */
-const JOURNEY = ["Interest", "Recommendation", "WhatsApp", "Sale", "Follow-up", "Reorder"];
-
 /**
  * The second story, after the enquiry: the distributor wakes up knowing who needs them today and
  * why. Kate's Today list as it really looks, one person open with the message ready; tap another
@@ -38,22 +35,12 @@ export function Workspace() {
       <div className="container-x grid grid-cols-1 items-center gap-14 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-20">
         <Reveal>
           <p className="font-display text-[1.45rem] italic leading-snug text-clay">And it doesn&apos;t stop at the enquiry.</p>
-          <h2 className="display-lg mt-3 max-w-[12ch] text-ink">Your Daily Follow-Up List</h2>
+          <h2 className="display-lg mt-3 max-w-[15ch] text-ink">Each morning, a short list of who to talk to, and why</h2>
           <p className="lede mt-6 max-w-[30rem]">
-            Each morning, you see who needs you today and why. Some asked but haven&apos;t bought yet. Some are due a check-in,
-            and some may be ready to reorder. Each one comes with a WhatsApp message ready to send.
+            New enquiries, unpaid orders, check-ins and reorders, each with a WhatsApp message ready to send.
           </p>
           <p className="mt-5 max-w-[30rem] text-[1.05rem] font-semibold leading-snug text-ink">
             You don&apos;t have to remember who to follow up with.
-          </p>
-          {/* Each arrow travels with the step after it, so a wrapped line never ends on an arrow. */}
-          <p className="mt-8 flex flex-wrap gap-x-2 gap-y-1 text-[0.92rem] text-ink-mute">
-            {JOURNEY.map((j, i) => (
-              <span key={j} className="whitespace-nowrap">
-                {i > 0 && <span aria-hidden className="mr-2">→</span>}
-                <span className={i >= JOURNEY.length - 2 ? "font-semibold text-forest" : undefined}>{j}</span>
-              </span>
-            ))}
           </p>
         </Reveal>
 
@@ -136,24 +123,12 @@ export function Workspace() {
         <Reveal className="grid grid-cols-1 items-center gap-10 rounded-[2rem] bg-cream p-6 ring-1 ring-ink/[0.06] sm:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)] lg:gap-16 lg:p-14">
           <div className="min-w-0">
             <h3 className="font-display text-[1.9rem] leading-[1.1] tracking-[-0.015em] text-ink sm:text-[2.3rem]">
-              And a text in your name, so nobody slips through.
+              Reminder texts, in your name
             </h3>
             <p className="mt-4 max-w-[30rem] text-[1.02rem] leading-relaxed text-ink-soft">
-              At 8 in the morning, customers who are about to run out get a short reminder text. So does anyone with an order
-              still to pay. Each text is signed with your name, and your customers can stop them with one tap.
+              Customers get a short text three days before they run out, or when an order is unpaid. They can stop them with one
+              tap, and you can switch each one off.
             </p>
-            <ul className="mt-6 grid max-w-[30rem] gap-2.5 text-[0.95rem] text-ink">
-              {["A reorder reminder three days before they run out", "One payment reminder, three days after an unpaid order", "Switch each one on or off in your settings"].map(
-                (t) => (
-                  <li key={t} className="flex items-start gap-2.5">
-                    <svg viewBox="0 0 16 16" aria-hidden className="mt-1 h-4 w-4 shrink-0 text-moss">
-                      <path d="M3.5 8.5 6.5 11.5 12.5 4.5" stroke="currentColor" strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                    <span>{t}</span>
-                  </li>
-                ),
-              )}
-            </ul>
           </div>
 
           {/* The text above already says it; on a phone the picture would add a screen of scrolling. */}

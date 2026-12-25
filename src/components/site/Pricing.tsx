@@ -62,15 +62,15 @@ const ICON: Record<FeatureGroup["id"], ReactNode> = {
 const STEPS = [
   {
     title: "Join in two minutes",
-    body: "Create your account and pay by M-Pesa or card. Tell us your name, area and what your customers ask about.",
+    body: "Create your account, pay by M-Pesa or card, and tell us a little about how you sell.",
   },
   {
     title: "We build everything",
-    body: "Your shop with your products and prices, your QR cards and your customer app, with your existing customers moved in.",
+    body: "Your shop, your QR cards and your customer app, with your existing customers moved in.",
   },
   {
     title: "Share and start selling",
-    body: "Put your link on your WhatsApp status and hand out your cards. Enquiries and orders come straight to you.",
+    body: "Put your link on your status and hand out your cards. Enquiries come straight to you.",
   },
 ];
 
@@ -94,15 +94,8 @@ export function Pricing() {
       />
       <div className="container-x relative">
         <Reveal className="mx-auto max-w-[44rem] text-center">
-          <p className="inline-flex items-center gap-2 rounded-full bg-paper/80 px-3.5 py-1.5 text-[0.8rem] font-semibold text-forest ring-1 ring-forest/10">
-            <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-moss" />
-            One subscription, everything included
-          </p>
-          <h2 className="display-lg mx-auto mt-5 max-w-[18ch] text-ink">Everything You Need to Sell, Set Up for You</h2>
-          <p className="lede mx-auto mt-5 max-w-[36rem]">
-            Your shop, your customer app, your cards and our team&apos;s time, in one price. There are no plans to compare and nothing held
-            back.
-          </p>
+          <h2 className="display-lg mx-auto max-w-[18ch] text-ink">One price, everything set up for you</h2>
+          <p className="lede mx-auto mt-5 max-w-[36rem]">No plans to compare and nothing held back.</p>
         </Reveal>
 
         <div className="mx-auto mt-12 grid max-w-[30rem] grid-cols-1 gap-5 sm:mt-14 md:max-w-[46rem] lg:max-w-[58rem] xl:max-w-[72rem] xl:grid-cols-[minmax(0,25rem)_minmax(0,1fr)] xl:items-start xl:gap-7">
@@ -241,7 +234,7 @@ function Setup() {
           What the setup fee pays for
         </h3>
         <p className="mx-auto mt-3 max-w-[34rem] text-[1rem] leading-relaxed text-ink-soft">
-          You don&apos;t fill in a template. Our team does the work, so your shop is ready to share from day one.
+          Our team does the work, so your shop is ready to share from day one.
         </p>
       </Reveal>
       <ol className="relative mt-10 grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-5">

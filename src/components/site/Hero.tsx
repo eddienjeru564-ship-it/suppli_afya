@@ -8,14 +8,14 @@ import { TeamWhatsApp } from "./TeamWhatsApp";
  * The headline in phrases. Each starts a new line, so no line ends mid-thought ("…Turn" or "…Into"),
  * and "BF Suma" never splits. It's sized to its own column (container units), not the window or the
  * browser's font metrics: where the column fits the first phrase it reads in three lines (7.8cqi
- * leaves ~5% spare on "Helping BF Suma Distributors"); on phones that phrase wraps and 10.6cqi keeps
- * "Turn Product Interest" and "Into Actual Customers" on one line each (~7% spare).
+ * leaves ~5% spare on "Helping BF Suma distributors"); on phones that phrase wraps and 10.6cqi keeps
+ * "turn product interest" and "into paying customers" on one line each. Sentence case: it scans faster.
  */
-const HEADLINE = ["Helping BF\u00a0Suma Distributors", "Turn Product Interest", "Into Actual Customers"].map((l) => l.split(" "));
+const HEADLINE = ["Helping BF\u00a0Suma distributors", "turn product interest", "into paying customers"].map((l) => l.split(" "));
 /** Where each phrase's words start in the entrance sequence. */
 const START = HEADLINE.map((_, l) => HEADLINE.slice(0, l).flat().length);
 /** Underlined in clay, like a pen stroke: the interest every sale starts from. The one mark in the headline. */
-const MARKED = new Set(["Product", "Interest"]);
+const MARKED = new Set(["product", "interest"]);
 const at = (i: number) => ({ "--i": i }) as CSSProperties;
 
 type Word = { w: string; i: number };
@@ -104,9 +104,8 @@ export function Hero() {
           </h1>
 
           <p className="lede mt-7 max-w-[30rem]">
-            Give customers a simple way to get personalised product recommendations based on their needs, lifestyle and
-            goals, then connect with you on WhatsApp when they&apos;re ready. After that, Suppli Afya reminds you who to
-            follow up with.
+            Customers answer a few questions on your page and see what suits them. Then they message you on WhatsApp.
+            Suppli Afya reminds you who to follow up with.
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
