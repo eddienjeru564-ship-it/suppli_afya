@@ -40,7 +40,9 @@ export function PaymentStep({
   lastFailure: string | null;
 }) {
   const router = useRouter();
-  const [method, setMethod] = useState<Method>(modes.mpesa !== "off" ? "mpesa" : "card");
+  // M-Pesa only while card is switched off (CARD_PAYMENTS in server/payments); then there's nothing to choose.
+  const cardOn = modes.card !== "off";
+  const [method, setMethod] = useState<Method>(modes.mpesa === "off" && cardOn ? "card" : "mpesa");
   const [phone, setPhone] = useState(lastPhone ? `0${lastPhone.slice(3)}` : "");
   const [stage, setStage] = useState<Stage>(lastFailure ? { kind: "failed", reason: lastFailure } : { kind: "choose" });
   const [pending, start] = useTransition();
@@ -93,6 +95,7 @@ export function PaymentStep({
                     : `${kes(amount)} once for setup and your first month. Then ${MONTHLY_PRICE} a month.`}
                 </p>
 
+                {cardOn && (
                 <div role="radiogroup" aria-label="Payment method" className="mt-8 grid grid-cols-2 gap-2">
                   {(["mpesa", "card"] as Method[]).map((m) => (
                     <button
@@ -114,8 +117,9 @@ export function PaymentStep({
                     </button>
                   ))}
                 </div>
+                )}
 
-                <div className="mt-6">
+                <div className={cardOn ? "mt-6" : "mt-8"}>
                   {method === "mpesa" ? (
                     <Field
                       label="M-Pesa number"
@@ -170,7 +174,7 @@ export function PaymentStep({
                   setMethod(m);
                   setStage({ kind: "choose" });
                 }}
-                cardAvailable={modes.card !== "off"}
+                cardAvailable={cardOn}
               />
             )}
 
@@ -186,7 +190,7 @@ export function PaymentStep({
                 </h1>
                 <p className="mt-3 text-[1.02rem] leading-relaxed text-ink-soft">{stage.reason}</p>
                 <p className="mt-2 text-[0.95rem] leading-relaxed text-ink-soft">
-                  Your account is saved and nothing was charged. You can try again now, with <MPesa /> or a card.
+                  Your account is saved and nothing was charged. You can try again now{cardOn ? <>, with <MPesa /> or a card</> : null}.
                 </p>
                 <Button size="lg" className="mt-7 w-full" onClick={() => setStage({ kind: "choose" })} arrow>
                   Try again

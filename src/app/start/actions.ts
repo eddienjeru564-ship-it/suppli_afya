@@ -61,7 +61,7 @@ export async function beginPayment(input: { method: Method; phone?: string }): P
   return startPayment({
     workspaceId: account.workspace.id,
     email: account.user.email,
-    method: input.method === "card" ? "card" : "mpesa",
+    method: "mpesa",
     phone: input.phone,
     customerName: account.workspace.owner_name ?? account.workspace.business_name ?? undefined,
   });

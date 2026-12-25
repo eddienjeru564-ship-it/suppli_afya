@@ -89,7 +89,7 @@ function Details({ renewing, desktop }: { renewing: boolean; desktop?: boolean }
         ))}
       </ul>
       <p className="mt-5 border-t border-cream/10 pt-4 text-[0.8rem] leading-relaxed text-cream/60">
-        Nothing is taken automatically. You renew each month by <MPesa /> or card, and you can stop anytime.
+        Nothing is taken automatically. You renew each month by <MPesa />, and you can stop anytime.
       </p>
     </div>
   );

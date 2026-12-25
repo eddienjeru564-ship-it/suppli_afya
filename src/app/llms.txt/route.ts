@@ -18,7 +18,7 @@ export function GET() {
 - Website: ${site.url}
 - Country: Kenya
 - Who it's for: BF Suma distributors (independent sellers, pharmacies and wellness shops)
-- Price: ${kes(PLAN.setupFee)} once for setup and the first month, then ${kes(PLAN.monthly)} a month. One subscription, everything included, no contract. Pay by M-Pesa or card.
+- Price: ${kes(PLAN.setupFee)} once for setup and the first month, then ${kes(PLAN.monthly)} a month. One subscription, everything included, no contract. Pay by M-Pesa.
 - Example distributor shop: https://kate.suppliafya.co.ke
 - The assessment gives general wellness information to help customers choose products. It is not medical advice and never says a product treats, cures or prevents a disease.
 

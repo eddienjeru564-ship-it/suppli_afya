@@ -45,7 +45,7 @@ const days = (a: Date, b: Date) => Math.round((new Date(a).getTime() - new Date(
 
 describe("billing", () => {
   it("uses test payments when no keys are configured", () => {
-    expect(payments.methodModes()).toEqual({ mpesa: "test", card: "test" });
+    expect(payments.methodModes()).toEqual({ mpesa: "test", card: "off" });
   });
 
   it("rejects an M-Pesa payment without a valid number", async () => {
@@ -84,7 +84,7 @@ describe("billing", () => {
 
   it("keeps the account after a failed payment and lets the retry succeed", async () => {
     const w = await workspace();
-    const a = await payments.startPayment({ workspaceId: w.id, email: "a@b.c", method: "card" });
+    const a = await payments.startPayment({ workspaceId: w.id, email: "a@b.c", method: "mpesa", phone: "0712345678" });
     if (!a.ok) throw new Error(a.error);
     await payments.markFailed(a.paymentId, "Cancelled on the phone.");
     expect(await payments.getPayment(a.paymentId)).toMatchObject({ status: "failed", failure_reason: "Cancelled on the phone." });
@@ -92,7 +92,7 @@ describe("billing", () => {
     expect(await payments.markSucceeded(a.paymentId, null)).toBe(false);
     expect(await subscription(w.id)).toBeUndefined();
 
-    const b = await payments.startPayment({ workspaceId: w.id, email: "a@b.c", method: "card" });
+    const b = await payments.startPayment({ workspaceId: w.id, email: "a@b.c", method: "mpesa", phone: "0712345678" });
     if (!b.ok) throw new Error(b.error);
     expect(await payments.markSucceeded(b.paymentId, null)).toBe(true);
     expect(await subscription(w.id)).toMatchObject({ status: "active" });
@@ -101,7 +101,7 @@ describe("billing", () => {
   it("extends a renewal from the end of the current period, not from today", async () => {
     const w = await workspace();
     const start = async () => {
-      const r = await payments.startPayment({ workspaceId: w.id, email: "a@b.c", method: "card" });
+      const r = await payments.startPayment({ workspaceId: w.id, email: "a@b.c", method: "mpesa", phone: "0712345678" });
       if (!r.ok) throw new Error(r.error);
       await payments.markSucceeded(r.paymentId, null);
       return (await subscription(w.id)).current_period_end;
@@ -122,7 +122,7 @@ describe("billing", () => {
        values ($1, 'suppli', 'active', now() - interval '3 months', now() - interval '2 months')`,
       [w.id],
     );
-    const r = await payments.startPayment({ workspaceId: w.id, email: "a@b.c", method: "card" });
+    const r = await payments.startPayment({ workspaceId: w.id, email: "a@b.c", method: "mpesa", phone: "0712345678" });
     if (!r.ok) throw new Error(r.error);
     expect((await payments.getPayment(r.paymentId))?.amount).toBe(PLAN.monthly);
     await payments.markSucceeded(r.paymentId, null);

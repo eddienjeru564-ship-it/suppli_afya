@@ -62,7 +62,7 @@ const ICON: Record<FeatureGroup["id"], ReactNode> = {
 const STEPS = [
   {
     title: "Join in two minutes",
-    body: "Create your account, pay by M-Pesa or card, and tell us a little about how you sell.",
+    body: "Create your account, pay by M-Pesa, and tell us a little about how you sell.",
   },
   {
     title: "We build everything",
@@ -172,7 +172,7 @@ function PriceCard() {
             <li className="flex items-start gap-2.5">
               <Check className="mt-0.5 h-4 w-4 shrink-0 text-sage" />
               <span>
-                Pay by <MPesa /> or card
+                Pay by <MPesa />
               </span>
             </li>
             <li className="flex items-start gap-2.5">

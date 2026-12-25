@@ -6,7 +6,7 @@ import { buttonClass } from "@/components/ui/Button";
 import { Card, Empty, PageHeader, Tabs, kesAmount } from "@/components/portal/ui";
 import { MpesaCheck } from "@/components/admin/MpesaCheck";
 import { paymentList } from "@/server/admin/data";
-import { env, mpesaConfigured, paystackConfigured } from "@/server/env";
+import { env, mpesaConfigured } from "@/server/env";
 
 /** A stuck query fails fast instead of holding the request for minutes. */
 export const maxDuration = 30;
@@ -54,7 +54,7 @@ export default async function Payments(props: PageProps<"/admin/payments">) {
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="font-display text-[1.05rem] text-ink">Payment connections</h2>
           <span className="text-[0.85rem] text-ink-mute">
-            Card: {paystackConfigured() ? "on (Paystack)" : "not set up"}
+            Card: off (M-Pesa only)
           </span>
         </div>
         <p className="mt-1 text-[0.92rem] text-ink-soft">
@@ -62,7 +62,7 @@ export default async function Payments(props: PageProps<"/admin/payments">) {
             ? `M-Pesa: on, straight from Safaricom Daraja (${env.daraja.environment}, ${env.daraja.transactionType === "till" ? `Till ${env.daraja.tillNumber || env.daraja.shortcode}` : `Paybill ${env.daraja.shortcode}`}).`
             : env.daraja.environment === "sandbox" && env.daraja.consumerKey
               ? "M-Pesa: sandbox keys are set, but the live site only takes production keys. Set MPESA_ENV=production once the Daraja app is live."
-              : `M-Pesa: off. Add the MPESA_ keys from the Daraja portal in Vercel, then redeploy.${paystackConfigured() ? " Card payments work meanwhile." : " Card isn't set up either, so nobody can pay online yet: record payments by hand on each distributor's page."}`}
+              : `M-Pesa: off. Add the MPESA_ keys from the Daraja portal in Vercel, then redeploy. Until then nobody can pay online: record payments by hand on each distributor's page.`}
         </p>
         <div className="mt-4">
           <MpesaCheck ready={mpesaConfigured()} />

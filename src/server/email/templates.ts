@@ -193,7 +193,7 @@ export function renewalDueEmail(p: { name: string | null; plan: string; price: n
     [
       { p: `${hi(p.name)} your ${p.plan} subscription is paid until ${date}. Nothing renews automatically.` },
       { p: "Renew before then to keep your page open to customers and your follow-up list running." },
-      { p: `Renewing takes a minute by M-Pesa or card: ${kes(p.price)} for another month.` },
+      { p: `Renewing takes a minute by M-Pesa: ${kes(p.price)} for another month.` },
       { button: { label: "Renew now", url: p.renewUrl } },
     ],
     `Renew before ${date} to keep your page open.`,

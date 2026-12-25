@@ -13,12 +13,18 @@ export type Method = "mpesa" | "card";
 const MAX_PROMPTS = 5;
 export type Mode = "live" | "test" | "off";
 
+/**
+ * Card payments are switched off (founder decision, December 2026): distributors pay by M-Pesa only.
+ * The Paystack code stays so card can come back by flipping this, but nothing offers or accepts it.
+ */
+export const CARD_PAYMENTS = false;
+
 /** What each payment method can do right now, given the configured keys. */
 export function methodModes(): Record<Method, Mode> {
   const test: Mode = env.allowTestPayments ? "test" : "off";
   return {
     mpesa: mpesaConfigured() ? "live" : test,
-    card: paystackConfigured() ? "live" : test,
+    card: !CARD_PAYMENTS ? "off" : paystackConfigured() ? "live" : test,
   };
 }
 
@@ -53,7 +59,11 @@ export async function startPayment(opts: {
 }): Promise<StartResult> {
   const plan = PLAN;
   const mode = methodModes()[opts.method];
-  if (mode === "off") return { ok: false, error: "This payment method isn't switched on yet. Please try the other one." };
+  if (mode === "off")
+    return {
+      ok: false,
+      error: opts.method === "card" ? "We take M-Pesa only." : "M-Pesa payments aren't switched on yet. Please message us and we'll help.",
+    };
 
   let phone: string | null = null;
   if (opts.method === "mpesa") {
@@ -72,7 +82,7 @@ export async function startPayment(opts: {
       [opts.workspaceId],
     );
     if (n >= MAX_PROMPTS)
-      return { ok: false, error: "That's a few M-Pesa prompts in a short time. Wait ten minutes and try again, or pay by card." };
+      return { ok: false, error: "That's a few M-Pesa prompts in a short time. Wait ten minutes and try again." };
   }
   // The setup fee is paid once: a workspace that has ever had a subscription pays the monthly fee.
   const [prior] = await d.query<{ n: number }>(`select count(*)::int as n from subscriptions where workspace_id = $1`, [

@@ -58,8 +58,8 @@ export default function PrivacyPage() {
             <h2 className="font-display text-[1.5rem] text-ink">Distributor accounts and payments</h2>
             <p className="mt-2">
               For distributors, we keep your email, a securely hashed password, the business details you give us during
-              setup, and a record of your subscription payments. <MPesa /> payments are processed by Safaricom, and card
-              payments by Paystack; we never see or store card numbers.
+              setup, and a record of your subscription payments. Payments are made by <MPesa /> and processed by Safaricom;
+              we never see your M-Pesa PIN.
             </p>
           </section>
           <section>

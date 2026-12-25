@@ -64,7 +64,7 @@ export async function accessToken(): Promise<string> {
     signal: AbortSignal.timeout(15_000),
   });
   const body = (await res.json().catch(() => ({}))) as { access_token?: string; expires_in?: string | number };
-  if (!res.ok || !body.access_token) throw new Error("M-Pesa payments aren't set up correctly on our side. Please pay by card, or try again later.");
+  if (!res.ok || !body.access_token) throw new Error("M-Pesa payments aren't set up correctly on our side. Please try again later.");
   const life = Number(body.expires_in) || 3599;
   cached = { token: body.access_token, until: Date.now() + (life - 60) * 1000, key };
   return body.access_token;
@@ -113,7 +113,7 @@ export async function stkPush(opts: { phone: string; amount: number; accountRefe
   const checkoutRequestId = str(body.CheckoutRequestID);
   if (!ok || str(body.ResponseCode) !== "0" || !checkoutRequestId) {
     const m = str(body.errorMessage) ?? str(body.ResponseDescription);
-    if (status === 401 || status === 403) throw new Error("M-Pesa payments aren't set up correctly on our side. Please pay by card, or try again later.");
+    if (status === 401 || status === 403) throw new Error("M-Pesa payments aren't set up correctly on our side. Please try again later.");
     throw new Error(m ? `M-Pesa couldn't start the payment: ${m}` : "M-Pesa couldn't start the payment. Check the number and try again.");
   }
   return { checkoutRequestId, merchantRequestId: str(body.MerchantRequestID), raw: body };

@@ -7,7 +7,7 @@ import { BusinessCard } from "./BusinessCard";
 const YOURS = [
   { title: "Your customers stay yours.", body: "We never sell their details. The only texts they get are reminders in your name." },
   { title: "Independent of BF Suma.", body: "Your upline, stock and distributor account stay as they are." },
-  { title: "No contract.", body: "After setup, pay monthly by M-Pesa or card, and stop when you like." },
+  { title: "No contract.", body: "After setup, pay monthly by M-Pesa and stop when you like." },
 ];
 
 /**
