@@ -17,13 +17,13 @@ const YOURS = [
  */
 export function YourPage() {
   return (
-    <section id="your-page" className="py-16 sm:py-24 lg:py-28">
+    <section id="your-page" className="bg-paper py-16 sm:py-24 lg:py-28">
       <div className="container-x grid grid-cols-1 items-center gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-20">
-        {/* Text second on large screens, so it doesn't mirror the follow-up section just above. */}
+        {/* Text second on large screens, so it doesn't mirror the product section just above. */}
         <Reveal className="lg:order-2">
-          <h2 className="display-lg max-w-[14ch] text-ink">Your name, your page, your customers</h2>
+          <h2 className="display-lg max-w-[14ch] text-ink">How customers find your page</h2>
           <p className="lede mt-6 max-w-[32rem]">
-            Share your link on your WhatsApp status or a printed QR card. Every chat stays on your own WhatsApp.
+            Put your link on your WhatsApp status, or hand out your QR card. Every chat stays on your own WhatsApp.
           </p>
           <ul className="mt-8 grid max-w-[32rem] gap-3.5">
             {YOURS.map((y) => (

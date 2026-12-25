@@ -20,13 +20,12 @@ export function Workspace() {
   const [open, setOpen] = useState<string | null>("sarah");
 
   return (
-    <section id="after" className="bg-paper py-16 sm:py-24 lg:py-28">
+    <section id="after" className="py-16 sm:py-24 lg:py-28">
       <div className="container-x grid grid-cols-1 items-center gap-14 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-20">
         <Reveal>
-          <h2 className="display-lg max-w-[15ch] text-ink">Each morning, a short list of who to talk to, and why</h2>
+          <h2 className="display-lg max-w-[15ch] text-ink">Every enquiry lands on your morning list</h2>
           <p className="lede mt-6 max-w-[30rem]">
-            New enquiries, unpaid orders and reorders, each with a WhatsApp message ready to send. You don&apos;t have to
-            remember a thing.
+            Along with unpaid orders and customers due a reorder, each with a WhatsApp message ready to send.
           </p>
         </Reveal>
 

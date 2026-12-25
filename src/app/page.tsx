@@ -18,8 +18,8 @@ import { MobileCta } from "@/components/site/MobileCta";
 /**
  * One story, in order of what matters (docs/POSITIONING.md): the hero → where WhatsApp sales get
  * lost → try it as a customer (answers → suggestions → WhatsApp → the distributor gets the
- * enquiry) → the customer understands what they're choosing → and it doesn't stop at the enquiry
- * (the daily follow-up list) → your name, your page, your customers → the founding offer and how
+ * enquiry) → the customer understands what they're choosing → how customers find your page (link
+ * and QR cards) → every enquiry lands on the morning follow-up list → the founding offer and how
  * to start → common questions. Pricing comes before the questions so the
  * answers about the setup fee and stopping are read with the price already in mind.
  */
@@ -41,10 +41,10 @@ export default function Home() {
         </Suspense>
         <Understand />
         <Suspense>
-          <Workspace />
+          <YourPage />
         </Suspense>
         <Suspense>
-          <YourPage />
+          <Workspace />
         </Suspense>
         <Suspense>
           <Pricing />
