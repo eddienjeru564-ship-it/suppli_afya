@@ -11,7 +11,7 @@ export default function NewCustomerPage() {
       <Link href="/portal/customers" className="mb-4 inline-flex items-center gap-1 text-[0.88rem] font-semibold text-ink-soft hover:text-ink">
         <ChevronLeft className="h-3.5 w-3.5" /> Customers
       </Link>
-      <PageHeader title="Add a customer" sub="Someone who already buys from you. Record their orders next, and we'll remind you when they're due." />
+      <PageHeader title="Add a customer" sub="Someone who already buys from you. Add their orders next, and we'll remind you when they need more." />
       <NewCustomerForm />
     </div>
   );

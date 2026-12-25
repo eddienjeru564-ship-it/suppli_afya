@@ -33,7 +33,7 @@ export default async function ProspectPage(props: PageProps<"/portal/prospects/[
       <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr]">
         <div className="grid content-start gap-4">
           <Card className="p-5">
-            <h2 className="text-[0.95rem] font-semibold text-ink">What they told you in the assessment</h2>
+            <h2 className="text-[0.95rem] font-semibold text-ink">What they told you</h2>
             <div className="mt-2 flex flex-wrap gap-1.5">
               {p.goals.map((g, i) => (
                 <span key={g} className="rounded-full bg-sage-soft px-2.5 py-1 text-[0.78rem] font-semibold text-forest">
@@ -72,7 +72,7 @@ export default async function ProspectPage(props: PageProps<"/portal/prospects/[
           )}
 
           <Card className="p-5">
-            <h2 className="text-[0.95rem] font-semibold text-ink">The plan they received</h2>
+            <h2 className="text-[0.95rem] font-semibold text-ink">What they were suggested</h2>
             {r.core && r.core.length > 0 ? (
               <ul className="mt-3 grid gap-3">
                 {r.core.map((c) => (

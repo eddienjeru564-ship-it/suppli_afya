@@ -21,7 +21,7 @@ export default async function CustomersPage(props: PageProps<"/portal/customers"
     <div>
       <PageHeader
         title="Customers"
-        sub="Everyone who buys from you, with what they bought and when they'll need more."
+        sub="Everyone who buys from you, and when they'll need more."
         action={
           <div className="flex gap-2">
             <Link href="/portal/customers/import" className={buttonClass("secondary", "md")}>

@@ -26,7 +26,7 @@ export default async function ProspectsPage(props: PageProps<"/portal/prospects"
     <div>
       <PageHeader
         title="Enquiries"
-        sub="People who did the assessment on your page and sent you their plan."
+        sub="People who did the assessment on your page and messaged you."
       />
       <Tabs
         current={status ? `/portal/prospects?status=${status}` : "/portal/prospects"}

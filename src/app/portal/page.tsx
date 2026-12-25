@@ -99,7 +99,7 @@ export default async function Dashboard() {
   const todayList = (
     <section>
       <div className="mb-3 flex items-baseline justify-between gap-3">
-        <h2 className="font-display text-[1.15rem] text-ink">Today</h2>
+        <h2 className="font-display text-[1.15rem] text-ink">Who to talk to today</h2>
         {tasks.length > 0 && <span className="text-[0.85rem] font-medium tabular-nums text-ink-mute">{tasks.length} to do</span>}
       </div>
       <Suspense>
@@ -138,7 +138,7 @@ export default async function Dashboard() {
 
   const page = setupDone && (
     <section>
-      <h2 className="mb-3 font-display text-[1.15rem] text-ink">Your page</h2>
+      <h2 className="mb-3 font-display text-[1.15rem] text-ink">Share your page</h2>
       <Card className="p-4">
         <ShareLink url={url} displayUrl={displayUrl} channels={w.channels} />
       </Card>
@@ -154,12 +154,12 @@ export default async function Dashboard() {
         </h1>
         <p className="mt-1.5 max-w-xl text-[0.98rem] leading-relaxed text-ink-soft">
           {isNew
-            ? `We've set up your workspace around ${goalFocus(w.goals)}. Here's the quickest way to get going.`
+            ? `Your workspace is set up around ${goalFocus(w.goals)}. Three quick steps and you're going.`
             : tasks.length
               ? `${tasks.length} ${tasks.length === 1 ? "person needs" : "people need"} you today, with ${goalFocus(w.goals, 1)} first.`
               : setupDone
                 ? "Nobody needs you right now. Here's how the month is going."
-                : "Nothing needs you yet. Finish getting started and your list will fill up."}
+                : "Nobody needs you yet. Finish the steps below and your list will fill up."}
         </p>
       </div>
 

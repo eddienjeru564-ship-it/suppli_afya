@@ -13,7 +13,7 @@ export default async function ImportPage() {
       <Link href="/portal/customers" className="mb-4 inline-flex items-center gap-1 text-[0.88rem] font-semibold text-ink-soft hover:text-ink">
         <ChevronLeft className="h-3.5 w-3.5" /> Customers
       </Link>
-      <PageHeader title="Bring in your customers" sub="From a spreadsheet, a notebook you've typed up, or an export of your contacts." />
+      <PageHeader title="Bring in your customers" sub="Paste them in from a spreadsheet or your typed-up notes." />
       <ImportForm />
     </div>
   );
