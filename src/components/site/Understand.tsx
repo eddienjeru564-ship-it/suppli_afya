@@ -26,7 +26,7 @@ export function Understand() {
             </figcaption>
             <ul className="overflow-hidden rounded-[1.5rem] border border-ink/10 bg-paper shadow-card">
               {SUGGESTED.map((p, i) => (
-                <li key={p.id} className={i > 0 ? "border-t border-ink/[0.07]" : undefined}>
+                <li key={p.id} className={i > 0 ? "pop-in border-t border-ink/[0.07]" : "pop-in"}>
                   <div className="flex gap-4 p-5">
                     <div className="grid h-16 w-14 shrink-0 place-items-center rounded-xl bg-[radial-gradient(120%_90%_at_50%_30%,#ffffff_0%,#fbf8f2_55%,#efe7d9_100%)] p-2 ring-1 ring-ink/[0.06]">
                       <PackArt format={p.format} line={p.line} />

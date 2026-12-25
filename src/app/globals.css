@@ -351,19 +351,83 @@
   }
 }
 
-/* Pricing: a slow band of light across the price card, every few seconds. */
+/*
+ * Pricing: a slow band of light across the price card, every few seconds. The band is a wide layer
+ * that slides (transform), so the phone's graphics chip moves it without repainting the card.
+ */
 .price-sheen {
-  background: linear-gradient(112deg, transparent 38%, rgb(255 255 255 / 0.075) 50%, transparent 62%) no-repeat;
-  background-size: 260% 100%;
+  overflow: hidden;
+}
+.price-sheen::before {
+  content: "";
+  position: absolute;
+  inset: 0 -100%;
+  background: linear-gradient(112deg, transparent 39.5%, rgb(255 255 255 / 0.075) 50%, transparent 60.5%);
   animation: sheen 7.5s var(--ease-soft) infinite;
 }
 @keyframes sheen {
   0%,
   45% {
-    background-position: 130% 0;
+    transform: translateX(26%);
   }
   100% {
-    background-position: -30% 0;
+    transform: translateX(-26%);
+  }
+}
+
+/* A thin line along the bottom of the header that fills as you read down the page. */
+.scroll-progress {
+  display: none;
+}
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    display: block;
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 2px;
+    background: var(--color-clay);
+    transform-origin: 0 50%;
+    animation: grow-x linear both;
+    animation-timeline: scroll(root);
+  }
+}
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Hero: the two soft lights drift, slowly, like light through leaves. */
+.glow-drift {
+  animation: glow-drift 16s ease-in-out infinite alternate;
+}
+.glow-drift-b {
+  animation-duration: 21s;
+  animation-direction: alternate-reverse;
+}
+@keyframes glow-drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(-4%, 6%, 0) scale(1.08);
+  }
+}
+/* ...and fall behind the words as you scroll past, so the page has some depth. */
+@supports (animation-timeline: view()) {
+  .hero-parallax {
+    animation: hero-parallax linear both;
+    animation-timeline: view();
+    animation-range: exit 0% exit 100%;
+  }
+}
+@keyframes hero-parallax {
+  to {
+    transform: translateY(22%);
+    opacity: 0.4;
   }
 }
 
@@ -415,9 +479,15 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .price-sheen,
-  .card-drift {
+  .price-sheen::before,
+  .card-drift,
+  .glow-drift,
+  .hero-parallax,
+  .scroll-progress {
     animation: none;
+  }
+  .scroll-progress {
+    display: none;
   }
   .flip-card-inner {
     transition-duration: 0.01s;

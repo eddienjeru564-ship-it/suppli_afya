@@ -130,7 +130,7 @@ export function Pricing() {
 
 function PriceCard() {
   return (
-    <div className="price-card relative isolate overflow-hidden rounded-[2rem] bg-forest p-6 text-cream shadow-float ring-1 ring-forest-deep sm:p-8">
+    <div className="price-card relative isolate overflow-hidden rounded-[2rem] bg-forest p-6 text-cream shadow-float ring-1 ring-forest-deep transition-transform duration-700 ease-[var(--ease-soft)] sm:p-8 [@media(hover:hover)]:hover:-translate-y-1 motion-reduce:hover:translate-y-0">
       <div aria-hidden className="price-sheen pointer-events-none absolute inset-0 -z-10" />
       <div
         aria-hidden

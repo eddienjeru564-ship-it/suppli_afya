@@ -73,9 +73,11 @@ export function Nav() {
     <header
       className={clsx(
         "fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,backdrop-filter] duration-500",
-        scrolled || open ? "bg-cream/85 shadow-[0_1px_0_rgb(22_36_28/0.08)] backdrop-blur-md" : "bg-transparent",
+        scrolled || open ? "bg-cream/95 shadow-[0_1px_0_rgb(22_36_28/0.08)] lg:bg-cream/85 lg:backdrop-blur-md" : "bg-transparent",
       )}
     >
+      {/* How far down the page you are: a thin clay line, driven by the scroll itself (no script). */}
+      <div aria-hidden className="scroll-progress" />
       <nav aria-label="Main" className="container-x flex h-16 items-center justify-between gap-6">
         <Link href="/" aria-label="Suppli Afya home" onClick={() => setOpen(false)}>
           <Logo />

@@ -55,7 +55,7 @@ export function MobileCta() {
           transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
           className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 lg:hidden"
         >
-          <div className="flex items-center gap-2 rounded-full bg-forest-deep/95 p-1.5 pl-5 text-cream shadow-float ring-1 ring-cream/10 backdrop-blur">
+          <div className="flex items-center gap-2 rounded-full bg-forest-deep/95 p-1.5 pl-5 text-cream shadow-float ring-1 ring-cream/10">
             <span className="min-w-0 flex-1 truncate text-[0.85rem] text-cream/80">
               {pastDemo ? (FOUNDING.open ? `First 10: ${FOUNDING_PRICE} setup` : "Set up for you") : "Try the real assessment"}
             </span>

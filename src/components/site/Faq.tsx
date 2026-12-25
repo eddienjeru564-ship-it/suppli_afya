@@ -27,7 +27,7 @@ export function Faq() {
           {FAQ.map((f, i) => {
             const isOpen = open === i;
             return (
-              <div key={f.q}>
+              <div key={f.q} className="pop-in">
                 <button
                   type="button"
                   aria-expanded={isOpen}
