@@ -177,11 +177,7 @@ function PriceCard() {
             </li>
             <li className="flex items-start gap-2.5">
               <Check className="mt-0.5 h-4 w-4 shrink-0 text-sage" />
-              <span>Nothing renews automatically</span>
-            </li>
-            <li className="flex items-start gap-2.5">
-              <Check className="mt-0.5 h-4 w-4 shrink-0 text-sage" />
-              <span>No contract. Stop anytime.</span>
+              <span>No contract. Nothing renews automatically.</span>
             </li>
           </ul>
           <TeamWhatsApp tone="cream" label="Ask us anything first" className="mt-5" />
@@ -233,9 +229,6 @@ function Setup() {
         <h3 className="font-display text-[1.9rem] leading-tight tracking-[-0.015em] text-ink sm:text-[2.2rem]">
           What the setup fee pays for
         </h3>
-        <p className="mx-auto mt-3 max-w-[34rem] text-[1rem] leading-relaxed text-ink-soft">
-          Our team does the work, so your shop is ready to share from day one.
-        </p>
       </Reveal>
       <ol className="relative mt-10 grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-5">
         {STEPS.map((s, i) => (
