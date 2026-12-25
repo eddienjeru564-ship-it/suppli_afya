@@ -46,7 +46,7 @@ export function Problem() {
       <div className="container-x grid grid-cols-1 items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
         <div>
           <Reveal>
-            <h2 className="display-lg max-w-[16ch] text-ink">Where WhatsApp sales get lost</h2>
+            <h2 className="display-lg max-w-[16ch] text-ink">Where customer interest gets lost</h2>
             <p className="lede mt-6 max-w-[34rem]">
               Most customers start with the same message: “Which one should I take?” Answering it well, in every chat, takes
               time you don&apos;t have.

@@ -23,14 +23,10 @@ export function Workspace() {
     <section id="after" className="bg-paper py-16 sm:py-24 lg:py-28">
       <div className="container-x grid grid-cols-1 items-center gap-14 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-20">
         <Reveal>
-          <p className="font-display text-[1.45rem] italic leading-snug text-clay">And it doesn&apos;t stop at the enquiry.</p>
-          <h2 className="display-lg mt-3 max-w-[15ch] text-ink">Each morning, a short list of who to talk to, and why</h2>
+          <h2 className="display-lg max-w-[15ch] text-ink">Each morning, a short list of who to talk to, and why</h2>
           <p className="lede mt-6 max-w-[30rem]">
-            New enquiries, unpaid orders and reorders, each with a WhatsApp message ready to send. Customers also get a
-            reminder text in your name before they run out.
-          </p>
-          <p className="mt-5 max-w-[30rem] text-[1.05rem] font-semibold leading-snug text-ink">
-            You don&apos;t have to remember who to follow up with.
+            New enquiries, unpaid orders and reorders, each with a WhatsApp message ready to send. You don&apos;t have to
+            remember a thing.
           </p>
         </Reveal>
 

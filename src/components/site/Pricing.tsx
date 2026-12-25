@@ -100,7 +100,7 @@ export function Pricing() {
       />
       <div className="container-x relative">
         <Reveal className="mx-auto max-w-[44rem] text-center">
-          <h2 className="display-lg mx-auto max-w-[18ch] text-ink">Everything set up for you, at one price</h2>
+          <h2 className="display-lg mx-auto max-w-[18ch] text-ink">One price, and we set it all up</h2>
           <p className="lede mx-auto mt-5 max-w-[36rem]">
             {FOUNDING.open
               ? `Available to our first ${FOUNDING.spots} founding distributors.`
