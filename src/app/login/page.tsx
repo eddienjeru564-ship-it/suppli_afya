@@ -12,7 +12,7 @@ export default async function LoginPage(props: PageProps<"/login">) {
   const sp = await props.searchParams;
   const next = typeof sp.next === "string" && sp.next.startsWith("/portal") ? sp.next : "/portal";
   return (
-    <AuthCard title="Welcome back" lede="Log in to your distributor portal.">
+    <AuthCard title="Welcome back" lede="Log in to see who to talk to today.">
       <LoginForm next={next} />
     </AuthCard>
   );

@@ -90,12 +90,12 @@ export function PaymentStep({
             {stage.kind === "choose" && (
               <>
                 <h1 className="font-display text-[2.3rem] leading-[1.05] tracking-[-0.02em] text-ink sm:text-[2.8rem]">
-                  {renewing ? "Renew your subscription" : "Payment"}
+                  {renewing ? "Renew for another month" : "Pay by M-Pesa"}
                 </h1>
                 <p className="mt-3 text-[1.02rem] leading-relaxed text-ink-soft">
                   {renewing
-                    ? `${kes(amount)} for another month of ${PLAN.name}.`
-                    : `${kes(amount)} once for setup and your first month. Then ${MONTHLY_PRICE} a month.`}
+                    ? `${kes(amount)} for one more month of ${PLAN.name}. Nothing renews automatically.`
+                    : `${kes(amount)} once, for setup and your first month. Then ${MONTHLY_PRICE} a month, with no contract.`}
                 </p>
 
                 {cardOn && (

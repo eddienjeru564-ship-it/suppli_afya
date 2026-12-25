@@ -37,7 +37,7 @@ export default async function WelcomePage() {
           Payment confirmed.
         </h1>
         <p className="mt-3 text-[1.1rem] leading-relaxed text-ink-soft">
-          {onboarded ? "Your subscription is renewed." : "Let's get Suppli Afya set up for your business."}
+          {onboarded ? "Your subscription is renewed." : "Four quick questions, and we'll set up your page."}
         </p>
         <dl className="mx-auto mt-8 grid max-w-sm gap-2 rounded-2xl bg-paper p-5 text-left text-[0.93rem]">
           <div className="flex justify-between gap-4">

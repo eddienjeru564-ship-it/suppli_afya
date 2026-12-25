@@ -202,7 +202,7 @@ export function Onboarding({ initial }: { initial: OnboardingInitial }) {
                 </Screen>
               ) : (
                 <Screen
-                  title="What would you like Suppli Afya to help you improve?"
+                  title="What do you want help with most?"
                   sub="Choose all that apply. We'll put these first in your portal."
                   error={error}
                   pending={pending}

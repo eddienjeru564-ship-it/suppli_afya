@@ -13,7 +13,7 @@ export default async function ResetPage(props: PageProps<"/login/reset">) {
   const holder = await resetTokenUser(token);
   if (!holder)
     return (
-      <AuthCard title="This link has expired" lede="Reset links work once, for one hour. Ask for a new one and use the latest email.">
+      <AuthCard title="This link has expired" lede="Each link works once, for one hour. Ask for a new one and open the latest email.">
         <Link
           href="/login/forgot"
           className="mt-8 inline-flex w-full items-center justify-center rounded-full bg-forest px-6 py-3.5 text-[1rem] font-semibold text-cream"
