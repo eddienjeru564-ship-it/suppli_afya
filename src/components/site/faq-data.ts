@@ -18,7 +18,7 @@ export const FAQ = [
   },
   {
     q: "Do I need any technical skills?",
-    a: "No. Our team sets everything up for you. If you can use WhatsApp, you can use Suppli Afya.",
+    a: "No. Our team sets everything up, and it all works on your phone. If you can use WhatsApp, you can use Suppli Afya.",
   },
   {
     q: "How do customers get their suggestions?",
@@ -45,19 +45,11 @@ export const FAQ = [
     a: "They pay you directly, by M-Pesa, cash or however you already work. Suppli Afya never holds your money.",
   },
   {
-    q: "Do my customers stay mine?",
-    a: "Yes. They message your WhatsApp and buy from you. We never sell or share their details.",
-  },
-  {
     q: "Is Suppli Afya part of BF Suma?",
     a: "No. We're an independent business. Your upline, stock and distributor account stay exactly as they are.",
   },
   {
     q: "Is the assessment in Swahili?",
     a: "Not yet. It's in simple English. Once a customer messages you, carry on in whichever language you both prefer.",
-  },
-  {
-    q: "Can I use it from my phone?",
-    a: "Yes. Everything works in your phone's browser, and you can install it like an app.",
-  },
+  }
 ];

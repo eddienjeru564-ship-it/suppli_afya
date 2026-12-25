@@ -26,8 +26,7 @@ export function Understand() {
             products in every chat.
           </p>
           <p className="mt-6 max-w-[32rem] text-[0.92rem] leading-relaxed text-ink-mute">
-            Product facts come from BF&nbsp;Suma packs and listings. It never diagnoses, and it tells customers when to
-            check with a doctor first.
+            Facts come from BF&nbsp;Suma packs and listings. It never diagnoses, and says when to see a doctor first.
           </p>
         </Reveal>
 

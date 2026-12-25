@@ -255,11 +255,13 @@ function Setup() {
             as="li"
             key={s.title}
             delay={0.06 * i}
-            className="relative min-w-0 rounded-[1.6rem] bg-paper/70 p-5 ring-1 ring-ink/[0.07] sm:p-6"
+            className="relative flex min-w-0 gap-4 md:block md:rounded-[1.6rem] md:bg-paper/70 md:p-6 md:ring-1 md:ring-ink/[0.07]"
           >
-            <span className="grid h-9 w-9 place-items-center rounded-full bg-forest font-display text-[1.05rem] text-cream">{i + 1}</span>
-            <h4 className="mt-4 text-[1.05rem] font-semibold text-ink">{s.title}</h4>
-            <p className="mt-1.5 text-[0.93rem] leading-relaxed text-ink-soft">{keepTogether(s.body)}</p>
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-forest font-display text-[1.05rem] text-cream">{i + 1}</span>
+            <div className="min-w-0">
+              <h4 className="pt-1.5 text-[1.05rem] font-semibold text-ink md:mt-4 md:pt-0">{s.title}</h4>
+              <p className="mt-1 text-[0.93rem] leading-relaxed text-ink-soft md:mt-1.5">{keepTogether(s.body)}</p>
+            </div>
           </Reveal>
         ))}
       </ol>

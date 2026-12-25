@@ -116,21 +116,23 @@ export function Hero() {
               {FOUNDING.open ? "Claim a founding spot" : "Claim your page"}
             </ButtonLink>
           </div>
-          {/* Two tidy lines on a phone, one line on wider screens: never a separator left hanging. */}
+          {/* The offer on one line, the monthly price and terms on the next: never a separator left hanging. */}
           <p className="mt-5 text-[0.85rem] leading-relaxed text-ink-mute">
-            <span className="block sm:inline">
+            <span className="block">
               {FOUNDING.open ? (
                 <>
-                  <span className="font-semibold text-ink">First 10:</span> {FOUNDING_PRICE} setup <s>{SETUP_PRICE}</s>, then {MONTHLY_PRICE} a month
+                  <span className="font-semibold text-ink">First 10 distributors:</span> {FOUNDING_PRICE} setup{" "}
+                  <span className="whitespace-nowrap">
+                    (usually <s>{SETUP_PRICE}</s>)
+                  </span>
                 </>
               ) : (
-                <>
-                  {SETUP_PRICE} setup, then {MONTHLY_PRICE} a month
-                </>
+                <>{SETUP_PRICE} setup, including your first month</>
               )}
             </span>
-            <span className="hidden sm:inline"> · </span>
-            <span>No contract · Pay by <span className="whitespace-nowrap">M-Pesa</span></span>
+            <span className="block">
+              Then {MONTHLY_PRICE} a month · No contract · <span className="whitespace-nowrap">M-Pesa</span>
+            </span>
           </p>
           <TeamWhatsApp className="mt-4" label="Questions? Message our team on WhatsApp" />
         </div>
