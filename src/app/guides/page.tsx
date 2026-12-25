@@ -37,8 +37,8 @@ export default function GuidesPage() {
           <Reveal className="max-w-[44rem]">
             <h1 className="display-lg text-ink">Guides for BF Suma distributors</h1>
             <p className="lede mt-5 max-w-[36rem]">
-              Plain, practical advice on the parts of the work that decide your income: answering &quot;which one should I
-              take?&quot;, following up, and getting the reorder.
+              Short, practical advice on the three things that decide your income: helping customers choose, following
+              up and getting the reorder.
             </p>
           </Reveal>
           <ul className="mt-12 grid grid-cols-1 gap-4 sm:mt-14 md:grid-cols-3 md:gap-5">

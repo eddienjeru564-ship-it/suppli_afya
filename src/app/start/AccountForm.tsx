@@ -20,8 +20,7 @@ export function AccountStep({ founding }: { founding: boolean }) {
           Create your account
         </h1>
         <p className="mt-3 text-[1.02rem] leading-relaxed text-ink-soft">
-          You&apos;ll use this to log in to your portal. Your account is saved even if the payment doesn&apos;t go
-          through first time.
+          It takes two minutes. Then you pay by M-Pesa, and our team starts on your page.
         </p>
 
         <form action={action} className="mt-8 grid gap-5" noValidate>

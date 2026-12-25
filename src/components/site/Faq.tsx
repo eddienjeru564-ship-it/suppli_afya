@@ -18,7 +18,10 @@ export function Faq() {
     <section id="faq" className="bg-paper py-16 sm:py-24 lg:py-28">
       <div className="container-x grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
         <Reveal>
-          <h2 className="display-lg max-w-[12ch] text-ink lg:sticky lg:top-28">Questions distributors ask</h2>
+          <div className="lg:sticky lg:top-28">
+            <h2 className="display-lg max-w-[12ch] text-ink">Questions before you start</h2>
+            <p className="lede mt-5 max-w-[24rem]">Short answers on setup, price and how it works.</p>
+          </div>
         </Reveal>
         <div className="divide-y divide-ink/10 border-y border-ink/10">
           {FAQ.map((f, i) => {

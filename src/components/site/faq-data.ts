@@ -14,7 +14,7 @@ const PRICE = FOUNDING.open
 export const FAQ = [
   {
     q: "What is Suppli Afya?",
-    a: "Your own wellness page. Customers answer a few questions, see which products suit them and why, then WhatsApp you. An app shows you who to follow up with.",
+    a: "A personal wellness page for your customers. They answer a few questions, get suggestions with the reason for each, then WhatsApp you. Your app shows who to follow up with.",
   },
   {
     q: "Do I need any technical skills?",

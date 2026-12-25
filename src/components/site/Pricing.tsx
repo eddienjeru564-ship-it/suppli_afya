@@ -69,7 +69,7 @@ const STEPS = [
   },
   {
     title: "We set up your wellness page",
-    body: "Your products, prices, QR cards and customer app, with your customers moved in. Usually live within three days.",
+    body: "Your products, prices, QR cards and customer app, with your customers moved in.",
   },
   {
     title: "Share it with your customers",
@@ -103,8 +103,8 @@ export function Pricing() {
           <h2 className="display-lg mx-auto max-w-[18ch] text-ink">One price, and we set it all up</h2>
           <p className="lede mx-auto mt-5 max-w-[36rem]">
             {FOUNDING.open
-              ? `Available to our first ${FOUNDING.spots} founding distributors.`
-              : "No plans to compare and nothing held back."}
+              ? `Everything below is included, and our team does the setup. Founding price for our first ${FOUNDING.spots} distributors.`
+              : "Everything below is included, and our team does the setup."}
           </p>
         </Reveal>
 
@@ -246,7 +246,7 @@ function Setup() {
     <div className="mx-auto mt-16 max-w-[72rem] sm:mt-20">
       <Reveal className="text-center">
         <h3 className="font-display text-[1.9rem] leading-tight tracking-[-0.015em] text-ink sm:text-[2.2rem]">
-          How to get started
+          Live in about three days
         </h3>
       </Reveal>
       <ol className="relative mt-10 grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-5">
