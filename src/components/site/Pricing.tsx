@@ -103,7 +103,7 @@ export function Pricing() {
           <h2 className="display-lg mx-auto max-w-[18ch] text-ink">Everything set up for you, at one price</h2>
           <p className="lede mx-auto mt-5 max-w-[36rem]">
             {FOUNDING.open
-              ? `Available to our first ${FOUNDING.spots} founding distributors: setup for ${FOUNDING_PRICE} instead of ${SETUP_PRICE}.`
+              ? `Available to our first ${FOUNDING.spots} founding distributors.`
               : "No plans to compare and nothing held back."}
           </p>
         </Reveal>
@@ -146,7 +146,7 @@ function PriceCard() {
 
           {FOUNDING.open && (
             <div className="mt-6 inline-flex rounded-full bg-ochre/90 px-3 py-1 text-[0.78rem] font-semibold text-forest-deep">
-              Founding offer · first {FOUNDING.spots} distributors
+              Founding offer
             </div>
           )}
 

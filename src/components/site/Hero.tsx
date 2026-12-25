@@ -121,7 +121,7 @@ export function Hero() {
             <span className="block">
               {FOUNDING.open ? (
                 <>
-                  <span className="font-semibold text-ink">First 10 distributors:</span> {FOUNDING_PRICE} setup{" "}
+                  <span className="font-semibold text-ink">First 10:</span> {FOUNDING_PRICE} setup{" "}
                   <span className="whitespace-nowrap">
                     (usually <s>{SETUP_PRICE}</s>)
                   </span>
