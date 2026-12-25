@@ -104,7 +104,7 @@ export function Hero() {
           </h1>
 
           <p className="lede mt-7 max-w-[30rem]">
-            Your own wellness page, where customers answer a few questions and see what suits them, and why. Then they
+            Get your own wellness page, where customers answer a few questions and see what suits them, and why. Then they
             WhatsApp you, ready to order.
           </p>
 
