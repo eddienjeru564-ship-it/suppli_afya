@@ -88,7 +88,14 @@ export default async function ProspectPage(props: PageProps<"/portal/prospects/[
                 ))}
               </ul>
             ) : (
-              <p className="mt-2 text-[0.93rem] text-ink-soft">No product plan: the assessment asked them to speak to their clinic first.</p>
+              <p className="mt-2 text-[0.93rem] text-ink-soft">{r.status === "clinic-first"
+                  ? "No product plan: the assessment asked them to speak to their clinic first."
+                  : "No product suggested: nothing in the range was a good fit for their answers. Have a chat before you suggest anything."}</p>
+            )}
+            {r.healthShared === false && (
+              <p className="mt-3 text-[0.88rem] leading-snug text-ink-soft">
+                {p.name} chose not to share health answers. Ask about medicines, allergies and health conditions before you confirm an order.
+              </p>
             )}
             {r.addons && r.addons.length > 0 && (
               <p className="mt-3 text-[0.88rem] text-ink-soft">Maybe later: {r.addons.map((x) => x.product.name).join(", ")}</p>

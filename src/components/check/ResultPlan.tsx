@@ -4,7 +4,7 @@ import clsx from "clsx";
 import { AnimatePresence, motion, useInView } from "motion/react";
 import { useRef, useState } from "react";
 import type { Distributor } from "@/config/distributors";
-import { goalLabel, whatsappLink, whatsappMessage, type Answers, type EngineResult, type Recommendation } from "@/engine";
+import { goalLabel, leadPayload, whatsappLink, whatsappMessage, type Answers, type EngineResult, type Recommendation } from "@/engine";
 import { Alert, Check, Minus, Plus, Shield, WhatsAppIcon } from "@/components/ui/icons";
 import { Button } from "@/components/ui/Button";
 import { FormatLabel, ProductGlyph } from "./ProductGlyph";
@@ -139,6 +139,8 @@ export function ResultPlan({
   const [showMessage, setShowMessage] = useState(false);
   const [shared, setShared] = useState(false);
   const [phone, setPhone] = useState("");
+  /** Off until they tick it: health answers are theirs to share. */
+  const [shareHealth, setShareHealth] = useState(false);
 
   /** Save the lead to the distributor's workspace, then open WhatsApp. */
   const send = () => {
@@ -147,7 +149,7 @@ export function ResultPlan({
         method: "POST",
         keepalive: true,
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ slug: distributor.slug, answers, ref: result.ref, phone: phone || undefined }),
+        body: JSON.stringify({ slug: distributor.slug, ref: result.ref, phone: phone || undefined, ...leadPayload(result, answers, shareHealth) }),
       }).catch(() => {});
     } catch {
       /* never block the WhatsApp handoff */
@@ -188,7 +190,7 @@ export function ResultPlan({
   };
 
   const title =
-    result.status === "clinic-first" ? `${name}, let's start with your clinic.` : `${name}, here's your plan.`;
+    result.status === "clinic-first" ? `${name}, let's start with your clinic.` : result.core.length ? `${name}, here's your plan.` : `${name}, here's what we found.`;
 
   return (
     <div className="pb-4">
@@ -348,12 +350,21 @@ export function ResultPlan({
                   className="mt-1.5 w-full rounded-xl border border-cream/20 bg-cream/10 px-3.5 py-3 text-[1rem] text-cream outline-none placeholder:text-cream/35 focus:border-cream/60"
                 />
               </label>
+              <label className="mt-3 flex items-start gap-3 text-left text-[0.88rem] leading-snug text-cream/80">
+                <input
+                  type="checkbox"
+                  checked={shareHealth}
+                  onChange={(e) => setShareHealth(e.target.checked)}
+                  className="mt-0.5 h-5 w-5 shrink-0 accent-cream"
+                />
+                <span>Also share my health answers with {distributor.firstName}, such as conditions, medicines and allergies. (optional)</span>
+              </label>
               <Button variant="whatsapp" size="lg" className="mt-3 w-full" onClick={send}>
                 <WhatsAppIcon /> Send on WhatsApp
               </Button>
               <p className="mt-2 text-center text-[0.76rem] leading-snug text-cream/60">
-                Sending shares your answers and plan with {distributor.firstName}, in WhatsApp and in their Suppli Afya
-                workspace.
+                Sending shares your goals and plan with {distributor.firstName}, in WhatsApp and in their Suppli Afya
+                workspace. Your health answers stay on this phone unless you tick the box.
               </p>
             </>
           ) : (

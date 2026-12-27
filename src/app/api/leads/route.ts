@@ -1,5 +1,15 @@
-import { pruneAnswers, recommend, type Answers } from "@/engine";
-import { distributorBrief, profileFlags } from "@/engine";
+import {
+  PRODUCTS_BY_ID,
+  checkFirstFlag,
+  distributorBrief,
+  profileFlags,
+  pruneAnswers,
+  readBarePlan,
+  recommend,
+  shareableAnswers,
+  type Answers,
+  type EngineResult,
+} from "@/engine";
 import { db, json } from "@/server/db";
 import { distributorBySlug } from "@/server/distributors";
 import { normaliseKenyanPhone } from "@/server/payments/mpesa";
@@ -13,12 +23,16 @@ const HOURLY_LIMIT = 300;
 /**
  * Called when a customer taps "Send" at the end of the health check on a
  * distributor's link. Sending is the customer's choice, and it's what shares
- * their answers with that distributor. We recompute the plan on the server
- * rather than trusting what the browser sends, and keep only answers to
- * questions the check actually asked.
+ * their plan with that distributor. We keep only answers to questions the
+ * check actually asked.
+ *
+ * Health answers are only here when the customer ticked the box to share them
+ * (`shareHealth`), and then we recompute the plan rather than trusting the
+ * browser. Otherwise the phone sends the finished plan (`plan`) without them. Any
+ * that arrive anyway, from an old page, are dropped and never stored.
  */
 export async function POST(req: Request) {
-  const body = (await req.json().catch(() => null)) as { slug?: unknown; answers?: unknown; ref?: unknown; phone?: unknown } | null;
+  const body = (await req.json().catch(() => null)) as { slug?: unknown; answers?: unknown; ref?: unknown; phone?: unknown; shareHealth?: unknown; plan?: unknown } | null;
   if (!body || typeof body.slug !== "string" || !body.answers || typeof body.answers !== "object" || Array.isArray(body.answers))
     return Response.json({ ok: false }, { status: 400 });
   const ref = typeof body.ref === "string" && /^SA-[A-Z2-9]{4}$/.test(body.ref) ? body.ref : null;
@@ -28,8 +42,13 @@ export async function POST(req: Request) {
   const dist = await distributorBySlug(body.slug);
   if (!dist?.workspaceId) return Response.json({ ok: true, stored: false });
 
-  const answers = pruneAnswers(body.answers as Answers);
-  const result = recommend(answers);
+  const shared = body.shareHealth === true;
+  const sent = pruneAnswers(body.answers as Answers);
+  const plan = shared ? null : readBarePlan(body.plan);
+  if (!shared && body.plan !== undefined && !plan) return Response.json({ ok: false }, { status: 400 });
+  const answers = shared ? sent : shareableAnswers(sent);
+  const full = recommend(sent);
+  const result: EngineResult = shared ? full : withoutReasons(full, plan);
   const p = result.profile;
   if (!p.name) return Response.json({ ok: false }, { status: 400 });
   const brief = distributorBrief(result);
@@ -56,9 +75,9 @@ export async function POST(req: Request) {
       p.sex,
       json(p.goals),
       json(result.core.map((c) => c.product.id)),
-      json(profileFlags(p)),
+      json(shared ? profileFlags(p) : checkFirstFlag(result.status)),
       brief.preference,
-      json({ ...result, profile: undefined, status: result.status, heard: result.heard, opener: brief.opener, tips: brief.tips }),
+      json({ ...result, profile: undefined, healthShared: shared, opener: brief.opener, tips: brief.tips }),
       json(answers),
     ],
   );
@@ -67,4 +86,11 @@ export async function POST(req: Request) {
     [dist.workspaceId, rows[0].id, `Did the assessment on your page (${ref}) and sent it on WhatsApp.`],
   );
   return Response.json({ ok: true, stored: true });
+}
+
+/** The plan with nothing that says why: the products and whether something needs checking first. */
+function withoutReasons(r: EngineResult, plan: ReturnType<typeof readBarePlan>): EngineResult {
+  const rec = (role: "core" | "addon") => (id: string) => ({ product: PRODUCTS_BY_ID[id], score: 0, role, covers: [], reasons: [], cautions: [] });
+  const { status, core, addons } = plan ?? { status: r.status, core: r.core.map((x) => x.product.id), addons: r.addons.map((x) => x.product.id) };
+  return { ...r, status, core: core.map(rec("core")), addons: addons.map(rec("addon")), excluded: [], habits: [], seeDoctor: [], planNotes: [], unmet: [], heard: [] };
 }

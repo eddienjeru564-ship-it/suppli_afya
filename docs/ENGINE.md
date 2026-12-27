@@ -32,12 +32,14 @@ to store results.
    customer didn't actually say they have it (borderline sugar), it goes in `treatAs`: the safety rules
    use it, and nobody is ever told it as a fact.
 4. **Score.** For each product: sum of `signal × product affinity × weight`. Only signals above 0.5
-   count ("now and then" isn't a need). Premium products are discounted unless the customer asked for a
-   complete plan. Sachets that may contain sugar are discounted for people watching sugar.
+   count ("now and then" isn't a need, and neither is a normal couple of colds a year). Products that cost
+   far more than similar ones (`premium`) are discounted, so a cheaper one that fits about as well leads. Sachets that may contain sugar are discounted for people watching sugar.
 5. **Safety.** Every product goes through `checkProduct`. It's either excluded (with a reason
    shown to the customer under "What we left out, and why") or kept with cautions.
-6. **Pick.** One headline product per ranked goal, and only if it matches something the customer said
-   with an affinity of 0.6 or more. Products in the same `group` are never recommended together, and
+6. **Pick.** One headline product per goal, and only if it matches something the customer said with an
+   affinity of 0.6 or more (0.8 for a product not listed under that goal). `assemble` tries every
+   combination, so the order goals were picked in never costs a match: the main goal comes first, then
+   as many goals as possible, then the best fit. Products in the same `group` are never recommended together, and
    neither are two that share an effect we don't double up (`clashes` in `safety.ts`). Products marked
    `assistedOnly` are never picked: the distributor can still sell them.
 7. **Size.** `one` → exactly 1 product, no add-ons; `focused` → up to 3; `complete` → up to 4. Strong
@@ -72,11 +74,16 @@ answer leaves out. It fails if a rule or trait changes. Get the pharmacist to ag
 Rules read product **traits**, not product ids. Fix a trait in the catalogue and the rules follow.
 When an ingredient isn't confirmed, the rules treat it as there.
 
-## The WhatsApp message
+## What leaves the phone
 
-`whatsappMessage` never names a condition, medicine, allergy or pregnancy; a test checks every option.
-It says only that something needs checking first. The Data Protection Act (section 46) limits who may
-handle health data, and a chat can be forwarded or backed up. See `docs/DECISIONS.md`.
+The plan is worked out on the phone. `whatsappMessage` never names a condition, medicine, allergy or
+pregnancy; it says only that something needs checking first. `leadPayload` decides what is sent to the
+distributor's workspace: name, age, sex, goals and products. Health answers go only when the customer
+ticks the box to share them, and `/api/leads` drops any that arrive without it. Tests check every option.
+The Data Protection Act (section 46) limits who may handle health data. See `docs/DECISIONS.md`.
+
+The engine has no prices, on purpose: the app and each storefront must always work out the same plan.
+Storefronts add prices and the monthly cost.
 
 ## Adding or correcting a product
 

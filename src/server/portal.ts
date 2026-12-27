@@ -32,6 +32,9 @@ export interface Prospect {
     tips?: string[];
     seeDoctor?: string[];
     planNotes?: string[];
+    unmet?: { goal: string; why: string; note: string }[];
+    /** Whether the customer agreed to share their health answers. Missing on older ones. */
+    healthShared?: boolean;
     core?: { product: { id: string; name: string }; reasons: string[]; cautions: string[] }[];
     addons?: { product: { id: string; name: string } }[];
     habits?: { title: string }[];

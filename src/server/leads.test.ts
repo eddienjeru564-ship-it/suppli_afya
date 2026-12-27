@@ -41,6 +41,42 @@ const post = (body: unknown) =>
   route.POST(new Request("http://app.test/api/leads", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }));
 
 describe("health check leads", () => {
+  it("keeps health answers only when the customer ticks the box to share them", async () => {
+    const w = await distributor();
+    const health = { ...answers, joint_issues: ["pain"], pregnancy: "none", conditions: ["diabetes"], medications: ["arvs"], restrictions: ["shellfish"] };
+    const stored = async (extra: object) => {
+      const r = ref();
+      expect((await post({ slug: w.slug, ref: r, answers: health, ...extra })).status).toBe(200);
+      const [p] = await d.query<{ flags: string[]; answers: object; products: string[]; result: object }>(
+        `select flags, answers, products, result from prospects where workspace_id = $1 and ref = $2`,
+        [w.id, r],
+      );
+      return p;
+    };
+    // An old page that still sends everything, and anything that isn't a clear yes.
+    for (const extra of [{}, { shareHealth: false }, { shareHealth: "yes" }]) {
+      const p = await stored(extra);
+      expect(p.flags).toEqual(["Check with a pharmacist or doctor before ordering"]);
+      expect(p.answers).not.toHaveProperty("medications");
+      const { core, addons, ...rest } = p.result as { core: { reasons: string[] }[]; addons: { reasons: string[] }[] };
+      expect(JSON.stringify(rest)).not.toMatch(/ARV|diabet|shellfish/i);
+      expect([...core, ...addons].flatMap((c) => c.reasons)).toEqual([]);
+    }
+    const p = await stored({ shareHealth: true });
+    expect(p.flags).toContain("Takes ARVs");
+    expect(p.answers).toHaveProperty("medications");
+  });
+
+  it("files the plan the phone worked out when health answers stay on it", async () => {
+    const w = await distributor();
+    const r = ref();
+    const plan = { status: "review", core: ["probio3"], addons: [] };
+    expect((await post({ slug: w.slug, ref: r, answers, shareHealth: false, plan })).status).toBe(200);
+    const [p] = await d.query<{ products: string[]; flags: string[] }>(`select products, flags from prospects where workspace_id = $1 and ref = $2`, [w.id, r]);
+    expect(p).toMatchObject({ products: ["probio3"], flags: ["Check with a pharmacist or doctor before ordering"] });
+    expect((await post({ slug: w.slug, ref: ref(), answers, plan: { ...plan, core: ["ez-xlim"] } })).status).toBe(400);
+  });
+
   it("files the prospect with only the answers the check asked for", async () => {
     const w = await distributor();
     const r = ref();

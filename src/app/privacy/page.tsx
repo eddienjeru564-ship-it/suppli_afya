@@ -29,9 +29,11 @@ export default function PrivacyPage() {
           <section>
             <h2 className="font-display text-[1.5rem] text-ink">The assessment on a distributor&apos;s page</h2>
             <p className="mt-2">
-              Your answers are used to build your plan. They are shared with the distributor whose page you used only
-              when you choose to send them by tapping the WhatsApp button at the end. Sending also saves your answers and
-              plan, and the number you give (if any), in that distributor&apos;s Suppli Afya workspace so they can help you. The demo on this
+              Your answers are used on your phone to build your plan. Nothing is shared until you tap the WhatsApp button
+              at the end. Sending shares your name, age, sex, goals and plan, and the number you give (if any), with the
+              distributor whose page you used, and saves them in their Suppli Afya workspace so they can help you. Your
+              health answers, such as conditions, medicines and allergies, are shared only if you tick the box to share
+              them. The demo on this
               website runs entirely in your browser and doesn&apos;t save or send anything.
             </p>
           </section>
