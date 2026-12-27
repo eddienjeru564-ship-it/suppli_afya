@@ -27,6 +27,19 @@ Things only the founder can supply or decide. Ordered by how much they block.
    not a clinical interaction database. From the labels, ask specifically: ProstatRelax is the same
    herb (epimedium) as XPower Man Plus, which carries heart and blood pressure cautions; should it?
    Does the ginseng in XPower Man Coffee need a diabetes or blood thinner caution?
+   December 2026: the rules were tightened (sources are listed in `safety.ts`). Rules on blood sugar,
+   blood pressure and performance products still have no source. Ask the pharmacist to approve "the
+   safety table" in `engine.test.ts`, and whether reishi needs a liver warning for everyone.
+   Research found four outside blockers to settle first:
+   - **Health data.** Section 46 of the Data Protection Act lets only healthcare providers, or people
+     under a legal duty of confidentiality, handle health data; consent isn't listed as a way round it.
+     The WhatsApp message no longer carries health details, but `/api/leads` still files the full
+     answers in the portal. Ask a Kenyan data lawyer before a storefront goes live.
+   - **BF Suma's distributor agreement** bars unapproved promotional material (clause 14), its
+     trademarks without written consent (16) and claims outside its own literature (17).
+   - **WhatsApp's business policy** lists multi-level marketing as prohibited, and names chitosan (in
+     Ez-Xlim) as an unsafe supplement.
+   - **Pharmacy and Poisons Board** advertising rules may cover storefronts and WhatsApp messages.
 3. **A sleep and stress product.** With Relivin Tea out, nothing in the catalogue is a headline
    pick for "Sleep & stress": customers get habits and "your distributor can talk you through other
    options". Decide whether a BF Suma product genuinely fits, checked against its label.

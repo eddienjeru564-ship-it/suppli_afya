@@ -63,12 +63,15 @@ test("a customer can complete the check and get a safe, explained plan", async (
   await expect(page.getByText("Check with your doctor or pharmacist first")).toBeVisible();
   // Pork-derived GluzoJoint-F must be left out, with the reason shown.
   await expect(page.getByText("What we left out, and why")).toBeVisible();
-  await expect(page.getByText("One of its ingredients comes from pork, which you avoid.")).toBeVisible();
-  await expect(page.getByRole("heading", { name: "ArthroXtra Tablets" })).toBeVisible();
+  await expect(page.getByText("One of its ingredients comes from pork, which you avoid.", { exact: true })).toBeVisible();
+  // ArthroXtra's source isn't confirmed, so it's left out too.
+  await expect(page.getByText("We haven't confirmed whether one of its ingredients comes from pork, which you avoid.")).toBeVisible();
 
   await page.getByRole("button", { name: /See the message Kate gets/ }).click();
   await expect(page.getByText("Hi Kate, I've just done the assessment on your page.")).toBeVisible();
-  await expect(page.getByText(/Takes blood pressure medicine/)).toBeVisible();
+  // The message says it needs checking, never what the customer takes or avoids.
+  await expect(page.getByText(/check this with a pharmacist or doctor before I order/)).toBeVisible();
+  await expect(page.getByText(/Takes blood pressure medicine/)).toHaveCount(0);
 });
 
 test("pregnancy leads to a clinic-first result with no products", async ({ page }) => {

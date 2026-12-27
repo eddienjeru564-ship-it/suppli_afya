@@ -26,37 +26,57 @@ to store results.
    `constipation: 0.8`. Signals from a chosen goal remember that goal; signals from lifestyle
    answers (low vegetables, alcohol) have no goal and count for less.
 3. **Weight.** Goal rank sets weight: 1st = 1.0, 2nd = 0.82, 3rd = 0.68. Lifestyle = 0.4.
-4. **Score.** For each product: sum of `signal × product affinity × weight`. Premium products are
-   discounted unless the customer asked for a complete plan. Sachets that may contain sugar are
-   discounted for people watching sugar.
+   A few answers describe a diagnosis or a symptom to have checked (high blood pressure, diabetes or
+   borderline sugar, arthritis, fatty liver, prostate or performance trouble, piles). They never raise a
+   product. That goal goes to `doctorFirst`, and the condition counts for every other goal too. When the
+   customer didn't actually say they have it (borderline sugar), it goes in `treatAs`: the safety rules
+   use it, and nobody is ever told it as a fact.
+4. **Score.** For each product: sum of `signal × product affinity × weight`. Only signals above 0.5
+   count ("now and then" isn't a need). Premium products are discounted unless the customer asked for a
+   complete plan. Sachets that may contain sugar are discounted for people watching sugar.
 5. **Safety.** Every product goes through `checkProduct`. It's either excluded (with a reason
    shown to the customer under "What we left out, and why") or kept with cautions.
-6. **Pick.** One headline product per ranked goal. A product that already covers a goal isn't
-   duplicated. Products in the same `group` (e.g. two glucosamine formulas, two coffees) are
-   never recommended together.
-7. **Size.** `one` → 1 product; `focused` → up to 3; `complete` → up to 4. Strong leftovers
-   become "worth considering later" add-ons.
-8. **Plan status.** `ready`, `review` (show to a doctor or pharmacist first: medicines, kidney or
-   liver disease, cancer, ARVs) or `clinic-first` (pregnant, breastfeeding or trying: no product plan).
-9. **Extras.** Up to four habits, see-a-doctor notes, a plain summary, and a reference code (`SA-XXXX`).
+6. **Pick.** One headline product per ranked goal, and only if it matches something the customer said
+   with an affinity of 0.6 or more. Products in the same `group` are never recommended together, and
+   neither are two that share an effect we don't double up (`clashes` in `safety.ts`). Products marked
+   `assistedOnly` are never picked: the distributor can still sell them.
+7. **Size.** `one` → exactly 1 product, no add-ons; `focused` → up to 3; `complete` → up to 4. Strong
+   leftovers become "worth considering later" add-ons.
+8. **Plan status.** `ready`, `review` (show to a doctor or pharmacist first: any medicine, and most
+   conditions) or `clinic-first` (pregnant, breastfeeding or trying: no product plan).
+9. **Unmet goals.** `unmet` lists every goal with no product and the real reason: `doctor`,
+   `not-needed`, `safety`, `combination` or `no-match`. Nothing is forced to fill a gap.
+10. **Extras.** Up to four habits, see-a-doctor notes, a plain summary, and a reference code (`SA-XXXX`).
 
 ## Safety rules (summary)
+
+`engine.test.ts` holds the full table ("the safety table"), written out by hand: which products each health
+answer leaves out. It fails if a rule or trait changes. Get the pharmacist to agree, then update it.
 
 | Situation | Effect |
 |---|---|
 | Pregnant, breastfeeding, trying to conceive | No product plan. Clinic first. |
 | Shellfish allergy | Exclude glucosamine products and Ez-Xlim (chitosan) |
-| Avoids pork / vegetarian | Exclude GluzoJoint-F; caution on ArthroXtra until chondroitin source is confirmed |
+| Avoids pork / vegetarian | Exclude pork, ArthroXtra (source not confirmed) and every capsule until its shell is confirmed (`shellConfirmed`) |
 | Soy allergy | Exclude Detoxilive |
-| Caffeine doesn't agree | Exclude coffees and Relivin Tea (made with green tea) |
-| Blood thinners or bleeding disorder | Exclude MicrO2 Cycle and CereBrain; caution on reishi |
-| Diabetes medicine | Caution on anything that lowers blood sugar |
-| High blood pressure or heart disease | Exclude stimulant products; exclude performance products with heart disease |
-| Antidepressants / sleeping pills | Caution on ginkgo |
-| Autoimmune condition or cancer treatment | Caution on immune mushrooms |
-| Kidney/liver disease, cancer, ARVs, other prescription medicine | Whole plan marked for professional review |
+| Caffeine doesn't agree, or poor sleep | Exclude coffees and Relivin Tea |
+| Blood thinners, daily painkillers, bleeding disorder, operation coming up | Exclude everything with a `clotting` trait, including glucosamine and reishi |
+| Diabetes, borderline sugar, diabetes medicine | Exclude anything that lowers blood sugar |
+| High blood pressure or heart disease, or medicine for it | Exclude stimulant, performance and blood pressure products |
+| Antidepressants, sleeping pills, ARVs, epilepsy | Exclude ginkgo |
+| ARVs, thyroid condition or medicine, antibiotics, TB or malaria treatment, kidney disease | Exclude calcium products |
+| Autoimmune condition or cancer treatment | Exclude products that act on the immune system |
+| Liver disease or a high liver result | Exclude reishi |
+| Any medicine, and most conditions | Whole plan marked for professional review |
 
 Rules read product **traits**, not product ids. Fix a trait in the catalogue and the rules follow.
+When an ingredient isn't confirmed, the rules treat it as there.
+
+## The WhatsApp message
+
+`whatsappMessage` never names a condition, medicine, allergy or pregnancy; a test checks every option.
+It says only that something needs checking first. The Data Protection Act (section 46) limits who may
+handle health data, and a chat can be forwarded or backed up. See `docs/DECISIONS.md`.
 
 ## Adding or correcting a product
 
