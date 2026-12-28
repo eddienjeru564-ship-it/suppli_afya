@@ -7,6 +7,7 @@ import { Check } from "@/components/ui/icons";
 import { Reveal } from "@/components/ui/Reveal";
 import { MPesa, keepTogether } from "@/components/ui/KeepTogether";
 import { TeamWhatsApp } from "./TeamWhatsApp";
+import { WorthIt } from "./WorthIt";
 
 /** One small drawing per part of the work: the shop, the follow-up, the payment, the setup. */
 const ICON: Record<FeatureGroup["id"], ReactNode> = {
@@ -121,6 +122,10 @@ export function Pricing() {
             ))}
           </ul>
         </div>
+
+        <Reveal>
+          <WorthIt monthly={PLAN.monthly} />
+        </Reveal>
 
         <Setup />
       </div>
