@@ -384,7 +384,7 @@ export function ResultPlan({
 
       <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
         <Button variant="ghost" size="sm" onClick={sharePlan}>
-          {shared ? "Copied" : "Share or save my plan"}
+          {shared ? <span className="inline-flex items-center gap-1"><Check className="copied-pop h-3.5 w-3.5" /> Copied</span> : "Share or save my plan"}
         </Button>
         <Button variant="ghost" size="sm" onClick={onEdit}>
           Change my answers

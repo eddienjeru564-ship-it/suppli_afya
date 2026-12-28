@@ -338,7 +338,7 @@ function Done({
 
   return (
     <div className="pb-6">
-      <div className="grid h-12 w-12 place-items-center rounded-full bg-forest text-cream">
+      <div className="success-mark grid h-12 w-12 place-items-center rounded-full bg-forest text-cream">
         <Check className="h-5 w-5" />
       </div>
       <h1 className="mt-5 font-display text-[2.6rem] leading-[1.04] tracking-[-0.025em] text-ink sm:text-[3.2rem]">
@@ -362,7 +362,13 @@ function Done({
           <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <span className="break-all font-mono text-[0.85rem] text-forest">{done.displayUrl}</span>
             <button type="button" onClick={copy} className="-my-3 inline-block py-3 text-[0.85rem] font-semibold text-forest underline underline-offset-2">
-              {copied ? "Copied" : "Copy"}
+              {copied ? (
+                <span className="inline-flex items-center gap-1">
+                  <Check className="copied-pop h-3.5 w-3.5" /> Copied
+                </span>
+              ) : (
+                "Copy"
+              )}
             </button>
           </span>
           <span className="mt-1 block">Customers who use it send their plan to your WhatsApp on {prettyPhone(v.whatsapp)}.</span>

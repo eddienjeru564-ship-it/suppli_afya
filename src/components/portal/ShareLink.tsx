@@ -2,7 +2,13 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { WhatsAppIcon } from "@/components/ui/icons";
+import { Check, WhatsAppIcon } from "@/components/ui/icons";
+
+const Copied = () => (
+  <span className="inline-flex items-center gap-1">
+    <Check className="copied-pop h-3.5 w-3.5" /> Copied
+  </span>
+);
 
 /** Ways to share the health check link, ordered by how this distributor's customers reach them. */
 export function ShareLink({ url, displayUrl, channels, compact }: { url: string; displayUrl: string; channels: string[]; compact?: boolean }) {
@@ -55,7 +61,7 @@ export function ShareLink({ url, displayUrl, channels, compact }: { url: string;
       body: caption,
       action: (
         <button type="button" onClick={() => copy("social", caption)} className="rounded-full border border-ink/15 px-3 py-1.5 text-[0.8rem] font-semibold text-ink">
-          {copied === "social" ? "Copied" : "Copy caption"}
+          {copied === "social" ? <Copied /> : "Copy caption"}
         </button>
       ),
     },
@@ -68,7 +74,7 @@ export function ShareLink({ url, displayUrl, channels, compact }: { url: string;
       <div className="flex flex-wrap items-center gap-2 rounded-xl bg-cream px-3 py-2.5">
         <span className="min-w-0 flex-1 truncate font-mono text-[0.85rem] text-forest [contain:inline-size]">{displayUrl}</span>
         <button type="button" onClick={() => copy("link", url)} className="-my-3 inline-flex min-h-11 shrink-0 items-center text-[0.82rem] font-semibold text-forest underline underline-offset-2">
-          {copied === "link" ? "Copied" : "Copy link"}
+          {copied === "link" ? <Copied /> : "Copy link"}
         </button>
         <a href={url} target="_blank" rel="noopener noreferrer" className="-my-3 inline-flex min-h-11 shrink-0 items-center text-[0.82rem] font-semibold text-ink-soft">
           Preview

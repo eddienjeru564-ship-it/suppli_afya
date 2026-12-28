@@ -13,7 +13,7 @@ export function WhatsAppIcon({ className }: P) {
 export function Check({ className }: P) {
   return (
     <svg viewBox="0 0 16 16" aria-hidden className={clsx("h-4 w-4", className)}>
-      <path d="M3.5 8.5 6.5 11.5 12.5 4.5" stroke="currentColor" strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M3.5 8.5 6.5 11.5 12.5 4.5" pathLength={1} stroke="currentColor" strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }

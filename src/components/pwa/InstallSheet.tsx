@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Check } from "@/components/ui/icons";
 import { AddSquareIcon, AppIcon, DotsIcon, KebabIcon, ShareIcon } from "./icons";
 import type { PwaState } from "./store";
 
@@ -160,7 +161,7 @@ function OpenInBrowser({ ios }: { ios: boolean }) {
             }}
             className="mt-2 block rounded-full border border-forest/25 px-3 py-1.5 text-[0.85rem] font-semibold text-forest"
           >
-            {copied ? "Copied" : "Copy link"}
+            {copied ? <span className="inline-flex items-center gap-1"><Check className="copied-pop h-3.5 w-3.5" /> Copied</span> : "Copy link"}
           </button>
         </Step>
       </ol>
