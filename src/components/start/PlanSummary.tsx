@@ -26,7 +26,7 @@ export function PlanSummary({ renewing = false, founding = false }: { renewing?:
         aria-expanded={open}
       >
         <span className="min-w-0">
-          <span className="block text-[0.75rem] font-semibold text-cream/60">{renewing ? "Renewing" : offer ? "Today, founding price" : "Today"}</span>
+          <span className="block text-[0.75rem] font-semibold text-cream/60">{renewing ? "Renewing" : offer ? "Founding price, today" : "Today"}</span>
           <span className="block font-display text-[1.45rem] leading-tight">{kes(today)}</span>
           <span className="block text-[0.82rem] text-cream/65">{renewing ? "For one month" : `Then ${MONTHLY_PRICE} a month`}</span>
         </span>

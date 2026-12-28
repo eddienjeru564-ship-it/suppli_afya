@@ -301,7 +301,7 @@ export function ResultPlan({
       {result.habits.length > 0 && (
         <Appear i={result.core.length + 4} className="mt-8">
           <h3 className="text-[0.95rem] font-semibold text-ink">Small changes that will help</h3>
-          <p className="mt-1 text-[0.88rem] text-ink-soft">No products needed. These make everything else work better.</p>
+          <p className="mt-1 text-[0.88rem] text-ink-soft">No products needed, and they&apos;re worth starting whatever you decide to buy.</p>
           <ol className={clsx("mt-3 grid gap-2.5", !embedded && "sm:grid-cols-2")}>
             {result.habits.map((h, i) => (
               <li key={h.id} className="rounded-2xl bg-sand/55 p-4">

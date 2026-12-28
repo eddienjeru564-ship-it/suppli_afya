@@ -48,7 +48,7 @@ export default function GuidesPage() {
                   href={`/guides/${g.slug}`}
                   className="group flex h-full flex-col rounded-[1.6rem] bg-paper p-6 ring-1 ring-ink/[0.07] transition-[box-shadow,transform] duration-500 ease-[var(--ease-soft)] hover:-translate-y-1 hover:shadow-card"
                 >
-                  <span className="text-[0.8rem] font-semibold text-moss">{g.readMinutes} minute read</span>
+                  <span className="text-[0.8rem] font-semibold text-moss">{g.readMinutes}-minute read</span>
                   <h2 className="mt-3 font-display text-[1.55rem] leading-[1.15] text-ink">{g.title}</h2>
                   <p className="mt-3 flex-1 text-[0.95rem] leading-relaxed text-ink-soft">{g.summary}</p>
                   <span className="mt-6 inline-flex items-center gap-1.5 text-[0.92rem] font-semibold text-forest">

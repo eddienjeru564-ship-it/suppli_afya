@@ -117,7 +117,7 @@ export const ORDER_TOTAL = kes(SUGGESTED.reduce((s, p) => s + p.price, 0));
 const BOTH = SUGGESTED.map((p) => p.name).join(" and ");
 
 /** Kate's Today list writes this (src/server/portal.ts); it's shown here word for word. */
-export const REORDER_MESSAGE = `Habari Sarah! It's about time for your next ${BOTH}. How has it been going? I can set aside another one for you, just let me know. ${KATE.first}`;
+export const REORDER_MESSAGE = `Habari Sarah! It's about time for your next ${BOTH}. How has it been going? I can set more aside for you, just let me know. ${KATE.first}`;
 
 /** The dates the story happens on (October 2026). */
 export const WHEN = { bought: "7 Oct", today: "Monday 26 October" };

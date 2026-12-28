@@ -88,7 +88,7 @@ export default async function GuidePage(props: PageProps<"/guides/[slug]">) {
             <h1 className="mt-5 text-balance font-display text-[2.3rem] leading-[1.06] tracking-[-0.02em] text-ink sm:text-[3.2rem]">{g.title}</h1>
             <p className="mt-5 text-[1.12rem] leading-relaxed text-ink-soft">{keepTogether(g.summary)}</p>
             <p className="mt-5 text-[0.85rem] text-ink-mute">
-              {g.readMinutes} minute read · Updated <time dateTime={g.updated}>{DATE.format(new Date(g.updated))}</time>
+              {g.readMinutes}-minute read · Updated <time dateTime={g.updated}>{DATE.format(new Date(g.updated))}</time>
             </p>
           </Reveal>
 

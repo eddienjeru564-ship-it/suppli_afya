@@ -384,7 +384,7 @@ export async function today(ws: Workspace): Promise<Task[]> {
       kind: "reorder",
       title: o.customer_name,
       why: `Bought ${productNames(o.items)} on ${dayMonth(o.created_at)}. ${overdue ? "Probably finished by now." : "Probably running out this week."}${textNote("reorder", o.id, o.customer_name)}`,
-      message: `Habari ${greetingName(o.customer_name)}! It's about time for your next ${productNames(o.items)}. How has it been going? I can set aside another one for you, just let me know.${me ? ` ${me}` : ""}`,
+      message: `Habari ${greetingName(o.customer_name)}! It's about time for your next ${productNames(o.items)}. How has it been going? I can set ${o.items.length > 1 ? "more" : "another one"} aside for you, just let me know.${me ? ` ${me}` : ""}`,
       phone: o.customer_phone,
       href: `/portal/customers/${o.customer_id}`,
       customerId: o.customer_id,
