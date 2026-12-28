@@ -15,7 +15,7 @@ export function LoginForm({ next }: { next: string }) {
       <Field label="Email" name="email" type="email" autoComplete="email" inputMode="email" defaultValue={state.fields?.email} required />
       <div>
         <PasswordField label="Password" name="password" autoComplete="current-password" required />
-        <Link href="/login/forgot" className="mt-2 inline-block text-[0.85rem] font-semibold text-forest underline underline-offset-2">
+        <Link href="/login/forgot" className="mt-1 inline-flex min-h-11 items-center text-[0.85rem] font-semibold text-forest underline underline-offset-2">
           Forgot your password?
         </Link>
       </div>

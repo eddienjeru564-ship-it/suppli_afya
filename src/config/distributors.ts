@@ -26,7 +26,7 @@ export const DISTRIBUTORS: Distributor[] = [
     area: "",
     whatsapp: null,
     demo: true,
-    tagline: "Wellness Consultant",
+    tagline: "BF Suma distributor",
   },
 ];
 
