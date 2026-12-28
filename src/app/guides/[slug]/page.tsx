@@ -82,7 +82,7 @@ export default async function GuidePage(props: PageProps<"/guides/[slug]">) {
       <main className="pb-20 pt-28 sm:pb-28 sm:pt-36">
         <article className="container-x">
           <Reveal className="mx-auto max-w-[42rem]">
-            <Link href="/guides" className="inline-flex items-center gap-1 text-[0.88rem] font-semibold text-ink-soft hover:text-ink">
+            <Link href="/guides" className="-my-3 inline-flex min-h-11 items-center gap-1 text-[0.88rem] font-semibold text-ink-soft hover:text-ink">
               <ChevronLeft className="h-3.5 w-3.5" /> Guides
             </Link>
             <h1 className="mt-5 text-balance font-display text-[2.3rem] leading-[1.06] tracking-[-0.02em] text-ink sm:text-[3.2rem]">{g.title}</h1>
