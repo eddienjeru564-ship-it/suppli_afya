@@ -5,6 +5,7 @@ import { splashStartupImages } from "@/config/pwa";
 import { site } from "@/config/site";
 import { KEYWORDS } from "@/config/seo";
 import { PwaProvider } from "@/components/pwa/PwaProvider";
+import { BOOT_SCRIPT, BOOT_STYLE } from "./boot";
 import "./globals.css";
 
 const hanken = Hanken_Grotesk({
@@ -63,8 +64,25 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   preload("/fonts/newsreader-normal-v1.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
   return (
-    <html lang="en-KE" className={`${hanken.variable} antialiased`}>
+    <html lang="en-KE" className={`${hanken.variable} antialiased`} suppressHydrationWarning>
+      <head>
+        {/* Inline, so the loading bar and the retry work before anything else has downloaded. */}
+        <style dangerouslySetInnerHTML={{ __html: BOOT_STYLE }} />
+        <script dangerouslySetInnerHTML={{ __html: BOOT_SCRIPT }} />
+        <noscript>
+          <style>{"#boot{display:none}"}</style>
+        </noscript>
+      </head>
       <body className="grain min-h-dvh">
+        <div id="boot" aria-hidden="true">
+          <span />
+        </div>
+        <p id="boot-slow" role="status">
+          Still loading on a slow connection.{" "}
+          <a href="#" id="boot-retry">
+            Try again
+          </a>
+        </p>
         <PwaProvider>{children}</PwaProvider>
       </body>
     </html>

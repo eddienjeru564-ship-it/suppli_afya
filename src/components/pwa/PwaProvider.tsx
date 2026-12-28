@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState, type ReactNode } from "react";
+import { markReady } from "@/app/boot";
 import { applyUpdate, patchPwa, registerServiceWorker, usePwa } from "./store";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -10,6 +11,9 @@ const ease = [0.22, 1, 0.36, 1] as const;
 export function PwaProvider({ children }: { children: ReactNode }) {
   const { updateReady, justInstalled } = usePwa();
   const [updating, setUpdating] = useState(false);
+
+  // The page can be used from here: the loading bar goes (see app/boot.ts).
+  useEffect(markReady, []);
 
   useEffect(() => {
     // In development the worker would cache over hot reloads; it only runs on real builds.
