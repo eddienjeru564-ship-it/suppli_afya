@@ -147,7 +147,7 @@ export default async function CustomerPage(props: PageProps<"/portal/customers/[
                 <span>
                   <span className="text-[0.75rem] font-semibold text-ink-mute">{KIND_LABEL[i.kind] ?? i.kind}</span>
                   <span className={i.kind === "sms" ? "mt-1 block whitespace-pre-line rounded-xl bg-cream px-3 py-2 text-[0.85rem] leading-snug text-ink-soft" : "block leading-snug text-ink"}>
-                    {i.body}
+                    {i.kind === "order" ? i.body.replace(/^Order: /, "") : i.body}
                   </span>
                 </span>
               </li>
@@ -161,9 +161,9 @@ export default async function CustomerPage(props: PageProps<"/portal/customers/[
 
 function Mini({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-2xl border border-ink/[0.08] bg-paper p-3.5">
-      <div className="text-[0.75rem] font-semibold text-ink-mute">{label}</div>
-      <div className="mt-0.5 font-display text-[1.25rem] leading-tight text-ink">{value}</div>
+    <div className="flex flex-col justify-between gap-1 rounded-2xl border border-ink/[0.08] bg-paper p-3.5">
+      <div className="text-[0.75rem] font-semibold leading-snug text-ink-mute">{label}</div>
+      <div className="font-display text-[1.25rem] leading-tight text-ink">{value}</div>
     </div>
   );
 }

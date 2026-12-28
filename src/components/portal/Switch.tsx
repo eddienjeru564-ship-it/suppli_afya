@@ -27,7 +27,7 @@ export function Switch({
         on ? "bg-forest" : "bg-ink/20",
       )}
     >
-      <span className={clsx("absolute left-1 top-1 h-6 w-6 rounded-full bg-white shadow transition-transform duration-200", on && "translate-x-6")} />
+      <span className={clsx("absolute left-1 top-1 h-6 w-6 rounded-full bg-white shadow transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]", on && "translate-x-6")} />
     </button>
   );
 }

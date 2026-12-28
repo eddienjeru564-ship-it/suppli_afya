@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getAccount, nextStepFor, subscriptionState } from "@/server/auth";
@@ -6,6 +6,9 @@ import { db } from "@/server/db";
 import { daysUntil } from "@/server/portal";
 import { PortalShell } from "@/components/portal/PortalShell";
 import { longDate } from "@/components/portal/ui";
+
+// The portal header is white: the status bar above it matches, so the top of the app is one surface.
+export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export const metadata: Metadata = { title: { default: "Portal", template: "%s · Suppli Afya" }, robots: { index: false } };
 

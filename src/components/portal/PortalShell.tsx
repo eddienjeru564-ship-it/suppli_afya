@@ -102,15 +102,23 @@ export function PortalShell({
         {/* phone header */}
         <header className="sticky top-0 z-30 border-b border-ink/[0.08] bg-paper/90 pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] pt-[env(safe-area-inset-top)] backdrop-blur lg:hidden">
           <div className="flex h-14 items-center justify-between">
-            <Link href="/portal" aria-label="Today">
+            <Link href="/portal" aria-label="Today" className="flex min-h-11 items-center">
               <Logo className="h-7" />
             </Link>
             <Link
               href="/portal/settings"
               aria-label="Settings and your account"
-              className={clsx("grid h-11 w-11 place-items-center rounded-full transition-opacity hover:opacity-85", active("/portal/settings") && "ring-2 ring-forest ring-offset-2 ring-offset-cream")}
+              aria-current={active("/portal/settings") ? "page" : undefined}
+              className="group grid h-11 w-11 place-items-center rounded-full"
             >
-              <Avatar name={ownerName || businessName || "Suppli Afya"} size="sm" />
+              <span
+                className={clsx(
+                  "grid h-9 w-9 place-items-center rounded-full transition-[background-color,color,transform] duration-200 group-active:scale-95",
+                  active("/portal/settings") ? "bg-forest text-cream" : "bg-forest/[0.07] text-forest group-hover:bg-forest/[0.12]",
+                )}
+              >
+                <IconProfile className="h-[19px] w-[19px]" />
+              </span>
             </Link>
           </div>
         </header>
@@ -179,6 +187,15 @@ function IconOrders({ className }: I) {
     <svg viewBox="0 0 20 20" className={className} fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
       <path d="M4 6h12l-1 10.5a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 5 16.5L4 6Z" strokeLinejoin="round" />
       <path d="M7.5 6V5a2.5 2.5 0 0 1 5 0v1" />
+    </svg>
+  );
+}
+/** The account button: a head and shoulders, drawn to match the tab bar icons. */
+function IconProfile({ className }: I) {
+  return (
+    <svg viewBox="0 0 20 20" className={className} fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
+      <circle cx="10" cy="7" r="3.25" />
+      <path d="M4 17c.9-3.1 3.2-5 6-5s5.1 1.9 6 5" strokeLinecap="round" />
     </svg>
   );
 }

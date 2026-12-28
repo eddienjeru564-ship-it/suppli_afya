@@ -23,7 +23,7 @@ export async function GET(_req: Request, ctx: RouteContext<"/splash/[size]">) {
   const icon = Math.round(w * 0.3);
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: "#f4eee3" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: "#f5f5f2" }}>
         {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
         <img src={MARK_SRC} height={icon} width={Math.round((icon * MARK.width) / MARK.height)} />
       </div>

@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { site } from "@/config/site";
@@ -32,13 +33,21 @@ export default async function CardSheet() {
         {Array.from({ length: 10 }).map((_, i) => (
           <div key={i} className="grid h-[52mm] grid-cols-[1fr_auto] gap-3 rounded-[3mm] border border-ink/20 p-[5mm] [break-inside:avoid]">
             <div className="flex min-w-0 flex-col">
-              <div className="flex items-center gap-1.5">
-                <LogoMark className="h-5 w-auto" />
-                <span className="truncate font-display text-[15pt] leading-tight text-ink">{w.owner_name}</span>
+              {/* Long names get a size down and two lines: a printed card can't be cut off mid-name. */}
+              <div className="flex items-start gap-1.5">
+                <LogoMark className="mt-[0.15em] h-5 w-auto" />
+                <span
+                  className={clsx(
+                    "line-clamp-2 font-display leading-tight text-ink [text-wrap:balance]",
+                    (w.owner_name ?? "").length > 20 ? "text-[12.5pt]" : "text-[15pt]",
+                  )}
+                >
+                  {w.owner_name}
+                </span>
               </div>
               <div className="truncate text-[7.5pt] text-ink-mute">{tagline}</div>
               <div className="mt-auto font-display text-[10.5pt] leading-snug text-ink">Not sure where to start? Take my short assessment.</div>
-              <div className="mt-1 truncate font-mono text-[7pt] text-forest">
+              <div className="mt-1 font-mono text-[7pt] leading-tight text-forest [overflow-wrap:anywhere]">
                 {site.displayDomain}/d/{w.slug}
               </div>
             </div>

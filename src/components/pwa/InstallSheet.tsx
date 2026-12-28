@@ -126,7 +126,7 @@ export function InstallSteps({ pwa }: { pwa: PwaState }) {
       <Step n={2} icon={<AddSquareIcon className="h-5 w-5" />}>
         Tap <b>Install app</b> or <b>Add to Home screen</b>.
       </Step>
-      <Step n={3} icon={<span className="text-[0.8rem] font-bold">OK</span>}>
+      <Step n={3} icon={<Check className="h-5 w-5" />}>
         Confirm. Suppli Afya appears with your other apps.
       </Step>
     </ol>

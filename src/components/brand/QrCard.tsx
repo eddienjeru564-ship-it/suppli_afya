@@ -23,6 +23,8 @@ export function QrCard({
   size?: "md" | "sm";
 }) {
   const sm = size === "sm";
+  // A long name gets a size down and two lines, rather than being cut off on a printed card.
+  const long = name.length > 20;
   return (
     <div className={clsx("relative mx-auto aspect-[1.6/1]", sm ? "w-[86%] max-w-[19rem]" : "w-[86%] max-w-[30rem] sm:w-full", className)}>
       <div
@@ -41,12 +43,15 @@ export function QrCard({
       <div className={clsx("absolute inset-0 -rotate-[3deg] border border-ink/10 bg-paper shadow-float", sm ? "rounded-[1rem]" : "rounded-[1.4rem]")}>
         <div className={clsx("grid h-full grid-cols-[1fr_auto]", sm ? "gap-3 p-3.5" : "gap-4 p-5 sm:gap-6 sm:p-7")}>
           <div className="flex min-w-0 flex-col">
-            <div className={clsx("truncate font-display leading-tight text-ink", sm ? "text-[1.1rem]" : "text-[1.3rem] sm:text-[1.5rem]")}>{name}</div>
+            <div className={clsx("line-clamp-2 font-display leading-tight text-ink [text-wrap:balance]", sm ? (long ? "text-[0.95rem]" : "text-[1.1rem]") : long ? "text-[1.1rem] sm:text-[1.3rem]" : "text-[1.3rem] sm:text-[1.5rem]")}>{name}</div>
             <div className={clsx("truncate text-ink-mute", sm ? "text-[0.66rem]" : "text-[0.72rem] sm:text-[0.8rem]")}>{tagline}</div>
             <div className={clsx("mt-auto font-display leading-snug text-ink", sm ? "text-[0.85rem]" : "text-[1rem] sm:text-[1.2rem]")}>
               Not sure where to start? Take my short assessment.
             </div>
-            <div className={clsx("mt-1.5 truncate font-mono text-forest", sm ? "text-[0.58rem]" : "text-[0.66rem] sm:text-[0.75rem]")}>{displayUrl}</div>
+            <div className={clsx("mt-1.5 font-mono leading-tight text-forest [overflow-wrap:anywhere]", sm ? "text-[0.58rem]" : "text-[0.66rem] sm:text-[0.75rem]")}>
+              {/* Prefer to break after "/d/", so the name part of the link stays whole. */}
+              {displayUrl.split("/d/").map((part, i) => (i === 0 ? part : <span key={i}>/d/<wbr />{part}</span>))}
+            </div>
           </div>
           <div className="flex flex-col items-center justify-center">
             <div

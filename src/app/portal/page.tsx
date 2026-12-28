@@ -74,7 +74,7 @@ export default async function Dashboard() {
               {s.done ? <Check className="h-4 w-4" /> : i + 1}
             </span>
             <div className="min-w-0 flex-1">
-              <div className={s.done ? "font-semibold text-ink-mute line-through" : "font-semibold text-ink"}>
+              <div className={s.done ? "font-medium text-ink-mute" : "font-semibold text-ink"}>
                 {s.href && !s.done ? (
                   <Link href={s.href} className="-my-3 inline-block py-3 underline decoration-ink/20 underline-offset-4 hover:decoration-forest">
                     {s.title}
@@ -206,13 +206,13 @@ function Glance({ label, value, kes, href, alert }: { label: string; value?: str
   return (
     <Link
       href={href}
-      className="group min-w-0 rounded-2xl border border-ink/[0.08] bg-paper px-3 py-3 shadow-[0_1px_2px_rgb(22_36_28/0.04)] transition-colors hover:border-ink/20 sm:px-4 lg:py-3.5"
+      className="group flex min-w-0 flex-col justify-between gap-1 rounded-2xl border border-ink/[0.08] bg-paper px-3 py-3 shadow-[0_1px_2px_rgb(22_36_28/0.04)] transition-colors hover:border-ink/20 sm:px-4 lg:py-3.5"
     >
-      <div className="flex items-center gap-1.5 truncate text-[0.74rem] font-medium text-ink-mute sm:text-[0.8rem]">
-        {alert && <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#c2542d]" />}
+      <div className="flex items-start gap-1.5 text-[0.74rem] font-medium leading-snug text-ink-mute sm:text-[0.8rem]">
+        {alert && <span aria-hidden className="mt-[0.45em] h-1.5 w-1.5 shrink-0 rounded-full bg-[#c2542d]" />}
         {label}
       </div>
-      <div className="mt-1 truncate text-[1.15rem] font-semibold leading-tight tracking-[-0.01em] text-ink tabular-nums sm:text-[1.35rem]">
+      <div className="truncate text-[1.15rem] font-semibold leading-tight tracking-[-0.01em] text-ink tabular-nums sm:text-[1.35rem]">
         {kes !== undefined ? (
           <>
             <span className="mr-1 text-[0.7rem] font-medium text-ink-mute sm:text-[0.75rem]">KES</span>

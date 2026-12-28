@@ -233,6 +233,13 @@
   .grain:has([data-app])::after {
     display: none;
   }
+
+  /* What shows when the app bounces past its top or bottom (iPhone) is the app's own background,
+     not the marketing site's warmer cream. */
+  html:has([data-app]),
+  body:has([data-app]) {
+    background: #f5f5f2;
+  }
 }
 
 @layer base {

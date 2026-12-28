@@ -34,7 +34,7 @@ export default async function OrderPage(props: PageProps<"/portal/orders/[id]">)
           )}
         </div>
         <p className="mt-1 text-[0.95rem] text-ink-soft">
-          <Link href={`/portal/customers/${o.customer_id}`} className="font-semibold text-forest underline underline-offset-2">
+          <Link href={`/portal/customers/${o.customer_id}`} className="-my-2 py-2 font-semibold text-forest underline underline-offset-2">
             {o.customer_name}
           </Link>
           {o.customer_phone && <> · {prettyPhone(o.customer_phone)}</>} · {longDate(o.created_at)}

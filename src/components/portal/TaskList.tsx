@@ -123,7 +123,7 @@ export function TaskList({ tasks }: { tasks: Task[] }) {
                   type="button"
                   onClick={() => setOpen(isOpen ? null : t.key)}
                   aria-expanded={isOpen}
-                  className="flex w-full items-center gap-3 p-4 text-left sm:px-5"
+                  className="flex w-full items-start gap-3 p-4 text-left sm:px-5"
                 >
                   <Avatar name={t.title.split(" ordered")[0]} />
                   <span className="min-w-0 flex-1">
@@ -139,7 +139,7 @@ export function TaskList({ tasks }: { tasks: Task[] }) {
                     viewBox="0 0 16 16"
                     aria-hidden
                     className={clsx(
-                      "h-4 w-4 shrink-0 text-ink-mute transition-transform",
+                      "mt-3 h-4 w-4 shrink-0 text-ink-mute transition-transform duration-300",
                       isOpen && "rotate-180",
                     )}
                   >
