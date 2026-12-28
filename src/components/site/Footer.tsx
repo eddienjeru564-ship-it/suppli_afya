@@ -10,7 +10,7 @@ export function Footer() {
             <Logo tone="cream" />
             <p className="mt-4 text-[0.95rem] leading-relaxed">Made in Kenya, for people who sell BF Suma products.</p>
           </div>
-          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-12 gap-y-3 text-[0.95rem]">
+          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-12 text-[0.95rem] [&>a]:flex [&>a]:min-h-11 [&>a]:items-center">
             <Link href="/#try" className="hover:text-cream">How it works</Link>
             <a href="https://kate.suppliafya.co.ke" target="_blank" rel="noopener" className="hover:text-cream">An example page</a>
             <Link href="/#after" className="hover:text-cream">Follow-up list</Link>
