@@ -405,4 +405,12 @@ create table card_designs (
 alter table card_designs enable row level security;
 `,
   },
+  {
+    version: 12,
+    sql: `
+-- When the distributor closed the one-time welcome that explains the app's tabs.
+-- Null means it shows on Today; "Show me around again" in Settings sets it back to null.
+alter table workspaces add column welcomed_at timestamptz;
+`,
+  },
 ];

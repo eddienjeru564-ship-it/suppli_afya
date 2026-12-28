@@ -92,6 +92,23 @@ export async function dismissCommunity() {
   revalidatePath("/portal");
 }
 
+/** Closes the one-time welcome on Today. */
+export async function finishWelcome() {
+  const a = await requireAccount();
+  const d = await db();
+  await d.query(`update workspaces set welcomed_at = now() where id = $1 and welcomed_at is null`, [a.workspace.id]);
+  revalidatePath("/portal");
+}
+
+/** "Show me around again" in Settings: the welcome opens on Today once more. */
+export async function showWelcomeAgain() {
+  const a = await requireAccount();
+  const d = await db();
+  await d.query(`update workspaces set welcomed_at = null where id = $1`, [a.workspace.id]);
+  revalidatePath("/portal");
+  redirect("/portal");
+}
+
 // ------------------------------------------------------------------ Prospects
 
 export async function setProspectStatus(id: string, status: "new" | "contacted" | "closed") {

@@ -6,6 +6,7 @@ import { requirePortalAccount } from "@/server/auth";
 import { db } from "@/server/db";
 import { monthStats, today } from "@/server/portal";
 import { CommunityInvite } from "@/components/portal/Community";
+import { WelcomeSheet } from "@/components/portal/WelcomeSheet";
 import { ShareLink } from "@/components/portal/ShareLink";
 import { TaskList } from "@/components/portal/TaskList";
 import { AppBadge } from "@/components/pwa/AppBadge";
@@ -211,6 +212,9 @@ export default async function Dashboard() {
       )}
 
       {communityUrl && !w.community_dismissed_at && <CommunityInvite url={communityUrl} />}
+
+      {/* Once, the first time they open the app: what each tab is for. */}
+      {!w.welcomed_at && <WelcomeSheet />}
     </div>
   );
 }

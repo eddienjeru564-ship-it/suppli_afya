@@ -163,7 +163,7 @@ export function PortalShell({
 }
 
 type I = { className?: string };
-function IconToday({ className }: I) {
+export function IconToday({ className }: I) {
   return (
     <svg viewBox="0 0 20 20" className={className} fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
       <rect x="3" y="4" width="14" height="13" rx="3" />
@@ -171,7 +171,7 @@ function IconToday({ className }: I) {
     </svg>
   );
 }
-function IconProspects({ className }: I) {
+export function IconProspects({ className }: I) {
   return (
     <svg viewBox="0 0 20 20" className={className} fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
       <path
@@ -182,7 +182,7 @@ function IconProspects({ className }: I) {
     </svg>
   );
 }
-function IconOrders({ className }: I) {
+export function IconOrders({ className }: I) {
   return (
     <svg viewBox="0 0 20 20" className={className} fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
       <path d="M4 6h12l-1 10.5a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 5 16.5L4 6Z" strokeLinejoin="round" />
@@ -191,7 +191,7 @@ function IconOrders({ className }: I) {
   );
 }
 /** The account button: a head and shoulders, drawn to match the tab bar icons. */
-function IconProfile({ className }: I) {
+export function IconProfile({ className }: I) {
   return (
     <svg viewBox="0 0 20 20" className={className} fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
       <circle cx="10" cy="7" r="3.25" />
@@ -199,7 +199,7 @@ function IconProfile({ className }: I) {
     </svg>
   );
 }
-function IconCustomers({ className }: I) {
+export function IconCustomers({ className }: I) {
   return (
     <svg viewBox="0 0 20 20" className={className} fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
       <circle cx="8" cy="7" r="3" />

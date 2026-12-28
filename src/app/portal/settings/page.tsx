@@ -19,6 +19,7 @@ import { textsThisMonth } from "@/server/sms";
 import { paymentSms, reorderSms } from "@/server/sms/templates";
 import { ProfileForm } from "./ProfileForm";
 import { SmsSettings } from "./SmsSettings";
+import { showWelcomeAgain } from "../actions";
 
 export const metadata = { title: "Settings" };
 
@@ -105,6 +106,17 @@ export default async function SettingsPage() {
       <section id="app" className="scroll-mt-20">
         <h2 className="mb-3 font-display text-[1.15rem] text-ink">Suppli Afya on your phone</h2>
         <AppSettings phoneQrSvg={phoneSvg} pushEnabled={pushConfigured()} />
+        <Card className="mt-3 flex flex-wrap items-center justify-between gap-3 p-5 sm:p-6">
+          <div className="min-w-0">
+            <div className="font-semibold text-ink">Getting around the app</div>
+            <p className="mt-0.5 text-[0.9rem] leading-snug text-ink-soft">See what each tab is for, like the first time you opened it.</p>
+          </div>
+          <form action={showWelcomeAgain}>
+            <button type="submit" className={buttonClass("secondary", "md")}>
+              Show me around again
+            </button>
+          </form>
+        </Card>
       </section>
 
       {communityUrl && (
