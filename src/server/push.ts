@@ -1,3 +1,4 @@
+import { after } from "next/server";
 import webpush from "web-push";
 import type { Workspace } from "./auth";
 import { db } from "./db";
@@ -83,6 +84,60 @@ export async function sendTo(sub: { id: string; endpoint: string; p256dh: string
     if (status === 404 || status === 410) await d.query(`delete from push_subscriptions where id = $1`, [sub.id]);
     return false;
   }
+}
+
+/**
+ * Straight away, to every phone the distributor turned notifications on for: a new enquiry or
+ * an order from their page. Says only a first name and what came in, since it can show on a
+ * locked screen. Never throws: the customer's request has already been saved.
+ */
+export async function notifyWorkspace(workspaceId: string, payload: { title: string; body: string; url: string; tag: string }) {
+  if (!pushConfigured()) return 0;
+  try {
+    const d = await db();
+    const subs = await d.query<{ id: string; endpoint: string; p256dh: string; auth: string }>(
+      `select id, endpoint, p256dh, auth from push_subscriptions where workspace_id = $1`,
+      [workspaceId],
+    );
+    let sent = 0;
+    for (const s of subs) if (await sendTo(s, payload)) sent++;
+    return sent;
+  } catch (e) {
+    console.error(`Notification for workspace ${workspaceId} failed`, e);
+    return 0;
+  }
+}
+
+/** Sends once the response has gone, so the customer never waits on the distributor's phone. */
+export function notifyLater(workspaceId: string, payload: { title: string; body: string; url: string; tag: string }) {
+  if (!pushConfigured()) return;
+  try {
+    after(() => notifyWorkspace(workspaceId, payload));
+  } catch {
+    void notifyWorkspace(workspaceId, payload);
+  }
+}
+
+/** The notification for a new enquiry. */
+export function enquiryNotification(p: { id: string; name: string }) {
+  const first = greetingName(p.name) || "Someone";
+  return {
+    title: `New enquiry from ${first}`,
+    body: "They did the assessment on your page. Their plan and a ready message are waiting.",
+    url: `/portal/prospects/${p.id}`,
+    tag: `prospect:${p.id}`,
+  };
+}
+
+/** The notification for an order placed on the distributor's page. */
+export function pageOrderNotification(o: { id: string; name: string; total: number }) {
+  const first = greetingName(o.name) || "A customer";
+  return {
+    title: `New order from ${first}`,
+    body: `${o.total > 0 ? `KES ${o.total.toLocaleString("en-KE")}, ordered` : "Ordered"} on your page. Confirm it in the app.`,
+    url: `/portal/orders/${o.id}`,
+    tag: `order:${o.id}`,
+  };
 }
 
 /** Runs once each morning. Safe to call twice: a device gets at most one reminder in 20 hours. */

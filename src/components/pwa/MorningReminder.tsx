@@ -101,14 +101,14 @@ export function MorningReminder() {
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
           <h3 id="reminder-label" className="font-semibold text-ink">
-            Morning reminder
+            Notifications
           </h3>
           <p className="mt-1 text-[0.92rem] leading-relaxed text-ink-soft">
             {status === "needs-install"
               ? "On an iPhone, reminders work once Suppli Afya is on your home screen. Add it, open it from there, and turn this on."
               : status === "denied"
                 ? "Notifications are blocked for Suppli Afya. Allow them in your phone's settings for this app, then come back."
-                : "A notification at 8 each morning when people need you, saying who first. Nothing on quiet days."}
+                : "At 8 each morning when people need you, saying who first, and straight away when someone sends an enquiry or orders from your page."}
           </p>
         </div>
         {(status === "on" || status === "off") && (
@@ -172,9 +172,9 @@ export function ReminderCard() {
   };
   return (
     <section aria-label="Morning reminder" className="rounded-2xl border border-ink/[0.08] bg-paper p-4">
-      <h2 className="font-semibold text-ink">Want a nudge at 8 each morning?</h2>
+      <h2 className="font-semibold text-ink">Want to know when people need you?</h2>
       <p className="mt-0.5 text-[0.88rem] leading-snug text-ink-soft">
-        We&apos;ll tell you who needs you that day. Nothing on quiet days.
+        Each morning, who needs you that day. And straight away when a new enquiry or order comes in.
       </p>
       {error && <p className="mt-2 text-[0.85rem] text-clay">{error}</p>}
       <div className="mt-3 flex gap-2">

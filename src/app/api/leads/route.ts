@@ -1,6 +1,7 @@
 import { pruneAnswers, recommend, type Answers } from "@/engine";
 import { distributorBrief, profileFlags } from "@/engine";
 import { db, json } from "@/server/db";
+import { enquiryNotification, notifyLater } from "@/server/push";
 import { distributorBySlug } from "@/server/distributors";
 import { normaliseKenyanPhone } from "@/server/payments/mpesa";
 import { clientIp, isLimited, recordAttempt } from "@/server/throttle";
@@ -47,11 +48,11 @@ export async function POST(req: Request) {
     [dist.workspaceId],
   );
   if (recent >= HOURLY_LIMIT) return Response.json({ ok: false }, { status: 429 });
-  const rows = await d.query<{ id: string }>(
+  const rows = await d.query<{ id: string; inserted: boolean }>(
     `insert into prospects (workspace_id, ref, name, phone, age, sex, goals, products, flags, preference, result, answers)
      values ($1, $2, $3, $4, $5, $6, $7::jsonb, $8::jsonb, $9::jsonb, $10, $11::jsonb, $12::jsonb)
      on conflict (workspace_id, ref) do update set phone = coalesce(excluded.phone, prospects.phone)
-     returning id`,
+     returning id, (xmax = 0) as inserted`,
     [
       dist.workspaceId,
       ref,
@@ -71,5 +72,7 @@ export async function POST(req: Request) {
     `insert into interactions (workspace_id, prospect_id, kind, body) values ($1, $2, 'health_check', $3)`,
     [dist.workspaceId, rows[0].id, `Did the assessment on your page (${ref}) and sent it on WhatsApp.`],
   );
+  // A new enquiry only, not the same one sent twice. After the response, so the customer never waits on it.
+  if (rows[0].inserted) notifyLater(dist.workspaceId, enquiryNotification({ id: rows[0].id, name: p.name }));
   return Response.json({ ok: true, stored: true });
 }

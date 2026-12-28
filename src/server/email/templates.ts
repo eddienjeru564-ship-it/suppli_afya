@@ -215,6 +215,21 @@ export function subscriptionEndedEmail(p: { name: string | null; plan: string; e
   );
 }
 
+/** Monday morning, to the team: how the business stands and who needs a person this week. */
+export function weeklyDigestEmail(p: {
+  rows: [string, string][];
+  needs: string[];
+  quiet: string[];
+  dashboardUrl: string;
+}): Rendered {
+  const blocks: Block[] = [{ rows: p.rows }];
+  if (p.needs.length) blocks.push({ p: "Needs a person this week:" }, { list: p.needs });
+  else blocks.push({ p: "Nothing is waiting on the team this week." });
+  if (p.quiet.length) blocks.push({ p: "Paying, but nothing recorded in the app for two weeks. Worth a call:" }, { list: p.quiet });
+  blocks.push({ button: { label: "Open the dashboard", url: p.dashboardUrl } });
+  return render("Suppli Afya this week", "This week at Suppli Afya", blocks, `${p.needs.length} things need a person this week.`);
+}
+
 export function adminLinkEmail(p: { signInUrl: string }): Rendered {
   return render(
     "Your Suppli Afya dashboard sign-in link",

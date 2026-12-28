@@ -18,6 +18,18 @@ export default async function OrderPage(props: PageProps<"/portal/orders/[id]">)
   const first = greetingName(o.customer_name);
   // A page order is confirmed before anyone chases the payment.
   const toConfirm = o.source === "storefront" && o.status === "unpaid" && !(await pageOrderConfirmed(a.workspace.id, o.id));
+  const seller = (a.workspace.business_name || a.workspace.owner_name || "").trim();
+  const paidLine =
+    o.paid_at &&
+    `Paid${o.payment_method === "mpesa" ? " by M-Pesa" : o.payment_method === "cash" ? " in cash" : ""}${o.payment_ref ? ` (${o.payment_ref})` : ""} on ${longDate(o.paid_at)}.`;
+  const receipt = [
+    `Hi ${first}, thank you for your order. Here's your receipt:`,
+    "",
+    ...o.items.map((i) => `${i.qty} × ${i.name}: ${kesAmount(i.qty * i.unitPrice)}`),
+    `Total: ${kesAmount(o.total)}`,
+    ...(paidLine ? [paidLine] : []),
+    ...(seller ? ["", seller] : []),
+  ].join("\n");
   const reminder = `Hi ${first}, just a quick reminder about your order of ${kesAmount(o.total)} from ${longDate(o.created_at)}. Send it whenever you're ready and I'll sort out the delivery. Asante!`;
 
   return (
@@ -112,7 +124,7 @@ export default async function OrderPage(props: PageProps<"/portal/orders/[id]">)
         </Card>
       )}
       <Card className="p-5">
-        <OrderActions id={o.id} status={o.status} phone={o.customer_phone} reminder={reminder} remind={!toConfirm} />
+        <OrderActions id={o.id} status={o.status} phone={o.customer_phone} reminder={reminder} receipt={receipt} remind={!toConfirm} />
       </Card>
     </div>
   );

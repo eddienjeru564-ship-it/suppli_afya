@@ -14,6 +14,56 @@ import * as t from "./templates";
 
 const url = (path: string) => `${env.siteUrl}${path}`;
 
+const KES = (n: number) => `KES ${Math.round(n).toLocaleString("en-KE")}`;
+
+/**
+ * Monday mornings, to everyone on ADMIN_EMAILS: the numbers, the to-do list from the dashboard,
+ * and paying distributors who've gone quiet in the app. Once a week, however often it's called.
+ */
+export async function sendWeeklyDigest(now = new Date()) {
+  const weekday = now.toLocaleDateString("en-GB", { weekday: "long", timeZone: "Africa/Nairobi" });
+  if (weekday !== "Monday" || !env.adminEmails.length) return { sent: 0 };
+  const date = now.toLocaleDateString("en-CA", { timeZone: "Africa/Nairobi" });
+  if (!(await claim("weekly_digest", date, null))) return { sent: 0 };
+  const { overview, todos } = await import("../admin/data");
+  const d = await db();
+  const [o, list, quiet] = await Promise.all([
+    overview(),
+    todos(),
+    d.query<{ who: string }>(
+      `select coalesce(nullif(w.business_name, ''), nullif(w.owner_name, ''), u.email) as who
+         from workspaces w join users u on u.id = w.owner_id join subscriptions s on s.workspace_id = w.id
+        where s.status = 'active' and s.current_period_end > now()
+          and w.onboarded_at < now() - interval '14 days'
+          and not exists (select 1 from orders x where x.workspace_id = w.id and x.created_at > now() - interval '14 days')
+          and not exists (select 1 from customers x where x.workspace_id = w.id and x.created_at > now() - interval '14 days')
+          and not exists (select 1 from interactions x where x.workspace_id = w.id and x.created_at > now() - interval '14 days')
+        order by 1 limit 20`,
+    ),
+  ]);
+  const renewals = list.filter((x) => x.kind === "renewal").length;
+  const email = t.weeklyDigestEmail({
+    rows: [
+      ["Paying distributors", String(o.stages.live + o.stages.setting_up + o.stages.renewing)],
+      ["Monthly income from plans", KES(o.mrr)],
+      ["Paid in so far this month", KES(o.revenueMonth)],
+      ["Sign-ups this month", String(o.signupsMonth)],
+      ["Renewals due or in grace", String(renewals)],
+      ["Failed payments, last 7 days", String(o.paymentsFailedWeek)],
+      ["Setup items overdue", String(o.overdueDeliverables)],
+    ],
+    needs: list.slice(0, 12).map((x) => `${x.title}: ${x.detail}`),
+    quiet: quiet.map((q) => q.who),
+    dashboardUrl: url("/admin"),
+  });
+  let sent = 0;
+  for (const to of env.adminEmails) {
+    if (await sendEmail({ ...email, to, kind: "weekly_digest", idempotencyKey: `weekly_digest:${date}:${to}` })) sent++;
+  }
+  if (!sent) await d.query(`delete from email_log where kind = 'weekly_digest' and ref = $1`, [date]);
+  return { sent };
+}
+
 /** Claims an event for sending. False if it was already sent (or claimed by a parallel call). */
 async function claim(kind: string, ref: string, userId: string | null) {
   const d = await db();

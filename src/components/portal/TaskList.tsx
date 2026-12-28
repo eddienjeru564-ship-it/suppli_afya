@@ -4,7 +4,7 @@ import clsx from "clsx";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState, useTransition } from "react";
-import { markDone, undoDone } from "@/app/portal/actions";
+import { markDone, remindLater, undoDone } from "@/app/portal/actions";
 import { whatsappLink } from "@/engine";
 import type { Task } from "@/server/portal";
 import { WhatsAppIcon } from "@/components/ui/icons";
@@ -24,7 +24,8 @@ export function TaskList({ tasks }: { tasks: Task[] }) {
   const [open, setOpen] = useState<string | null>(tasks[0]?.key ?? null);
   const [hidden, setHidden] = useState<string[]>([]);
   const [drafts, setDrafts] = useState<Record<string, string>>({});
-  const [undo, setUndo] = useState<{ task: Task; label: string } | null>(null);
+  const [undo, setUndo] = useState<{ task: Task; label: string; later?: boolean } | null>(null);
+  const [laterFor, setLaterFor] = useState<string | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const [, start] = useTransition();
   const visible = tasks.filter((t) => !hidden.includes(t.key));
@@ -32,25 +33,35 @@ export function TaskList({ tasks }: { tasks: Task[] }) {
   useEffect(() => () => clearTimeout(timer.current), []);
 
   /** Ticks a task off, opens the next one so the round keeps moving, and offers a short Undo. */
-  const done = (t: Task, note: string, label: string) => {
+  const hide = (t: Task, label: string, later?: boolean) => {
     const rest = visible.filter((v) => v.key !== t.key);
     const i = visible.findIndex((v) => v.key === t.key);
     setHidden((h) => [...h, t.key]);
     if (open === t.key)
       setOpen(rest[Math.min(i, rest.length - 1)]?.key ?? null);
-    setUndo({ task: t, label });
+    setUndo({ task: t, label, later });
     clearTimeout(timer.current);
     timer.current = setTimeout(() => setUndo(null), 6000);
+  };
+  const done = (t: Task, note: string, label: string) => {
+    hide(t, label);
     start(() => markDone(t.key, note));
+  };
+  /** Off the list for a few days. Only for unpaid orders and reorders, which have an order to hold the date. */
+  const later = (t: Task, days: number, when: string) => {
+    setLaterFor(null);
+    hide(t, `Back ${when.replace(/^In /, "in ").replace(/^Next/, "next")}:`, true);
+    start(() => remindLater(t.key.split(":")[1], days));
   };
 
   const takeBack = () => {
     if (!undo) return;
     const t = undo.task;
+    const wasLater = undo.later;
     setUndo(null);
     setHidden((h) => h.filter((k) => k !== t.key));
     setOpen(t.key);
-    start(() => undoDone(t.key));
+    start(() => (wasLater ? remindLater(t.key.split(":")[1], 0) : undoDone(t.key)));
   };
 
   const toast = (
@@ -205,6 +216,16 @@ export function TaskList({ tasks }: { tasks: Task[] }) {
                           >
                             Mark done
                           </button>
+                          {/^(reorder|unpaid):/.test(t.key) && (
+                            <button
+                              type="button"
+                              aria-expanded={laterFor === t.key}
+                              onClick={() => setLaterFor(laterFor === t.key ? null : t.key)}
+                              className="h-11 rounded-full border border-ink/15 px-4 text-[0.88rem] font-semibold text-ink hover:border-ink/35"
+                            >
+                              Remind me later
+                            </button>
+                          )}
                           <Link
                             href={t.href}
                             className="inline-flex h-11 items-center rounded-full px-4 text-[0.88rem] font-semibold text-forest hover:bg-forest/[0.06]"
@@ -212,6 +233,26 @@ export function TaskList({ tasks }: { tasks: Task[] }) {
                             {openLabel(t.href)}
                           </Link>
                         </div>
+                        {laterFor === t.key && (
+                          <div className="mt-2 flex flex-wrap items-center gap-2" role="group" aria-label="Remind me">
+                            {(
+                              [
+                                [3, "In 3 days"],
+                                [7, "Next week"],
+                                [14, "In 2 weeks"],
+                              ] as const
+                            ).map(([days, label]) => (
+                              <button
+                                key={days}
+                                type="button"
+                                onClick={() => later(t, days, label)}
+                                className="h-10 rounded-full bg-forest/[0.07] px-3.5 text-[0.85rem] font-semibold text-forest hover:bg-forest/[0.12]"
+                              >
+                                {label}
+                              </button>
+                            ))}
+                          </div>
+                        )}
                         {!t.phone && (
                           <p className="mt-2 text-[0.78rem] text-ink-mute">
                             No number saved, so WhatsApp will ask you to pick

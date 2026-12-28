@@ -1,6 +1,7 @@
 import { timingSafeEqual } from "node:crypto";
 import { PRODUCTS_BY_ID } from "@/engine";
 import { db, json } from "@/server/db";
+import { notifyLater, pageOrderNotification } from "@/server/push";
 import { distributorBySlug } from "@/server/distributors";
 import { env } from "@/server/env";
 import { normaliseKenyanPhone } from "@/server/payments/mpesa";
@@ -78,5 +79,6 @@ export async function POST(req: Request) {
       payment ? ` Paying by ${payment === "mpesa" ? "M-Pesa" : "cash"}.` : ""
     }${selectorRef ? ` From the assessment ${selectorRef}.` : ""}${note ? ` Note: ${note}` : ""}`,
   ]);
+  notifyLater(ws, pageOrderNotification({ id: rows[0].id, name, total }));
   return Response.json({ ok: true, orderId: rows[0].id });
 }

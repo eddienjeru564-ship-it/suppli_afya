@@ -74,6 +74,8 @@ export interface Order {
   paid_at: Date | null;
   delivered_at: Date | null;
   reorder_due_at: Date | null;
+  /** Set by "Remind me later" on Today: off the list until then. */
+  remind_after: Date | null;
   created_at: Date;
   /** "storefront" when the customer placed it on the distributor's page. */
   source: "portal" | "storefront";
@@ -280,12 +282,14 @@ export async function today(ws: Workspace): Promise<Task[]> {
     d.query<Prospect>(`select * from prospects where workspace_id = $1 and status = 'new' order by created_at desc limit 30`, [id]),
     d.query<Order>(
       `select o.*, c.name as customer_name, c.phone as customer_phone from orders o join customers c on c.id = o.customer_id
-        where o.workspace_id = $1 and o.status = 'unpaid' order by o.created_at asc limit 30`,
+        where o.workspace_id = $1 and o.status = 'unpaid' and (o.remind_after is null or o.remind_after <= now())
+        order by o.created_at asc limit 30`,
       [id],
     ),
     d.query<Order>(
       `select o.*, c.name as customer_name, c.phone as customer_phone from orders o join customers c on c.id = o.customer_id
         where o.workspace_id = $1 and o.status in ('paid', 'delivered') and o.reorder_due_at <= now() + interval '5 days'
+          and (o.remind_after is null or o.remind_after <= now())
           and not exists (select 1 from orders n where n.customer_id = o.customer_id and n.created_at > o.created_at and n.status <> 'cancelled')
         order by o.reorder_due_at asc limit 30`,
       [id],

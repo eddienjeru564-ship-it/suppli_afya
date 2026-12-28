@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Suspense } from "react";
+import { Fragment, Suspense } from "react";
 import { goalFocus } from "@/config/onboarding";
 import { communityUrl, site } from "@/config/site";
 import { requirePortalAccount } from "@/server/auth";
@@ -184,8 +184,10 @@ export default async function Dashboard() {
           </Suspense>
 
           {/* Someone waiting on you comes before the checklist; on a quiet day the checklist leads. */}
-          {tasks.length > 0 ? todayList : checklist}
-          {tasks.length > 0 ? checklist : todayList}
+          {/* Keyed, so the list keeps its state (an Undo, an open message) when the order flips. */}
+          {(tasks.length > 0 ? ["today", "checklist"] : ["checklist", "today"]).map((k) => (
+            <Fragment key={k}>{k === "today" ? todayList : checklist}</Fragment>
+          ))}
         </div>
 
         {month && <div className="min-w-0 lg:col-start-2 lg:row-start-2">{month}</div>}

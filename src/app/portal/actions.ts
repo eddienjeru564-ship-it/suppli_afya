@@ -66,6 +66,19 @@ export async function markDone(taskKey: string, note: string) {
   revalidatePath("/portal", "layout");
 }
 
+/** "Remind me later" on Today: an unpaid order or a reorder leaves the list for a few days. 0 takes it back. */
+export async function remindLater(orderId: string, days: number) {
+  const a = await requireAccount();
+  if (![0, 3, 7, 14].includes(days) || !/^[0-9a-f-]{36}$/.test(orderId)) return;
+  const d = await db();
+  await d.query(
+    `update orders set remind_after = case when $3::int = 0 then null else now() + make_interval(days => $3::int) end
+      where workspace_id = $1 and id = $2`,
+    [a.workspace.id, orderId, days],
+  );
+  revalidatePath("/portal", "layout");
+}
+
 /** Takes back a "done" from the last few minutes, for the Undo on the Today list. */
 export async function undoDone(taskKey: string) {
   const a = await requireAccount();

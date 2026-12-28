@@ -8,6 +8,7 @@ import { CATALOGUE } from "@/engine";
 import { Button } from "@/components/ui/Button";
 import { inputClass } from "@/components/ui/Field";
 import { kesAmount } from "@/components/portal/ui";
+import { CustomerPicker } from "./CustomerPicker";
 
 interface Line {
   productId: string;
@@ -21,12 +22,18 @@ export function OrderForm({
   prospect,
   suggested,
   lastPrices,
+  preset,
+  recentIds = [],
 }: {
   customers: { id: string; name: string; phone: string | null }[];
   presetCustomerId?: string;
   prospect?: { id: string; name: string };
   suggested: string[];
   lastPrices: Record<string, number>;
+  /** "Order again": the lines of an earlier order. */
+  preset?: Line[];
+  /** Customers ordered for most recently, newest first. */
+  recentIds?: string[];
 }) {
   const router = useRouter();
   const [mode, setMode] = useState<"existing" | "new">(presetCustomerId || customers.length ? "existing" : "new");
@@ -34,9 +41,9 @@ export function OrderForm({
   const [newName, setNewName] = useState("");
   const [newPhone, setNewPhone] = useState("");
   const [lines, setLines] = useState<Line[]>(
-    suggested.length
+    preset ?? (suggested.length
       ? suggested.map((id) => ({ productId: id, qty: 1, unitPrice: lastPrices[id] ? String(lastPrices[id]) : "" }))
-      : [{ productId: "", qty: 1, unitPrice: "" }],
+      : [{ productId: "", qty: 1, unitPrice: "" }]),
   );
   const [paid, setPaid] = useState(false);
   const [method, setMethod] = useState<"mpesa" | "cash" | "other">("mpesa");
@@ -99,15 +106,7 @@ export function OrderForm({
               ))}
             </div>
             {mode === "existing" ? (
-              <select aria-label="Customer" value={customerId} onChange={(e) => setCustomerId(e.target.value)} className={inputClass}>
-                <option value="">Choose a customer</option>
-                {customers.map((c) => (
-                  <option key={c.id} value={c.id}>
-                    {c.name}
-                    {c.phone ? ` · 0${c.phone.slice(3)}` : ""}
-                  </option>
-                ))}
-              </select>
+              <CustomerPicker customers={customers} recentIds={recentIds} value={customerId} onChange={setCustomerId} />
             ) : (
               <div className="grid gap-3 sm:grid-cols-2">
                 <input value={newName} onChange={(e) => setNewName(e.target.value)} placeholder="Name" aria-label="Customer's name" autoComplete="off" className={inputClass} />

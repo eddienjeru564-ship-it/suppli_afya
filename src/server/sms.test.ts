@@ -215,3 +215,32 @@ describe("reminder texts", () => {
     expect(await sms.stopTarget("nope")).toBeNull();
   });
 });
+
+describe("renewal texts to the distributor", () => {
+  it("texts once a few days before the plan ends, then once on the day it ends", async () => {
+    const ws = await distributor();
+    await d.query(`update subscriptions set current_period_end = now() + interval '2 days' where workspace_id = $1`, [ws]);
+    const first = await sms.sendRenewalTexts();
+    const mine = () => texts.filter((t) => t.to === "+254722750455");
+    expect(first.sent).toBeGreaterThanOrEqual(1);
+    expect(mine()).toHaveLength(1);
+    expect(mine()[0].message).toMatch(/^Hi Kate, your Suppli Afya plan ends on .+ Renew for KES 2,500 by M-Pesa .+\/start\/pay\?renew=1$/);
+
+    await sms.sendRenewalTexts();
+    expect(mine()).toHaveLength(1);
+
+    await d.query(`update subscriptions set current_period_end = now() - interval '2 hours' where workspace_id = $1`, [ws]);
+    await sms.sendRenewalTexts();
+    expect(mine()).toHaveLength(2);
+    expect(mine()[1].message).toMatch(/plan ended on .+ Your page stays open until /);
+    // The distributor's own texts don't count against their customer texts.
+    expect(await sms.textsThisMonth(ws)).toBe(0);
+  });
+
+  it("doesn't text a plan with weeks left", async () => {
+    await distributor();
+    const before = texts.length;
+    await sms.sendRenewalTexts();
+    expect(texts.length).toBe(before);
+  });
+});

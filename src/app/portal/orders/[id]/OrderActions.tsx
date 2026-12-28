@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, useTransition } from "react";
 import { recordPayment, setOrderStatus } from "@/app/portal/actions";
 import { whatsappLink } from "@/engine";
@@ -12,12 +13,15 @@ export function OrderActions({
   status,
   phone,
   reminder,
+  receipt,
   remind = true,
 }: {
   id: string;
   status: string;
   phone: string | null;
   reminder: string;
+  /** The receipt text to send on WhatsApp once it's paid. */
+  receipt: string;
   /** Off while a page order still needs confirming: nobody is late paying for an order nobody has confirmed. */
   remind?: boolean;
 }) {
@@ -26,9 +30,25 @@ export function OrderActions({
   const [ref, setRef] = useState("");
   const [err, setErr] = useState<string | null>(null);
 
-  if (status === "cancelled") return null;
+  const wa = (text: string) => (phone ? whatsappLink(phone, text) : `https://wa.me/?text=${encodeURIComponent(text)}`);
+  if (status === "cancelled")
+    return (
+      <Link href={`/portal/orders/new?again=${id}`} className={buttonClass("secondary", "md", "w-fit")}>
+        Order again
+      </Link>
+    );
   return (
     <div className="grid gap-4">
+      {(status === "paid" || status === "delivered") && (
+        <div className="flex flex-wrap gap-2">
+          <a href={wa(receipt)} target="_blank" rel="noopener noreferrer" className={buttonClass("whatsapp", "md")}>
+            <WhatsAppIcon className="h-4 w-4" /> Send a receipt
+          </a>
+          <Link href={`/portal/orders/new?again=${id}`} className={buttonClass("secondary", "md")}>
+            Order again
+          </Link>
+        </div>
+      )}
       {status === "unpaid" && (
         <>
           <div>
@@ -61,7 +81,7 @@ export function OrderActions({
           </div>
           {remind && (
             <a
-              href={phone ? whatsappLink(phone, reminder) : `https://wa.me/?text=${encodeURIComponent(reminder)}`}
+              href={wa(reminder)}
               target="_blank"
               rel="noopener noreferrer"
               className={buttonClass("secondary", "md", "w-fit")}

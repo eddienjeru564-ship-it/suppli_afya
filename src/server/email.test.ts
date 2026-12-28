@@ -225,3 +225,24 @@ describe("email templates", () => {
     }
   });
 });
+
+describe("the Monday email to the team", () => {
+  it("goes on Monday mornings only, once a week", async () => {
+    const { env } = await import("./env");
+    env.adminEmails.push("founder@suppliafya.test");
+    try {
+      sent = [];
+      // Tuesday 29 December 2026, 08:00 in Nairobi.
+      expect((await email.sendWeeklyDigest(new Date("2026-12-29T05:00:00Z"))).sent).toBe(0);
+      // Monday 4 January 2027.
+      const monday = new Date("2027-01-04T05:00:00Z");
+      expect((await email.sendWeeklyDigest(monday)).sent).toBe(1);
+      const digest = sent.find((s) => s.subject === "Suppli Afya this week");
+      expect(digest?.to).toEqual(["founder@suppliafya.test"]);
+      expect(digest?.text).toMatch(/Paying distributors/);
+      expect((await email.sendWeeklyDigest(monday)).sent).toBe(0);
+    } finally {
+      env.adminEmails.splice(env.adminEmails.indexOf("founder@suppliafya.test"), 1);
+    }
+  });
+});

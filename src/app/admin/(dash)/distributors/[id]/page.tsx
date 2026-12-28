@@ -12,6 +12,7 @@ import { businessTypeLabel } from "@/server/distributors";
 import { account, type Deliverable } from "@/server/admin/data";
 import { cardsFor } from "@/server/cards";
 import { CardUploads } from "@/components/admin/CardUploads";
+import { db } from "@/server/db";
 
 /** A stuck query fails fast instead of holding the request for minutes. */
 export const maxDuration = 30;
@@ -27,7 +28,20 @@ export default async function DistributorPage(props: PageProps<"/admin/distribut
   if (!UUID.test(id)) notFound();
   const a = await account(id);
   if (!a) notFound();
-  const cards = await cardsFor(id);
+  const d = await db();
+  const [cards, [facts]] = await Promise.all([
+    cardsFor(id),
+    d.query<{ customers: number; orders: number; prospects: number; devices: number; last_activity: Date | null }>(
+      `select (select count(*)::int from customers where workspace_id = $1) as customers,
+              (select count(*)::int from orders where workspace_id = $1 and status <> 'cancelled') as orders,
+              (select count(*)::int from prospects where workspace_id = $1) as prospects,
+              (select count(*)::int from push_subscriptions where workspace_id = $1) as devices,
+              greatest((select max(created_at) from orders where workspace_id = $1),
+                       (select max(created_at) from customers where workspace_id = $1),
+                       (select max(created_at) from interactions where workspace_id = $1)) as last_activity`,
+      [id],
+    ),
+  ]);
   const cardResult = (await props.searchParams).cards;
   const name = displayName(a);
   const wa = a.whatsapp ? `https://wa.me/${a.whatsapp}` : null;
@@ -130,6 +144,23 @@ export default async function DistributorPage(props: PageProps<"/admin/distribut
         id="setup"
         action={hasPaid ? <span className="text-[0.85rem] text-ink-mute">{done} of {a.deliverables.length} done</span> : undefined}
       >
+        {/* What the app already knows, so the checklist can be ticked without asking them. */}
+        <div className="mb-3 flex flex-wrap gap-2 text-[0.82rem]">
+          {(
+            [
+              [cards.front && cards.back ? "Cards uploaded" : cards.front || cards.back ? "One card side uploaded" : "No cards uploaded", Boolean(cards.front && cards.back)],
+              [`${facts.customers} ${facts.customers === 1 ? "customer" : "customers"}`, facts.customers > 0],
+              [`${facts.orders} ${facts.orders === 1 ? "order" : "orders"}`, facts.orders > 0],
+              [`${facts.prospects} ${facts.prospects === 1 ? "enquiry" : "enquiries"}`, facts.prospects > 0],
+              [facts.devices ? `Notifications on (${facts.devices} ${facts.devices === 1 ? "phone" : "phones"})` : "Notifications off", facts.devices > 0],
+              [facts.last_activity ? `Last used ${relativeDay(facts.last_activity)}` : "Not used yet", Boolean(facts.last_activity)],
+            ] as const
+          ).map(([label, ok]) => (
+            <span key={label} className={ok ? "rounded-full bg-forest/[0.08] px-3 py-1 font-semibold text-forest" : "rounded-full bg-ink/[0.05] px-3 py-1 text-ink-soft"}>
+              {label}
+            </span>
+          ))}
+        </div>
         {!hasPaid ? (
           <Card className="p-5 text-[0.95rem] text-ink-soft">The setup checklist starts when they make their first payment, with due dates counted from that day.</Card>
         ) : (

@@ -413,4 +413,11 @@ alter table card_designs enable row level security;
 alter table workspaces add column welcomed_at timestamptz;
 `,
   },
+  {
+    version: 13,
+    sql: `
+-- "Remind me later" on Today: the order stays off the list, and its reminder text waits, until then.
+alter table orders add column remind_after timestamptz;
+`,
+  },
 ];

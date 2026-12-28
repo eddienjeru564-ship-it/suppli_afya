@@ -56,9 +56,14 @@ export default async function CustomerPage(props: PageProps<"/portal/customers/[
             <WhatsAppIcon className="h-4 w-4" /> WhatsApp
           </a>
           {live.length > 0 && (
-            <Link href={`/portal/orders/new?customer=${c.id}`} className={buttonClass("primary", "md")}>
-              New order
-            </Link>
+            <>
+              <Link href={`/portal/orders/new?again=${live[0].id}`} className={buttonClass("primary", "md")}>
+                Order again
+              </Link>
+              <Link href={`/portal/orders/new?customer=${c.id}`} className={buttonClass("secondary", "md")}>
+                New order
+              </Link>
+            </>
           )}
         </div>
       </div>

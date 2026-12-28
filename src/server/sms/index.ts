@@ -5,7 +5,9 @@ import { env, smsConfigured } from "../env";
 import { normaliseKenyanPhone } from "../payments/mpesa";
 import type { OrderItem } from "../portal";
 import { sendSms } from "./africastalking";
-import { paymentSms, reorderSms, type Rendered } from "./templates";
+import { paymentSms, reorderSms, toGsm, type Rendered } from "./templates";
+import { planFor, type PlanId } from "@/config/plans";
+import { greetingName } from "@/lib/names";
 
 /**
  * Reminder texts to a distributor's customers. The morning job picks who to text: customers about
@@ -66,6 +68,7 @@ const ELIGIBLE = (kind: SmsKind) => `
   c.phone is not null and c.sms_opt_out_at is null
   and w.onboarded_at is not null and w.sms_${kind}
   and s.status = 'active' and s.current_period_end > now() - interval '3 days'
+  and (o.remind_after is null or o.remind_after <= now())
   and not exists (select 1 from sms_log l where l.kind = '${kind}' and l.ref = o.id::text and l.status <> 'failed')`;
 
 const SELECT = (kind: SmsKind) => `
@@ -167,7 +170,8 @@ export async function sendSmsReminders() {
     (
       await d.query<{ workspace_id: string; n: number }>(
         `select workspace_id, count(*)::int as n from sms_log
-          where status in ('sent', 'logged') and created_at >= date_trunc('month', now()) group by workspace_id`,
+          where kind in ('reorder', 'payment') and status in ('sent', 'logged') and created_at >= date_trunc('month', now())
+          group by workspace_id`,
       )
     ).map((r) => [r.workspace_id, r.n]),
   );
@@ -187,6 +191,79 @@ export async function sendSmsReminders() {
   return { due: due.length, ...counts };
 }
 
+// ---------------------------------------------------------------- renewal texts
+
+/** Days before a plan ends that the renewal text goes. Matches the renewal email. */
+export const RENEW_TEXT_DAYS = 3;
+/** Days a page stays open after the plan ends. Matches auth.ts. */
+const GRACE_DAYS = 3;
+
+const dayMonth = (d: Date) => new Date(d).toLocaleDateString("en-KE", { day: "numeric", month: "long", timeZone: "Africa/Nairobi" });
+
+/** The text to the distributor's own phone: a few days before their plan ends, and on the day it ends. */
+export function renewalSms(p: { name: string | null; endsOn: Date; ended: boolean; price: number; renewUrl: string }): string {
+  const hi = p.name ? `Hi ${p.name}, your` : "Your";
+  const price = `KES ${p.price.toLocaleString("en-KE")}`;
+  const body = p.ended
+    ? `${hi} Suppli Afya plan ended on ${dayMonth(p.endsOn)}. Your page stays open until ${dayMonth(new Date(new Date(p.endsOn).getTime() + GRACE_DAYS * 86400_000))}. Renew for ${price} by M-Pesa: ${p.renewUrl}`
+    : `${hi} Suppli Afya plan ends on ${dayMonth(p.endsOn)}. Renew for ${price} by M-Pesa to keep your page and reminders running: ${p.renewUrl}`;
+  return toGsm(body);
+}
+
+/**
+ * Run by the morning job, next to the renewal emails. Each text goes once per plan period
+ * (the sms_log unique key), and a failed one is tried again the next morning.
+ */
+export async function sendRenewalTexts() {
+  if (env.isProduction && !smsConfigured()) return { due: 0, sent: 0, skipped: "not configured" as const };
+  const d = await db();
+  const rows = await d.query<{ workspace_id: string; whatsapp: string | null; owner_name: string | null; plan: PlanId; period_end: Date; ended: boolean }>(
+    `select s.workspace_id, w.whatsapp, w.owner_name, s.plan, s.current_period_end as period_end, s.current_period_end <= now() as ended
+       from subscriptions s join workspaces w on w.id = s.workspace_id
+      where s.status = 'active'
+        and s.current_period_end > now() - interval '1 day'
+        and s.current_period_end <= now() + interval '${RENEW_TEXT_DAYS} days'`,
+  );
+  let sent = 0;
+  for (const r of rows) {
+    const phone = normaliseKenyanPhone(r.whatsapp ?? "");
+    if (!phone) continue;
+    const kind = r.ended ? "renewal_ended" : "renewal_due";
+    const ref = `${r.workspace_id}:${new Date(r.period_end).toISOString().slice(0, 10)}`;
+    const body = renewalSms({
+      name: r.owner_name ? greetingName(r.owner_name) : null,
+      endsOn: r.period_end,
+      ended: r.ended,
+      price: planFor(r.plan).monthly,
+      renewUrl: `${site.url}/start/pay?renew=1`,
+    });
+    const [claim] = await d.query<{ id: string }>(
+      `insert into sms_log (workspace_id, kind, ref, phone, body) values ($1, $2, $3, $4, $5)
+       on conflict (kind, ref) do update set status = 'pending', error = null, created_at = now() where sms_log.status = 'failed'
+       returning id`,
+      [r.workspace_id, kind, ref, phone, body],
+    );
+    if (!claim) continue;
+    if (smsConfigured()) {
+      const res = await sendSms(phone, body);
+      await d.query(`update sms_log set status = $2, provider_id = $3, cost = $4, error = $5 where id = $1`, [
+        claim.id,
+        res.ok ? "sent" : "failed",
+        res.ok ? res.id : null,
+        res.ok ? res.cost : null,
+        res.ok ? null : res.error,
+      ]);
+      if (res.ok) sent++;
+      else console.error(`Renewal text for workspace ${r.workspace_id} failed: ${res.error}`);
+    } else {
+      console.info(`Text not sent (Africa's Talking isn't set up), to +${phone}:\n${body}\n`);
+      await d.query(`update sms_log set status = 'logged' where id = $1`, [claim.id]);
+      sent++;
+    }
+  }
+  return { due: rows.length, sent };
+}
+
 /** When each order was last texted about, for the Today list: "texted a reminder on 5 Nov". */
 export async function textedOrders(workspaceId: string): Promise<Map<string, Date>> {
   const d = await db();
@@ -202,7 +279,8 @@ export async function textedOrders(workspaceId: string): Promise<Map<string, Dat
 export async function textsThisMonth(workspaceId: string): Promise<number> {
   const d = await db();
   const [r] = await d.query<{ n: number }>(
-    `select count(*)::int as n from sms_log where workspace_id = $1 and status in ('sent', 'logged') and created_at >= date_trunc('month', now())`,
+    `select count(*)::int as n from sms_log
+      where workspace_id = $1 and kind in ('reorder', 'payment') and status in ('sent', 'logged') and created_at >= date_trunc('month', now())`,
     [workspaceId],
   );
   return r.n;

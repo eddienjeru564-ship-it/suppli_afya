@@ -150,6 +150,18 @@ export default async function SettingsPage() {
         </Card>
       </section>
 
+      <section id="your-customers" className="scroll-mt-20">
+        <h2 className="mb-3 font-display text-[1.15rem] text-ink">Your customer list</h2>
+        <Card className="flex flex-wrap items-center justify-between gap-3 p-5 sm:p-6">
+          <p className="min-w-0 max-w-md text-[0.93rem] leading-relaxed text-ink-soft">
+            Everyone you&apos;ve added, with their orders and reorder dates, as a file you can open in Excel or Google Sheets. It&apos;s yours to keep.
+          </p>
+          <a href="/export/customers" download className={buttonClass("secondary", "md")}>
+            Download my customers
+          </a>
+        </Card>
+      </section>
+
       <section>
         <h2 className="mb-3 font-display text-[1.15rem] text-ink">Subscription and billing</h2>
         <Card className="p-5 sm:p-6">
