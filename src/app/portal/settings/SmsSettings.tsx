@@ -66,7 +66,7 @@ export function SmsSettings({
                   type="button"
                   aria-expanded={open === r.kind}
                   onClick={() => setOpen(open === r.kind ? null : r.kind)}
-                  className="mt-2 text-[0.85rem] font-semibold text-forest underline underline-offset-2"
+                  className="mt-1 inline-flex min-h-11 items-center text-[0.85rem] font-semibold text-forest underline underline-offset-2"
                 >
                   {open === r.kind ? "Hide the text" : "See the text"}
                 </button>

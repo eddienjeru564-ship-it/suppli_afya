@@ -34,7 +34,7 @@ export function ProspectActions({
           value={msg}
           onChange={(e) => setMsg(e.target.value)}
           rows={4}
-          className="mt-1.5 w-full resize-y rounded-xl bg-wa-bubble px-3 py-2.5 text-[0.93rem] font-normal leading-relaxed text-[#111b21] outline-none"
+          className="mt-1.5 w-full resize-y rounded-xl bg-wa-bubble px-3 py-2.5 text-[0.93rem] font-normal leading-relaxed text-[#111b21] outline-none focus-visible:ring-2 focus-visible:ring-forest/50"
         />
       </label>
       <div className="flex flex-wrap gap-2">

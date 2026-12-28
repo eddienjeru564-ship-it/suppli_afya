@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useActionState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Field } from "@/components/ui/Field";
+import { MPesa } from "@/components/ui/KeepTogether";
 import { PasswordField } from "@/components/ui/PasswordField";
 import { PlanSummary } from "@/components/start/PlanSummary";
 import { StartShell } from "@/components/start/Shell";
@@ -20,7 +21,7 @@ export function AccountStep({ founding }: { founding: boolean }) {
           Create your account
         </h1>
         <p className="mt-3 text-[1.02rem] leading-relaxed text-ink-soft">
-          It takes two minutes. Then you pay by M-Pesa, and our team starts on your page.
+          It takes two minutes. Then you pay by <MPesa />, and our team starts on your page.
         </p>
 
         <form action={action} className="mt-8 grid gap-5" noValidate>

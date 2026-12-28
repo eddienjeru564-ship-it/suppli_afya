@@ -8,6 +8,8 @@ import { ConfirmOrder } from "./ConfirmOrder";
 import { OrderActions } from "./OrderActions";
 import { greetingName } from "@/lib/names";
 
+export const metadata = { title: "Order" };
+
 export default async function OrderPage(props: PageProps<"/portal/orders/[id]">) {
   const { id } = await props.params;
   const a = await requirePortalAccount();
@@ -20,7 +22,7 @@ export default async function OrderPage(props: PageProps<"/portal/orders/[id]">)
 
   return (
     <div className="grid max-w-2xl gap-6">
-      <Link href="/portal/orders" className="inline-flex w-fit items-center gap-1 text-[0.88rem] font-semibold text-ink-soft hover:text-ink">
+      <Link href="/portal/orders" className="-my-3 inline-flex min-h-11 w-fit items-center gap-1 text-[0.88rem] font-semibold text-ink-soft hover:text-ink">
         <ChevronLeft className="h-3.5 w-3.5" /> Orders
       </Link>
       <div>

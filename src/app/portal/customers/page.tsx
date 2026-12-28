@@ -45,6 +45,8 @@ export default async function CustomersPage(props: PageProps<"/portal/customers"
       <form className="mb-5">
         <input
           name="q"
+          type="search"
+          aria-label="Search customers"
           defaultValue={q}
           placeholder="Search by name or number"
           className="w-full rounded-2xl border border-ink/15 bg-paper px-4 py-3 text-[1rem] outline-none focus:border-forest sm:max-w-sm"

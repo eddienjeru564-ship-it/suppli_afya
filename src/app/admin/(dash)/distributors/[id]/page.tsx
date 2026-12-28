@@ -7,6 +7,7 @@ import { AdminField, StatefulForm, adminInput } from "@/components/admin/Statefu
 import { Card, kesAmount, longDate, prettyPhone, shortDate } from "@/components/portal/ui";
 import { PLAN } from "@/config/plans";
 import { site } from "@/config/site";
+import { MPesa } from "@/components/ui/KeepTogether";
 import { businessTypeLabel } from "@/server/distributors";
 import { account, type Deliverable } from "@/server/admin/data";
 
@@ -165,7 +166,7 @@ export default async function DistributorPage(props: PageProps<"/admin/distribut
           <Card className="p-5 sm:p-6">
             <h3 className="font-semibold text-ink">Record a payment</h3>
             <p className="mt-1 text-[0.85rem] leading-snug text-ink-soft">
-              Cash, an M-Pesa sent straight to our till, or a bank transfer. It moves their subscription on a month and sends their receipt.
+              Cash, an <MPesa /> sent straight to our till, or a bank transfer. It moves their subscription on a month and sends their receipt.
             </p>
             <StatefulForm action={recordPayment} submit="Record payment" reset className="mt-4">
               <input type="hidden" name="workspace_id" value={a.id} />

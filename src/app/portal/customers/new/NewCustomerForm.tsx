@@ -9,8 +9,8 @@ export function NewCustomerForm() {
   const [state, action, pending] = useActionState<ActionResult | null, FormData>(addCustomer, null);
   return (
     <form action={action} className="grid gap-5 rounded-2xl border border-ink/[0.08] bg-paper p-5">
-      <Field label="Name" name="name" placeholder="e.g. Mary Njeri" required />
-      <Field label="Phone" name="phone" inputMode="tel" placeholder="07XX XXX XXX" hint="Used to open WhatsApp when it's time to follow up." />
+      <Field label="Name" name="name" placeholder="e.g. Mary Njeri" autoComplete="off" required />
+      <Field label="Phone" name="phone" inputMode="tel" autoComplete="off" placeholder="07XX XXX XXX" hint="Used to open WhatsApp when it's time to follow up." />
       <label className="block text-[0.9rem] font-semibold text-ink">
         Notes
         <textarea name="notes" rows={3} placeholder="Anything worth remembering: what they take, how they like to pay…" className={inputClass} />

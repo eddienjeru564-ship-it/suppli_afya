@@ -153,11 +153,11 @@ function PriceCard() {
           <div className={FOUNDING.open ? "mt-5" : "mt-7"}>
             <div className="text-[0.8rem] font-semibold text-sage">Setup and your first month</div>
             <div className="mt-1.5 flex flex-wrap items-baseline gap-x-2">
-              <span className="whitespace-nowrap font-display text-[3.1rem] leading-none tracking-[-0.025em] sm:text-[3.5rem]">
+              <span className="whitespace-nowrap font-display text-[min(3.1rem,13.5vw)] leading-none tracking-[-0.025em] sm:text-[3.5rem]">
                 {kes(FOUNDING.open ? FOUNDING.setupFee : PLAN.setupFee)}
               </span>
               <span className="text-[1rem] text-cream/70">once</span>
-              {FOUNDING.open && <s className="text-[1.05rem] text-cream/55">{kes(PLAN.setupFee)}</s>}
+              {FOUNDING.open && <s className="text-[1.05rem] text-cream/65">{kes(PLAN.setupFee)}</s>}
             </div>
             <p className="mt-2 text-[0.95rem] leading-snug text-cream/80">
               {FOUNDING.open ? `You save ${FOUNDING_SAVING}. Full setup by our team, plus your first month.` : "Full setup by our team, plus your first month."}

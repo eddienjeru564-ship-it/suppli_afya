@@ -10,6 +10,8 @@ import { CustomerTexts } from "./CustomerTexts";
 import { NoteForm } from "./NoteForm";
 import { greetingName } from "@/lib/names";
 
+export const metadata = { title: "Customer" };
+
 const KIND_LABEL: Record<string, string> = {
   health_check: "Assessment",
   order: "Order",
@@ -32,7 +34,7 @@ export default async function CustomerPage(props: PageProps<"/portal/customers/[
 
   return (
     <div className="grid grid-cols-1 gap-6">
-      <Link href="/portal/customers" className="inline-flex w-fit items-center gap-1 text-[0.88rem] font-semibold text-ink-soft hover:text-ink">
+      <Link href="/portal/customers" className="-my-3 inline-flex min-h-11 w-fit items-center gap-1 text-[0.88rem] font-semibold text-ink-soft hover:text-ink">
         <ChevronLeft className="h-3.5 w-3.5" /> Customers
       </Link>
       <div className="flex flex-wrap items-end justify-between gap-4">

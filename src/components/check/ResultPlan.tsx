@@ -338,7 +338,7 @@ export function ResultPlan({
           {canSend ? (
             <>
               <label className="mt-4 block text-[0.82rem] font-medium text-cream/80">
-                Your WhatsApp number <span className="text-cream/50">(optional)</span>
+                Your WhatsApp number <span className="text-cream/65">(optional)</span>
                 <input
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}

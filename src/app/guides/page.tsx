@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   description:
     "Practical guides for BF Suma distributors in Kenya: selling on WhatsApp, following up with customers and getting more repeat orders.",
   alternates: { canonical: "/guides" },
-  openGraph: { title: "Guides for BF Suma distributors · Suppli Afya", url: "/guides", type: "website" },
+  openGraph: { title: "Guides for BF Suma distributors · Suppli Afya", url: "/guides", type: "website", images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Suppli Afya: helping BF Suma distributors turn customer interest into sales" }] },
 };
 
 export default function GuidesPage() {

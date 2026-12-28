@@ -79,8 +79,8 @@ export function Nav() {
       {/* How far down the page you are: a thin clay line, driven by the scroll itself (no script). */}
       <div aria-hidden className="scroll-progress" />
       <nav aria-label="Main" className="container-x flex h-16 items-center justify-between gap-6">
-        <Link href="/" aria-label="Suppli Afya home" onClick={() => setOpen(false)}>
-          <Logo />
+        <Link href="/" aria-label="Suppli Afya home" onClick={() => setOpen(false)} className="min-w-0">
+          <Logo className="max-w-full" />
         </Link>
         <div className="hidden items-center gap-7 text-[0.92rem] font-medium text-ink-soft lg:flex">
           {LINKS.map((l) => {
@@ -122,7 +122,7 @@ export function Nav() {
         </div>
         <button
           type="button"
-          className="relative grid h-10 w-10 place-items-center rounded-full lg:hidden"
+          className="relative grid h-10 w-10 shrink-0 place-items-center rounded-full lg:hidden"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           onClick={() => setOpen((o) => !o)}

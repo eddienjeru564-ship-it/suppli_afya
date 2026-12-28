@@ -17,7 +17,7 @@ export function ForgotForm({ email }: { email: string }) {
         <p className="text-[0.9rem] leading-relaxed text-ink-soft">
           Nothing after a few minutes? Check your spam folder, or make sure it&apos;s the email you signed up with.
         </p>
-        <Link href="/login" className="text-[0.9rem] font-semibold text-forest underline underline-offset-2">
+        <Link href="/login" className="-my-3 inline-block py-3 text-[0.9rem] font-semibold text-forest underline underline-offset-2">
           Back to log in
         </Link>
       </div>
@@ -33,7 +33,7 @@ export function ForgotForm({ email }: { email: string }) {
       <Button type="submit" size="lg" disabled={pending} className="w-full" arrow>
         {pending ? "Sending…" : "Send the link"}
       </Button>
-      <Link href="/login" className="text-[0.9rem] font-semibold text-forest underline underline-offset-2">
+      <Link href="/login" className="-my-3 inline-block py-3 text-[0.9rem] font-semibold text-forest underline underline-offset-2">
         Back to log in
       </Link>
     </form>

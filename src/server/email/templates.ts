@@ -112,7 +112,7 @@ export function welcomeEmail(p: PaymentDetails & { setupUrl: string }): Rendered
     "Welcome to Suppli Afya",
     [
       { p: `${hi(p.name)} thank you for joining. Your ${p.plan} subscription is active.` },
-      { p: "Next, set up your page. It takes about five minutes: your name, your WhatsApp number, and what your customers usually ask about." },
+      { p: "Next, set up your page. It takes about two minutes: your name, your WhatsApp number, and what your customers usually ask about." },
       { p: "You then get your own link and a QR card to share with customers. Our team will also message you on WhatsApp to set up your shop and design your cards." },
       { button: { label: "Set up your page", url: p.setupUrl } },
       { rows: paymentRows(p) },

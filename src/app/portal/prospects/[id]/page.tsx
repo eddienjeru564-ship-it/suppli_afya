@@ -7,6 +7,8 @@ import { Card, Pill, prettyPhone } from "@/components/portal/ui";
 import { Alert, ChevronLeft } from "@/components/ui/icons";
 import { ProspectActions } from "./ProspectActions";
 
+export const metadata = { title: "Enquiry" };
+
 export default async function ProspectPage(props: PageProps<"/portal/prospects/[id]">) {
   const { id } = await props.params;
   const a = await requirePortalAccount();
@@ -16,7 +18,7 @@ export default async function ProspectPage(props: PageProps<"/portal/prospects/[
 
   return (
     <div className="grid grid-cols-1 gap-6">
-      <Link href="/portal/prospects" className="inline-flex w-fit items-center gap-1 text-[0.88rem] font-semibold text-ink-soft hover:text-ink">
+      <Link href="/portal/prospects" className="-my-3 inline-flex min-h-11 w-fit items-center gap-1 text-[0.88rem] font-semibold text-ink-soft hover:text-ink">
         <ChevronLeft className="h-3.5 w-3.5" /> Enquiries
       </Link>
       <div>

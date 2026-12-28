@@ -69,7 +69,7 @@ export default async function WelcomePage() {
           </ButtonLink>
         </div>
         {!onboarded && (
-          <p className="mt-4 text-[0.85rem] text-ink-mute">Four short questions, about two minutes. You can change any answer later.</p>
+          <p className="mt-4 text-[0.85rem] text-ink-mute">About two minutes. You can change any answer later.</p>
         )}
       </div>
     </StartShell>

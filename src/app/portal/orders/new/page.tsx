@@ -36,7 +36,7 @@ export default async function NewOrderPage(props: PageProps<"/portal/orders/new"
 
   return (
     <div className="max-w-2xl">
-      <Link href="/portal/orders" className="mb-4 inline-flex items-center gap-1 text-[0.88rem] font-semibold text-ink-soft hover:text-ink">
+      <Link href="/portal/orders" className="-mt-3 mb-1 inline-flex min-h-11 items-center gap-1 text-[0.88rem] font-semibold text-ink-soft hover:text-ink">
         <ChevronLeft className="h-3.5 w-3.5" /> Orders
       </Link>
       <PageHeader title="New order" sub={p ? "We've filled in their suggested plan. Change it to what they actually ordered." : undefined} />

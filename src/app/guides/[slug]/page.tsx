@@ -32,6 +32,7 @@ export async function generateMetadata(props: PageProps<"/guides/[slug]">): Prom
       description: g.description,
       url: `/guides/${g.slug}`,
       type: "article",
+      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Suppli Afya: helping BF Suma distributors turn customer interest into sales" }],
       publishedTime: g.published,
       modifiedTime: g.updated,
       authors: [site.name],
@@ -113,7 +114,7 @@ export default async function GuidePage(props: PageProps<"/guides/[slug]">) {
                 )}
               </Reveal>
             ))}
-            <p className="mt-12 rounded-2xl bg-sand/50 px-5 py-4 text-[0.88rem] leading-relaxed text-ink-mute">
+            <p className="mt-12 rounded-2xl bg-sand/50 px-5 py-4 text-[0.88rem] leading-relaxed text-ink-soft">
               Suppli Afya is an independent business tool for distributors. It is not owned by, affiliated with or endorsed by BF
               Suma. Nothing here is medical advice.
             </p>

@@ -76,7 +76,7 @@ export default async function Dashboard() {
             <div className="min-w-0 flex-1">
               <div className={s.done ? "font-semibold text-ink-mute line-through" : "font-semibold text-ink"}>
                 {s.href && !s.done ? (
-                  <Link href={s.href} className="underline decoration-ink/20 underline-offset-4 hover:decoration-forest">
+                  <Link href={s.href} className="-my-3 inline-block py-3 underline decoration-ink/20 underline-offset-4 hover:decoration-forest">
                     {s.title}
                   </Link>
                 ) : (

@@ -67,10 +67,10 @@ export function ShareLink({ url, displayUrl, channels, compact }: { url: string;
     <div>
       <div className="flex flex-wrap items-center gap-2 rounded-xl bg-cream px-3 py-2.5">
         <span className="min-w-0 flex-1 truncate font-mono text-[0.85rem] text-forest [contain:inline-size]">{displayUrl}</span>
-        <button type="button" onClick={() => copy("link", url)} className="shrink-0 text-[0.82rem] font-semibold text-forest underline underline-offset-2">
+        <button type="button" onClick={() => copy("link", url)} className="-my-3 inline-flex min-h-11 shrink-0 items-center text-[0.82rem] font-semibold text-forest underline underline-offset-2">
           {copied === "link" ? "Copied" : "Copy link"}
         </button>
-        <a href={url} target="_blank" rel="noopener noreferrer" className="shrink-0 text-[0.82rem] font-semibold text-ink-soft">
+        <a href={url} target="_blank" rel="noopener noreferrer" className="-my-3 inline-flex min-h-11 shrink-0 items-center text-[0.82rem] font-semibold text-ink-soft">
           Preview
         </a>
       </div>

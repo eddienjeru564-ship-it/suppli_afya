@@ -110,8 +110,8 @@ export function OrderForm({
               </select>
             ) : (
               <div className="grid gap-3 sm:grid-cols-2">
-                <input value={newName} onChange={(e) => setNewName(e.target.value)} placeholder="Name" className={inputClass} />
-                <input value={newPhone} onChange={(e) => setNewPhone(e.target.value)} placeholder="Phone (optional)" inputMode="tel" className={inputClass} />
+                <input value={newName} onChange={(e) => setNewName(e.target.value)} placeholder="Name" aria-label="Customer's name" autoComplete="off" className={inputClass} />
+                <input value={newPhone} onChange={(e) => setNewPhone(e.target.value)} placeholder="Phone (optional)" aria-label="Customer's phone (optional)" autoComplete="off" inputMode="tel" className={inputClass} />
               </div>
             )}
           </>
@@ -162,7 +162,7 @@ export function OrderForm({
               <button
                 type="button"
                 onClick={() => setLines((ls) => (ls.length > 1 ? ls.filter((_, j) => j !== i) : ls))}
-                className="col-span-2 justify-self-end text-[0.82rem] font-semibold text-ink-mute hover:text-clay sm:col-span-1 sm:self-center sm:pb-3"
+                className="col-span-2 inline-flex min-h-11 items-center justify-self-end text-[0.82rem] font-semibold text-ink-mute hover:text-clay sm:col-span-1 sm:self-center sm:pb-3"
               >
                 Remove
               </button>
@@ -172,7 +172,7 @@ export function OrderForm({
         <button
           type="button"
           onClick={() => setLines((ls) => [...ls, { productId: "", qty: 1, unitPrice: "" }])}
-          className="mt-3 text-[0.88rem] font-semibold text-forest"
+          className="mt-1 inline-flex min-h-11 items-center text-[0.88rem] font-semibold text-forest"
         >
           + Add another product
         </button>

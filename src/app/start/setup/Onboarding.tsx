@@ -128,6 +128,8 @@ export function Onboarding({ initial }: { initial: OnboardingInitial }) {
                     placeholder="e.g. Jane Wanjiku"
                     autoComplete="name"
                     autoFocus
+                    aria-invalid={Boolean(error)}
+                    aria-describedby={error ? "setup-error" : undefined}
                   />
                 </Screen>
               ) : step === 2 ? (
@@ -253,7 +255,7 @@ function Screen({
       {sub && <p className="mt-3 text-[1rem] leading-relaxed text-ink-soft">{sub}</p>}
       <div className="mt-8">{children}</div>
       {error && (
-        <p role="alert" className="mt-5 rounded-xl bg-clay-soft/60 px-4 py-3 text-[0.9rem] text-[#6b3a1f]">
+        <p id="setup-error" role="alert" className="mt-5 rounded-xl bg-clay-soft/60 px-4 py-3 text-[0.9rem] text-[#6b3a1f]">
           {error}
         </p>
       )}
@@ -359,7 +361,7 @@ function Done({
         <SetupItem title="Your page">
           <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <span className="break-all font-mono text-[0.85rem] text-forest">{done.displayUrl}</span>
-            <button type="button" onClick={copy} className="text-[0.85rem] font-semibold text-forest underline underline-offset-2">
+            <button type="button" onClick={copy} className="-my-3 inline-block py-3 text-[0.85rem] font-semibold text-forest underline underline-offset-2">
               {copied ? "Copied" : "Copy"}
             </button>
           </span>

@@ -59,7 +59,7 @@ export default function PrivacyPage() {
             <p className="mt-2">
               For distributors, we keep your email, a securely hashed password, the business details you give us during
               setup, and a record of your subscription payments. Payments are made by <MPesa /> and processed by Safaricom;
-              we never see your M-Pesa PIN.
+              we never see your <MPesa /> PIN.
             </p>
           </section>
           <section>

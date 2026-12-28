@@ -201,7 +201,7 @@ export function PaymentStep({
                 {method === "mpesa" && (
                   <p className="mt-4 text-center text-[0.85rem] text-ink-mute">
                     Already paid?{" "}
-                    <button type="button" onClick={() => router.refresh()} className="font-semibold text-forest underline underline-offset-2">
+                    <button type="button" onClick={() => router.refresh()} className="-my-3 inline-block py-3 font-semibold text-forest underline underline-offset-2">
                       Check again
                     </button>
                   </p>
