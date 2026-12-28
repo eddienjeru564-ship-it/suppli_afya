@@ -147,7 +147,7 @@ export default async function CustomerPage(props: PageProps<"/portal/customers/[
                 <span>
                   <span className="text-[0.75rem] font-semibold text-ink-mute">{KIND_LABEL[i.kind] ?? i.kind}</span>
                   <span className={i.kind === "sms" ? "mt-1 block whitespace-pre-line rounded-xl bg-cream px-3 py-2 text-[0.85rem] leading-snug text-ink-soft" : "block leading-snug text-ink"}>
-                    {i.kind === "order" ? i.body.replace(/^Order: /, "") : i.body}
+                    {i.kind === "order" ? (i.body ?? "").replace(/^Order: /, "") : i.body}
                   </span>
                 </span>
               </li>
