@@ -10,6 +10,8 @@ import { site } from "@/config/site";
 import { MPesa } from "@/components/ui/KeepTogether";
 import { businessTypeLabel } from "@/server/distributors";
 import { account, type Deliverable } from "@/server/admin/data";
+import { cardsFor } from "@/server/cards";
+import { CardUploads } from "@/components/admin/CardUploads";
 
 /** A stuck query fails fast instead of holding the request for minutes. */
 export const maxDuration = 30;
@@ -25,6 +27,8 @@ export default async function DistributorPage(props: PageProps<"/admin/distribut
   if (!UUID.test(id)) notFound();
   const a = await account(id);
   if (!a) notFound();
+  const cards = await cardsFor(id);
+  const cardResult = (await props.searchParams).cards;
   const name = displayName(a);
   const wa = a.whatsapp ? `https://wa.me/${a.whatsapp}` : null;
   const page = a.slug && a.onboarded_at ? `${site.url}/d/${a.slug}` : null;
@@ -135,6 +139,10 @@ export default async function DistributorPage(props: PageProps<"/admin/distribut
             ))}
           </Card>
         )}
+      </Section>
+
+      <Section title="Business cards" id="cards">
+        <CardUploads workspaceId={id} cards={cards} result={typeof cardResult === "string" ? cardResult : undefined} />
       </Section>
 
       <Section title="Payments" id="payments">

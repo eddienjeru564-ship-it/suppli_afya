@@ -14,6 +14,7 @@ import { Field } from "@/components/ui/Field";
 import { finishOnboarding, saveStep, type FinishResult } from "./actions";
 import { useReducedMotion } from "@/components/ui/useReducedMotion";
 import { greetingName } from "@/lib/names";
+import { communityUrl } from "@/config/site";
 
 export interface OnboardingInitial {
   step: number;
@@ -380,6 +381,15 @@ function Done({
         <SetupItem title="Ways to share your link">
           Because of how your customers reach you, we&apos;ve started you with {channelNote}.
         </SetupItem>
+        {communityUrl && (
+          <SetupItem title="The distributor community">
+            Thank you for joining. Selling tips, product updates and answers from the team are in our WhatsApp
+            community.{" "}
+            <a href={communityUrl} target="_blank" rel="noopener noreferrer" className="-my-3 inline-block py-3 font-semibold text-forest underline underline-offset-2">
+              Join the community
+            </a>
+          </SetupItem>
+        )}
       </ul>
 
       <div className="mt-10">

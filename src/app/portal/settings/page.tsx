@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { kes, paymentLabel, planFor } from "@/config/plans";
-import { site } from "@/config/site";
+import { communityUrl, site } from "@/config/site";
+import { CommunityLink } from "@/components/portal/Community";
+import { BusinessCards, type CardSideView } from "@/components/portal/BusinessCards";
+import { CARD_SIDES, cardsFor, extensionFor, isImage } from "@/server/cards";
 import { requirePortalAccount, subscriptionState } from "@/server/auth";
 import { db } from "@/server/db";
 import { businessTypeLabel } from "@/server/distributors";
@@ -43,6 +46,11 @@ export default async function SettingsPage() {
     [w.id],
   );
   const state = subscriptionState(a);
+  const cards = await cardsFor(w.id);
+  const cardSides: CardSideView[] = CARD_SIDES.flatMap((side) => {
+    const c = cards[side];
+    return c ? [{ side, image: isImage(c.content_type), version: new Date(c.updated_at).getTime(), ext: extensionFor(c.content_type) }] : [];
+  });
 
   const smsPreviews = previews(w.owner_name ?? "", w.whatsapp);
   const sentThisMonth = await textsThisMonth(w.id);
@@ -50,6 +58,23 @@ export default async function SettingsPage() {
   return (
     <div className="grid grid-cols-1 gap-10">
       <PageHeader title="Settings" sub={a.user.email} />
+
+      <section id="business-cards" className="scroll-mt-20">
+        <h2 className="mb-3 font-display text-[1.15rem] text-ink">Your business cards</h2>
+        {cardSides.length > 0 ? (
+          <Card className="p-5 sm:p-6">
+            <BusinessCards sides={cardSides} slug={w.slug ?? "suppli-afya"} />
+            <p className="mt-5 text-[0.88rem] leading-relaxed text-ink-soft">
+              Download each side to send to a printer, or share the back on WhatsApp so people can scan it from their phone.
+            </p>
+          </Card>
+        ) : (
+          <Card className="p-5 text-[0.93rem] leading-relaxed text-ink-soft sm:p-6">
+            The team is designing your cards. When they&apos;re ready, the front and back will be here for you to download
+            and print. Until then, the QR card below works the same way.
+          </Card>
+        )}
+      </section>
 
       <section id="card" className="scroll-mt-20">
         <h2 className="mb-3 font-display text-[1.15rem] text-ink">Your link and QR card</h2>
@@ -81,6 +106,15 @@ export default async function SettingsPage() {
         <h2 className="mb-3 font-display text-[1.15rem] text-ink">Suppli Afya on your phone</h2>
         <AppSettings phoneQrSvg={phoneSvg} pushEnabled={pushConfigured()} />
       </section>
+
+      {communityUrl && (
+        <section id="community" className="scroll-mt-20">
+          <h2 className="mb-3 font-display text-[1.15rem] text-ink">Distributor community</h2>
+          <Card className="p-5 sm:p-6">
+            <CommunityLink url={communityUrl} />
+          </Card>
+        </section>
+      )}
 
       <section id="texts" className="scroll-mt-20">
         <h2 className="mb-3 font-display text-[1.15rem] text-ink">Reminder texts to customers</h2>

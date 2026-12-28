@@ -386,4 +386,23 @@ create index auth_attempts_lookup_idx on auth_attempts(kind, key, created_at des
 alter table auth_attempts enable row level security;
 `,
   },
+  {
+    version: 11,
+    sql: `
+-- Each distributor's designed business card, front and back, uploaded by the team from
+-- /admin and downloaded by the distributor in Settings. Kept here because cards are small
+-- (a few MB at most) and the site has no other file storage.
+create table card_designs (
+  workspace_id uuid not null references workspaces(id) on delete cascade,
+  side text not null check (side in ('front', 'back')),
+  content bytea not null,
+  content_type text not null,
+  bytes int not null,
+  updated_at timestamptz not null default now(),
+  updated_by text,
+  primary key (workspace_id, side)
+);
+alter table card_designs enable row level security;
+`,
+  },
 ];

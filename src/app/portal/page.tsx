@@ -15,6 +15,7 @@ import { pushConfigured } from "@/server/env";
 import { Card } from "@/components/portal/ui";
 import { Check } from "@/components/ui/icons";
 import { greetingName } from "@/lib/names";
+import { cardsFor } from "@/server/cards";
 
 export const metadata = { title: "Today" };
 
@@ -27,9 +28,10 @@ export default async function Dashboard() {
   const a = await requirePortalAccount();
   const w = a.workspace;
   const d = await db();
-  const [tasks, stats, counts] = await Promise.all([
+  const [tasks, stats, cards, counts] = await Promise.all([
     today(w),
     monthStats(w.id),
+    cardsFor(w.id),
     d.query<{ customers: number; orders: number; prospects: number }>(
       `select (select count(*)::int from customers where workspace_id = $1) as customers,
               (select count(*)::int from orders where workspace_id = $1) as orders,
@@ -38,6 +40,8 @@ export default async function Dashboard() {
     ),
   ]);
   const c = counts[0];
+  // For two weeks after the team uploads them, a note on Today so the cards get found.
+  const cardsNew = Object.values(cards).some((x) => x && Date.now() - new Date(x.updated_at).getTime() < 14 * 86400_000);
   const first = greetingName(w.owner_name);
   const url = `${site.url}/d/${w.slug}`;
   const displayUrl = `${site.displayDomain}/d/${w.slug}`;
@@ -120,7 +124,12 @@ export default async function Dashboard() {
 
   const month = hasActivity && (
     <section>
-      <h2 className="mb-3 font-display text-[1.15rem] text-ink">This month</h2>
+      <div className="mb-3 flex items-baseline justify-between gap-3">
+        <h2 className="font-display text-[1.15rem] text-ink">This month</h2>
+        <Link href="/portal/numbers" className="-my-3 inline-flex min-h-11 items-center text-[0.85rem] font-semibold text-forest">
+          All your numbers
+        </Link>
+      </div>
       <Card className="divide-y divide-ink/[0.07]">
         <Stat label="New enquiries" value={String(stats.prospects)} href="/portal/prospects" />
         <Stat label="Orders" value={String(stats.orders)} href="/portal/orders" />
@@ -181,6 +190,19 @@ export default async function Dashboard() {
         {month && <div className="min-w-0 lg:col-start-2 lg:row-start-2">{month}</div>}
         {page && <div className="min-w-0 lg:col-start-2 lg:row-start-3">{page}</div>}
       </div>
+
+      {cardsNew && (
+        <Link
+          href="/portal/settings#business-cards"
+          className="group flex items-center justify-between gap-4 rounded-[1.25rem] bg-paper p-5 ring-1 ring-ink/[0.07] transition-shadow hover:shadow-[0_8px_24px_-14px_rgba(20,32,26,0.3)] sm:p-6"
+        >
+          <span className="min-w-0">
+            <span className="block font-display text-[1.15rem] leading-tight text-ink">Your business cards are ready</span>
+            <span className="mt-1 block text-[0.9rem] leading-snug text-ink-soft">Download the front and back to print, or share them on WhatsApp.</span>
+          </span>
+          <span aria-hidden className="shrink-0 text-[1.2rem] text-forest transition-transform group-hover:translate-x-0.5">→</span>
+        </Link>
+      )}
 
       {pushConfigured() && (
         <Suspense>
