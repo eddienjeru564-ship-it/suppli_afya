@@ -371,4 +371,19 @@ alter table crm_notes enable row level security;
 alter table deliverables enable row level security;
 `,
   },
+  {
+    version: 10,
+    sql: `
+-- Failed sign-ins and other sensitive requests, kept a day, so guessing passwords or flooding
+-- sign-up and reset forms is slowed down (src/server/throttle.ts). "key" is an email or an IP.
+create table auth_attempts (
+  id bigserial primary key,
+  kind text not null,
+  key text not null,
+  created_at timestamptz not null default now()
+);
+create index auth_attempts_lookup_idx on auth_attempts(kind, key, created_at desc);
+alter table auth_attempts enable row level security;
+`,
+  },
 ];

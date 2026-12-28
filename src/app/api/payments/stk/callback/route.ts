@@ -19,7 +19,15 @@ export async function POST(req: Request) {
   const ok = expected.length > 0 && token.length === expected.length && timingSafeEqual(Buffer.from(token), Buffer.from(expected));
   if (!ok) return Response.json({ ResultCode: 1, ResultDesc: "Rejected" }, { status: 401 });
 
-  const body = await req.json().catch(() => null);
+  // A real callback is well under a kilobyte; anything huge isn't from Safaricom.
+  const text = await req.text().catch(() => "");
+  if (text.length > 20_000) return accepted();
+  let body: unknown = null;
+  try {
+    body = JSON.parse(text);
+  } catch {
+    /* parseCallback rejects it below */
+  }
   const cb = daraja.parseCallback(body);
   if (!cb) return accepted();
 

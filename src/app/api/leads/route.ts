@@ -3,6 +3,7 @@ import { distributorBrief, profileFlags } from "@/engine";
 import { db, json } from "@/server/db";
 import { distributorBySlug } from "@/server/distributors";
 import { normaliseKenyanPhone } from "@/server/payments/mpesa";
+import { clientIp, isLimited, recordAttempt } from "@/server/throttle";
 
 // A full set of answers is a few kilobytes; anything far bigger isn't from the health check.
 const MAX_ANSWERS = 20_000;
@@ -24,6 +25,10 @@ export async function POST(req: Request) {
   const ref = typeof body.ref === "string" && /^SA-[A-Z2-9]{4}$/.test(body.ref) ? body.ref : null;
   if (!ref) return Response.json({ ok: false }, { status: 400 });
   if (JSON.stringify(body.answers).length > MAX_ANSWERS) return Response.json({ ok: false }, { status: 413 });
+
+  const ip = await clientIp(req.headers);
+  if (await isLimited("lead-ip", ip)) return Response.json({ ok: false }, { status: 429 });
+  await recordAttempt("lead-ip", ip);
 
   const dist = await distributorBySlug(body.slug);
   if (!dist?.workspaceId) return Response.json({ ok: true, stored: false });

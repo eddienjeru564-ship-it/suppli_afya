@@ -11,6 +11,7 @@ import { markSucceeded } from "@/server/payments";
 import { normaliseKenyanPhone } from "@/server/payments/mpesa";
 import * as daraja from "@/server/payments/daraja";
 import { mpesaConfigured } from "@/server/env";
+import { clientIp, isLimited, recordAttempt } from "@/server/throttle";
 
 const text = (v: FormDataEntryValue | null, max = 2000) => String(v ?? "").trim().slice(0, max);
 const date = (v: FormDataEntryValue | null) => {
@@ -31,7 +32,10 @@ export type ActionState = { ok: boolean; message?: string } | null;
 export async function requestAdminLink(_: ActionState, fd: FormData): Promise<ActionState> {
   const email = text(fd.get("email"), 200).toLowerCase();
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return { ok: false, message: "Enter your work email." };
-  const token = await createAdminLink(email);
+  const ip = await clientIp();
+  const limited = await isLimited("admin-link-ip", ip);
+  if (!limited) await recordAttempt("admin-link-ip", ip);
+  const token = limited ? null : await createAdminLink(email);
   if (token) await sendAdminLink(email, token);
   return { ok: true, message: "If that email is on the team list, a sign-in link is on its way. It works once, for 15 minutes." };
 }
