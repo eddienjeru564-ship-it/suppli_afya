@@ -322,8 +322,8 @@ export function ResultPlan({
         <div ref={handoffRef} className="scroll-mt-24 rounded-[1.5rem] bg-forest p-5 text-cream">
           <div className="font-display text-[1.5rem] leading-tight">Want help deciding? Talk it through with {distributor.firstName}</div>
           <p className="mt-1.5 text-[0.92rem] leading-relaxed text-cream/75">
-            {distributor.firstName} will confirm prices, answer your questions and help you get started. Your answers go
-            only to {distributor.firstName}, and only when you send them.
+            {distributor.firstName} will confirm prices, answer your questions and help you get started. Nothing is shared
+            until you send it.
           </p>
           {canSend ? (
             <>

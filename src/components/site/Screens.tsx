@@ -148,7 +148,7 @@ export function PageScreen() {
             <div className="truncate text-[0.68rem] text-ink-mute">{KATE.title}</div>
           </div>
         </div>
-        <span className="mt-6 inline-block rounded-full bg-sage-soft px-2.5 py-0.5 text-[0.62rem] font-semibold text-forest">About 3 minutes</span>
+        <span className="mt-6 inline-block rounded-full bg-sage-soft px-2.5 py-0.5 text-[0.62rem] font-semibold text-forest">About 2 minutes</span>
         <div className="mt-3 font-display text-[1.5rem] leading-[1.08] tracking-[-0.02em] text-ink">Let&apos;s find what actually suits you.</div>
         <p className="mt-2 text-[0.72rem] leading-relaxed text-ink-soft">
           {KATE.first} uses this short assessment to understand what you&apos;re looking for before suggesting anything.

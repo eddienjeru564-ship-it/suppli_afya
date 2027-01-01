@@ -22,7 +22,7 @@ export const FAQ = [
   },
   {
     q: "How do customers get their suggestions?",
-    a: "They spend about three minutes answering questions on your page: their goals, habits, medicines and diet. Your page then matches them to BF Suma products and explains each one.",
+    a: "They spend about two minutes answering questions on your page: their goals, health conditions and medicines. Your page then matches them to BF Suma products and explains each one.",
   },
   {
     q: "What happens after a customer enquires?",
