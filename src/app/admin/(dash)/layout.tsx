@@ -18,7 +18,7 @@ export default async function DashLayout({ children }: { children: ReactNode }) 
             (select count(*)::int from crm_leads where stage = 'new') as leads`,
   );
   return (
-    <div data-app className="min-h-dvh bg-cream lg:grid lg:grid-cols-[15rem_minmax(0,1fr)]">
+    <div data-app="shell" className="min-h-dvh bg-cream lg:grid lg:grid-cols-[15rem_minmax(0,1fr)]">
       <aside className="border-b border-ink/[0.08] bg-paper px-4 pb-2 pt-3 lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col lg:border-b-0 lg:border-r lg:px-3 lg:py-5">
         <div className="flex items-center justify-between gap-3 lg:px-3">
           <Link href="/admin" aria-label="Dashboard overview" className="flex items-center gap-2">

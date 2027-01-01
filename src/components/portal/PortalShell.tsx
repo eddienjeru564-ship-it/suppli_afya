@@ -35,7 +35,7 @@ export function PortalShell({
   const pwa = usePwa();
 
   return (
-    <div data-app className="min-h-dvh bg-cream lg:grid lg:grid-cols-[16rem_1fr]">
+    <div data-app="shell" className="min-h-dvh bg-cream lg:grid lg:grid-cols-[16rem_1fr]">
       {/* desktop sidebar */}
       <aside className="sticky top-0 hidden h-dvh flex-col border-r border-ink/[0.08] bg-paper px-3 py-5 lg:flex">
         <Link href="/portal" className="px-3">

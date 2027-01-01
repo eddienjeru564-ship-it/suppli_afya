@@ -230,14 +230,15 @@
   }
 
   /* The portal is a working app: skip the paper grain there (a full-screen layer costs scrolling on phones). */
-  .grain:has([data-app])::after {
+  .grain:has([data-app="shell"])::after {
     display: none;
   }
 
   /* What shows when the app bounces past its top or bottom (iPhone) is the app's own background,
-     not the marketing site's warmer cream. */
-  html:has([data-app]),
-  body:has([data-app]) {
+     not the marketing site's warmer cream. Only the apps themselves (data-app="shell"), not the
+     site's pictures of them: those are data-app too, and would turn the home page grey. */
+  html:has([data-app="shell"]),
+  body:has([data-app="shell"]) {
     background: #f5f5f2;
   }
 }
