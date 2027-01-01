@@ -153,7 +153,7 @@ export function HealthCheck({
       const question = QUESTIONS_BY_ID[currentId];
       if (!isAnswered(question, a)) {
         if (question.kind === "number") setError(`Please enter an age between ${question.range?.min} and ${question.range?.max}.`);
-        if (question.kind === "text") setError("Please enter a name, even a nickname.");
+        if (question.kind === "text") setError(question.optional ? "Type a name, or tap Skip." : "Please enter a name, even a nickname.");
         return;
       }
       const nextId = nextQuestionId(currentId, a);
@@ -162,6 +162,16 @@ export function HealthCheck({
     },
     [answers, currentId, finish, goTo],
   );
+
+  /** An optional question left blank: move on without an answer. */
+  const skip = useCallback(() => {
+    const a = { ...answers };
+    delete a[currentId];
+    setAnswers(a);
+    const nextId = nextQuestionId(currentId, a);
+    if (!nextId || currentId === LAST) finish(a);
+    else goTo(nextId, 1);
+  }, [answers, currentId, finish, goTo]);
 
   const back = useCallback(() => {
     if (result) {
@@ -307,6 +317,7 @@ export function HealthCheck({
                     onValue={setValue}
                     onSelectAdvance={selectAndAdvance}
                     onNext={() => next()}
+                    onSkip={skip}
                   />
                 </motion.div>
               )
@@ -330,6 +341,7 @@ function QuestionView({
   onValue,
   onSelectAdvance,
   onNext,
+  onSkip,
 }: {
   q: Question;
   answers: Answers;
@@ -342,6 +354,7 @@ function QuestionView({
   onValue: (id: string, v: Answers[string]) => void;
   onSelectAdvance: (id: string, v: string | number) => void;
   onNext: () => void;
+  onSkip: () => void;
 }) {
   const prompt = resolveText(q.prompt, answers, ctx);
   const helper = resolveText(q.helper, answers, ctx);
@@ -466,6 +479,17 @@ function QuestionView({
           <Button size="lg" className="w-full sm:w-auto" onClick={onNext} disabled={!answered} arrow>
             Continue
           </Button>
+          {q.optional && (
+            <div className="text-center sm:text-left">
+              <button
+                type="button"
+                onClick={onSkip}
+                className="mt-1 inline-flex h-11 items-center px-2 text-[0.92rem] font-semibold text-ink-soft underline decoration-ink/25 underline-offset-4 hover:text-ink sm:px-0"
+              >
+                Skip
+              </button>
+            </div>
+          )}
         </div>
       )}
     </div>

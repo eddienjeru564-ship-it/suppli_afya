@@ -34,7 +34,6 @@ export interface Prospect {
     planNotes?: string[];
     core?: { product: { id: string; name: string }; reasons: string[]; cautions: string[] }[];
     addons?: { product: { id: string; name: string } }[];
-    habits?: { title: string }[];
   } | null;
   customer_id: string | null;
   contacted_at: Date | null;

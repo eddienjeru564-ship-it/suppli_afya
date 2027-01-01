@@ -119,10 +119,10 @@ export function notifyLater(workspaceId: string, payload: { title: string; body:
 }
 
 /** The notification for a new enquiry. */
-export function enquiryNotification(p: { id: string; name: string }) {
-  const first = greetingName(p.name) || "Someone";
+export function enquiryNotification(p: { id: string }) {
+  // No name: customers' names aren't sent with their answers.
   return {
-    title: `New enquiry from ${first}`,
+    title: "New enquiry",
     body: "They did the assessment on your page. Their plan and a ready message are waiting.",
     url: `/portal/prospects/${p.id}`,
     tag: `prospect:${p.id}`,

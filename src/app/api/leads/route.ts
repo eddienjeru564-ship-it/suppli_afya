@@ -18,6 +18,9 @@ const HOURLY_LIMIT = 300;
  * their answers with that distributor. We recompute the plan on the server
  * rather than trusting what the browser sends, and keep only answers to
  * questions the check actually asked.
+ *
+ * The customer's name isn't sent: it's only in their own WhatsApp message. An old page that's
+ * still open may send one; it's dropped here too. The enquiry is filed under its reference.
  */
 export async function POST(req: Request) {
   const body = (await req.json().catch(() => null)) as { slug?: unknown; answers?: unknown; ref?: unknown; phone?: unknown } | null;
@@ -35,9 +38,10 @@ export async function POST(req: Request) {
   if (!dist?.workspaceId) return Response.json({ ok: true, stored: false });
 
   const answers = pruneAnswers(body.answers as Answers);
+  delete answers.first_name;
   const result = recommend(answers);
   const p = result.profile;
-  if (!p.name) return Response.json({ ok: false }, { status: 400 });
+  const name = `Enquiry ${ref}`;
   const brief = distributorBrief(result);
   const phone = typeof body.phone === "string" ? normaliseKenyanPhone(body.phone.slice(0, 20)) : null;
   const age = p.age !== null && Number.isInteger(p.age) && p.age > 0 && p.age < 120 ? p.age : null;
@@ -56,7 +60,7 @@ export async function POST(req: Request) {
     [
       dist.workspaceId,
       ref,
-      p.name.slice(0, 40),
+      name,
       phone,
       age,
       p.sex,
@@ -73,6 +77,6 @@ export async function POST(req: Request) {
     [dist.workspaceId, rows[0].id, `Did the assessment on your page (${ref}) and sent it on WhatsApp.`],
   );
   // A new enquiry only, not the same one sent twice. After the response, so the customer never waits on it.
-  if (rows[0].inserted) notifyLater(dist.workspaceId, enquiryNotification({ id: rows[0].id, name: p.name }));
+  if (rows[0].inserted) notifyLater(dist.workspaceId, enquiryNotification({ id: rows[0].id }));
   return Response.json({ ok: true, stored: true });
 }

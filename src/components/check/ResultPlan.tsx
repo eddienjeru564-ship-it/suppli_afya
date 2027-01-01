@@ -4,7 +4,7 @@ import clsx from "clsx";
 import { AnimatePresence, motion, useInView } from "motion/react";
 import { useRef, useState } from "react";
 import type { Distributor } from "@/config/distributors";
-import { goalLabel, whatsappLink, whatsappMessage, type Answers, type EngineResult, type Recommendation } from "@/engine";
+import { goalLabel, whatsappLink, whatsappMessage, type Answers, type EngineResult, type Recommendation, type UsedBfSuma } from "@/engine";
 import { Alert, Check, Minus, Plus, Shield, WhatsAppIcon } from "@/components/ui/icons";
 import { Button } from "@/components/ui/Button";
 import { FormatLabel, ProductGlyph } from "./ProductGlyph";
@@ -139,20 +139,27 @@ export function ResultPlan({
   const [showMessage, setShowMessage] = useState(false);
   const [shared, setShared] = useState(false);
   const [phone, setPhone] = useState("");
+  // Tapping send asks one optional question first; each answer (or Skip) sends at once.
+  const [asking, setAsking] = useState(false);
 
-  /** Save the lead to the distributor's workspace, then open WhatsApp. */
-  const send = () => {
+  /**
+   * Save the lead to the distributor's workspace, then open WhatsApp. The name and the BF Suma
+   * answer stay out of what's saved: they're only in the customer's own message.
+   */
+  const send = (usedBfSuma: UsedBfSuma | null) => {
+    const saved = { ...answers };
+    delete saved.first_name;
     try {
       fetch("/api/leads", {
         method: "POST",
         keepalive: true,
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ slug: distributor.slug, answers, ref: result.ref, phone: phone || undefined }),
+        body: JSON.stringify({ slug: distributor.slug, answers: saved, ref: result.ref, phone: phone || undefined }),
       }).catch(() => {});
     } catch {
       /* never block the WhatsApp handoff */
     }
-    window.location.assign(whatsappLink(distributor.whatsapp!, message));
+    window.location.assign(whatsappLink(distributor.whatsapp!, whatsappMessage(result, ctx, { usedBfSuma })));
   };
   const handoffRef = useRef<HTMLDivElement>(null);
   const topRef = useRef<HTMLDivElement>(null);
@@ -163,13 +170,11 @@ export function ResultPlan({
   const ctx = { distributorName: distributor.name, distributorFirstName: distributor.firstName };
   const message = whatsappMessage(result, ctx);
   const canSend = Boolean(distributor.whatsapp) && !distributor.demo;
-  const name = p.name || "Here";
 
   const sharePlan = async () => {
     const lines = [
       `My plan (${result.ref})`,
       ...result.core.map((c) => `• ${c.product.name}: ${c.reasons[0] ?? ""}`),
-      ...(result.habits.length ? ["", "Habits:", ...result.habits.map((h) => `• ${h.title}`)] : []),
       "",
       `From ${distributor.name}, BF Suma distributor`,
     ];
@@ -187,8 +192,10 @@ export function ResultPlan({
     }
   };
 
-  const title =
-    result.status === "clinic-first" ? `${name}, let's start with your clinic.` : `${name}, here's your plan.`;
+  // Who to talk to first when no products are suggested.
+  const who = result.stops.length === 1 && result.stops[0] === "pregnancy" ? "clinic" : result.stops.includes("cancer") ? "oncologist" : "doctor";
+  const sentence = result.status === "clinic-first" ? `let's start with your ${who}.` : "here's your plan.";
+  const title = p.name ? `${p.name}, ${sentence}` : sentence.charAt(0).toUpperCase() + sentence.slice(1);
 
   return (
     <div className="pb-4">
@@ -206,11 +213,6 @@ export function ResultPlan({
           {result.core.length > 0 && (
             <span className="rounded-full bg-forest px-2.5 py-1 text-cream">
               {result.core.length} product{result.core.length > 1 ? "s" : ""}
-            </span>
-          )}
-          {result.habits.length > 0 && (
-            <span className="rounded-full bg-sand px-2.5 py-1 text-ink-soft">
-              {result.habits.length} free habit{result.habits.length > 1 ? "s" : ""}
             </span>
           )}
           {result.excluded.length > 0 && (
@@ -235,7 +237,11 @@ export function ResultPlan({
             <div className="flex items-center gap-2 text-[0.85rem] font-semibold text-clay">
               <Shield />
               {result.status === "clinic-first"
-                ? "Speak to your clinic first"
+                ? who === "clinic"
+                  ? "Speak to your clinic first"
+                  : who === "oncologist"
+                    ? "Talk to your oncologist first"
+                    : "Talk to your doctor or pharmacist first"
                 : result.status === "review"
                   ? "Check with your doctor or pharmacist first"
                   : "Good to know"}
@@ -298,22 +304,6 @@ export function ResultPlan({
         </Appear>
       )}
 
-      {result.habits.length > 0 && (
-        <Appear i={result.core.length + 4} className="mt-8">
-          <h3 className="text-[0.95rem] font-semibold text-ink">Small changes that will help</h3>
-          <p className="mt-1 text-[0.88rem] text-ink-soft">No products needed, and they&apos;re worth starting whatever you decide to buy.</p>
-          <ol className={clsx("mt-3 grid gap-2.5", !embedded && "sm:grid-cols-2")}>
-            {result.habits.map((h, i) => (
-              <li key={h.id} className="rounded-2xl bg-sand/55 p-4">
-                <div className="font-display text-[0.95rem] text-clay">{String(i + 1).padStart(2, "0")}</div>
-                <div className="mt-1 font-semibold leading-snug text-ink">{h.title}</div>
-                <p className="mt-1 text-[0.86rem] leading-relaxed text-ink-soft">{h.detail}</p>
-              </li>
-            ))}
-          </ol>
-        </Appear>
-      )}
-
       {result.seeDoctor.length > 0 && (
         <Appear i={result.core.length + 5} className="mt-8">
           <h3 className="text-[0.95rem] font-semibold text-ink">Worth checking with a doctor</h3>
@@ -348,9 +338,28 @@ export function ResultPlan({
                   className="mt-1.5 w-full rounded-xl border border-cream/20 bg-cream/10 px-3.5 py-3 text-[1rem] text-cream outline-none placeholder:text-cream/35 focus:border-cream/60"
                 />
               </label>
-              <Button variant="whatsapp" size="lg" className="mt-3 w-full" onClick={send}>
-                <WhatsAppIcon /> Send on WhatsApp
-              </Button>
+              {asking ? (
+                <div role="group" aria-labelledby="bf-before" className="mt-4 rounded-2xl bg-cream/10 p-4">
+                  <p id="bf-before" className="font-semibold text-cream">
+                    Have you used BF Suma before? <span className="font-normal text-cream/65">(optional)</span>
+                  </p>
+                  <div className="mt-3 grid gap-2">
+                    <Button variant="whatsapp" size="lg" className="w-full" onClick={() => send("yes")} autoFocus>
+                      Yes
+                    </Button>
+                    <Button variant="whatsapp" size="lg" className="w-full" onClick={() => send("no")}>
+                      No, this is my first time
+                    </Button>
+                    <button type="button" onClick={() => send(null)} className="h-11 text-[0.9rem] font-semibold text-cream/80 underline decoration-cream/30 underline-offset-4 hover:text-cream">
+                      Skip and send
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <Button variant="whatsapp" size="lg" className="mt-3 w-full" onClick={() => setAsking(true)}>
+                  <WhatsAppIcon /> Send on WhatsApp
+                </Button>
+              )}
               <p className="mt-2 text-center text-[0.76rem] leading-snug text-cream/60">
                 Sending shares your answers and plan with {distributor.firstName}, in WhatsApp and in their Suppli Afya
                 workspace.

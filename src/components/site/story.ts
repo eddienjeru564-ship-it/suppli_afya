@@ -36,21 +36,12 @@ export const SARAH_ANSWERS: Answers = {
   sex: "female",
   age: 34,
   pregnancy: "none",
-  experience: "never",
   goals: ["energy", "joints"],
   energy_level: 2,
   energy_dips: ["afternoon"],
   joint_issues: ["pain"],
   joint_duration: "years",
   bone_risk: "no",
-  meals: "home",
-  veg: "few",
-  sugary: "daily",
-  water: "low",
-  active: "few",
-  sleep_hours: "5to6",
-  alcohol: "none",
-  smoke: "no",
   conditions: ["none"],
   medications: ["none"],
   restrictions: ["none"],
@@ -97,7 +88,7 @@ export const SUGGESTED: StoryProduct[] = [
   },
 ];
 
-export const PLAN_REF = "SA-FK27";
+export const PLAN_REF = "SA-YJAV";
 
 /** The message that opens in WhatsApp when Sarah taps "Send my plan to Kate", word for word. */
 export const SARAH_MESSAGE = `Hi ${KATE.first}, I've just done the assessment on your page.

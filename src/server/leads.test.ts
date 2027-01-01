@@ -50,9 +50,19 @@ describe("health check leads", () => {
       `select name, phone, age, answers from prospects where workspace_id = $1 and ref = $2`,
       [w.id, r],
     );
-    expect(p).toMatchObject({ name: "Achieng", phone: "254722111222", age: null });
+    // The name is never kept, even if an old page still sends it: the enquiry goes under its reference.
+    expect(p).toMatchObject({ name: `Enquiry ${r}`, phone: "254722111222", age: null });
     expect(p.answers).not.toHaveProperty("injected");
-    expect(p.answers.first_name).toBe("Achieng");
+    expect(p.answers).not.toHaveProperty("first_name");
+  });
+
+  it("files an enquiry with no name at all", async () => {
+    const w = await distributor();
+    const r = ref();
+    const noName = { sex: "female", age: 41, goals: ["joints"] };
+    expect(await (await post({ slug: w.slug, ref: r, answers: noName })).json()).toEqual({ ok: true, stored: true });
+    const [p] = await d.query<{ name: string }>(`select name from prospects where workspace_id = $1 and ref = $2`, [w.id, r]);
+    expect(p.name).toBe(`Enquiry ${r}`);
   });
 
   it("turns away requests that aren't a health check", async () => {
